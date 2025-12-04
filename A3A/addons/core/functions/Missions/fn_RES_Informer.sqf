@@ -1,12 +1,12 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
 
-//Mission: Rescue Rebel Informer
+//Mission: Meet Black Market Arms Dealer
 if (!isServer and hasInterface) exitWith{};
 
 params ["_markerX"];
 
-Info("Rescue Rebel Informer task initialization started, marker: %1.");
+Info("Gun Dealer Contact task initialization started, marker: %1.");
 
 private _side = if (sidesX getVariable [_markerX, sideUnknown] == Occupants) then {Occupants} else {Invaders};
 private _faction = Faction(_side);
@@ -87,24 +87,24 @@ if (isNil "_capableBuildings" || {count _capableBuildings < 0}) exitWith {
 private _informerBuilding = selectRandom _capableBuildings;
 private _informerBuildingPosition = selectRandom ([_informerBuilding] call BIS_fnc_buildingPositions);
 
-private _grpInformer = createGroup teamPlayer;
-private _informer = [_grpInformer, A3A_faction_reb get "unitUnarmed", _informerBuildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
-_informer forceAddUniform (selectRandom (A3A_faction_civ get "uniforms"));
-_informer allowDamage false;
-[_informer,true] remoteExec ["setCaptive",0,_informer]; //will be turned off when players are close
-_informer disableAI "MOVE";
-_informer disableAI "AUTOTARGET";
-_informer disableAI "TARGET";
-_informer setUnitPos "UP";
-_informer setBehaviour "CARELESS";
-_informer allowFleeing 0;
-[_informer, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
+private _grpDealer = createGroup teamPlayer;
+private _dealer = [_grpDealer, A3A_faction_reb get "unitUnarmed", _informerBuildingPosition, [], 0, "NONE"] call A3A_fnc_createUnit;
+_dealer forceAddUniform (selectRandom (A3A_faction_civ get "uniforms"));
+_dealer allowDamage false;
+[_dealer,true] remoteExec ["setCaptive",0,_dealer]; //will be turned off when players are close
+_dealer disableAI "MOVE";
+_dealer disableAI "AUTOTARGET";
+_dealer disableAI "TARGET";
+_dealer setUnitPos "UP";
+_dealer setBehaviour "CARELESS";
+_dealer allowFleeing 0;
+[_dealer, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
 
-removeAllWeapons _informer;
-removeAllAssignedItems _informer;
+removeAllWeapons _dealer;
+removeAllAssignedItems _dealer;
 
-[_informer,"refugee"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_informer];
-_informer playMoveNow "ApanPknlMstpSnonWnonDnon_G01";
+[_dealer,"refugee"] remoteExec ["A3A_fnc_flagaction",[teamPlayer,civilian],_dealer];
+_dealer playMoveNow "ApanPknlMstpSnonWnonDnon_G01";
 
 private _searchHeliClass =  if (_difficulty) then {
     selectRandom ((_faction get "vehiclesHelisLightAttack") + (_faction get "vehiclesHelisAttack"))
@@ -160,8 +160,8 @@ private _taskId = "RES" + str A3A_taskCount;
     [teamPlayer,civilian],
     _taskId,
     [
-        format [localize "STR_A3A_Missions_RES_Informer_task_desc", _faction get "name", _destinationName, _displayTime],
-        localize "STR_A3A_Missions_RES_Informer_task_header",
+        format ["Meet with black market arms dealer in %2 before %3. Rival gang %1 is hunting him. Get him to the safehouse to secure weapons deal.", _faction get "name", _destinationName, _displayTime],
+        "Arms Dealer Contact",
         _markerX
     ],
     _positionX,
@@ -173,7 +173,7 @@ private _taskId = "RES" + str A3A_taskCount;
 ] call BIS_fnc_taskCreate;
 [_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 
-Info("Informer has spawned, waiting until players will be close to the city");
+Info("Arms dealer has spawned, waiting until players will be close to the city");
 
 waitUntil {sleep 1;dateToNumber date > _dateLimitNum or {spawner getVariable _markerX != 2}};
 
@@ -342,33 +342,33 @@ for "_i" from 0 to _garbageCount do {
 
 waitUntil {
     sleep 1;
-    (call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D _informer < 40} != -1 || {!alive _informer || {dateToNumber date > _dateLimitNum}}
+    (call SCRT_fnc_misc_getRebelPlayers) findIf {_x distance2D _dealer < 40} != -1 || {!alive _dealer || {dateToNumber date > _dateLimitNum}}
 };
 
-private _informerMarker = nil;
+private _dealerMarker = nil;
 
-if (alive _informer) then {
-    _informer allowDamage true;
-    [_informer,false] remoteExec ["setCaptive",0,_informer];
+if (alive _dealer) then {
+    _dealer allowDamage true;
+    [_dealer,false] remoteExec ["setCaptive",0,_dealer];
     
-    private _flarePosition = _informer getPos [random 10,random 360];
-    _flarePosition set [2, (((getPosATL _informer) select 2) + (random [150,175,200]))]; 
+    private _flarePosition = _dealer getPos [random 10,random 360];
+    _flarePosition set [2, (((getPosATL _dealer) select 2) + (random [150,175,200]))];
 
     private _flare = createVehicle [selectRandom (_faction get "flares"), _flarePosition, [], 0, "CAN_COLLIDE"];
     _flare setVelocity [-10+random 10, -10+random 10, -0.000001];
 
     playSound3D [(selectRandom flareSounds), _flare, false,  getPosASL _flare, 1.5, 1, 450, 0];
 
-    _informerMarker = createMarker ["InformerLocationMarker", (position _informer)];
-    _informerMarker setMarkerTypeLocal "hd_objective";
-    _informerMarker setMarkerSizeLocal [1, 1];
-    _informerMarker setMarkerTextLocal (localize "STR_marker_informer_pos");
-    _informerMarker setMarkerColorLocal "colorCivilian";
-    _informerMarker setMarkerAlpha 1;
+    _dealerMarker = createMarker ["DealerLocationMarker", (position _dealer)];
+    _dealerMarker setMarkerTypeLocal "hd_objective";
+    _dealerMarker setMarkerSizeLocal [1, 1];
+    _dealerMarker setMarkerTextLocal "Arms Dealer";
+    _dealerMarker setMarkerColorLocal "colorCivilian";
+    _dealerMarker setMarkerAlpha 1;
 };
 
 {
-    private _wp = _x addWaypoint [_informer, 100];
+    private _wp = _x addWaypoint [_dealer, 100];
     _wp setWaypointType "MOVE";
     _wp setWaypointSpeed "NORMAL";
     _wp setWaypointBehaviour "AWARE";
@@ -377,10 +377,8 @@ if (alive _informer) then {
 
 waitUntil {
     sleep 1;
-    !alive _informer || {dateToNumber date > _dateLimitNum || {(_informer distance2D (getMarkerPos "Synd_HQ") < 25)}}
-};
-
-private _bonus = if (_difficulty) then {2} else {1};
+    !alive _dealer || {dateToNumber date > _dateLimitNum || {(_dealer distance2D (getMarkerPos "Synd_HQ") < 25)}}
+};private _bonus = if (_difficulty) then {2} else {1};
 
 switch(true) do {
     case (dateToNumber date > _dateLimitNum): {
@@ -394,8 +392,8 @@ switch(true) do {
         [-900, _side] remoteExec ["A3A_fnc_timingCA",2];
         [-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
     };
-    case (!alive _informer): {
-        Info("Informer died, fail.");
+    case (!alive _dealer): {
+        Info("Arms dealer died, fail.");
 
         [5,-5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 
@@ -405,26 +403,23 @@ switch(true) do {
         [-900, _side] remoteExec ["A3A_fnc_timingCA",2];
         [-10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
     };
-    case (alive _informer && {(_informer distance2D (getMarkerPos "Synd_HQ") < 25)}): {
-        Info("Informer survived and arrived to HQ, success.");
+    case (alive _dealer && {(_dealer distance2D (getMarkerPos "Synd_HQ") < 25)}): {
+        Info("Arms dealer reached safehouse, deal complete.");
         [_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
 
         [0,10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
-        [1, 0] remoteExec ["A3A_fnc_resourcesFIA",2];
         [1800, _side] remoteExec ["A3A_fnc_timingCA",2];
 
-        if (_difficulty) then {
-            ["Large", _side] remoteExec ["A3A_fnc_selectIntel", 2];
-        } else {
-            ["Medium", _side] remoteExec ["A3A_fnc_selectIntel", 2];
-        };
-
+        // Successful gun deal - cash rewards, weapons unlocked, no intel
         { 
             [30*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [600*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+            [1200*_bonus,_x] call A3A_fnc_addMoneyPlayer;
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
         [20*_bonus, theBoss] call A3A_fnc_addScorePlayer;
-        [400*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [800*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
+
+        // Unlock some weapons from the dealer's stock
+        [1, 0] remoteExec ["A3A_fnc_resourcesFIA",2];
     };
     default {
         Error("Unexpected behaviour, cancelling mission.");
@@ -436,8 +431,8 @@ sleep 30;
 
 deleteMarkerLocal _mrk;
 
-if (!isNil "_informerMarker") then {
-    deleteMarker _informerMarker;
+if (!isNil "_dealerMarker") then {
+    deleteMarker _dealerMarker;
 };
 
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
@@ -445,10 +440,10 @@ if (!isNil "_informerMarker") then {
 
 {
     deleteVehicle _x;
-} forEach (_effects + _props + [_informer]);
+} forEach (_effects + _props + [_dealer]);
 
 missionNamespace setVariable ["A3U_dialogCivMissionInProgress", false, true];
 
 [_taskId, "RES", 1200] spawn A3A_fnc_taskDelete;
 
-Info("Rescue Rebel Informer clean up complete.");
+Info("Gun Dealer Contact clean up complete.");

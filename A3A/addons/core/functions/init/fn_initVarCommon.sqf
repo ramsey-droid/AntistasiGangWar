@@ -44,6 +44,10 @@ PATCOM_ARTILLERY_DELAY = 30; // How quickly artillery becomes available again af
 PATCOM_AI_STATICS = true; // Allow AI to find and arm statics near their group.
 PATCOM_AI_STATIC_ARM = 120; // How long AI stay on static weapons after they arm them.
 
+// Primal mode always enabled (no aircraft for gang warfare)
+A3A_primalMode = 1;
+publicVariable "A3A_primalMode";
+
 ////////////////////////////////////////
 //     DECLARING ITEM CATEGORIES     ///
 ////////////////////////////////////////

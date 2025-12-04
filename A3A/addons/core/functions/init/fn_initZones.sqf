@@ -129,7 +129,15 @@ _cityConfigs apply {
 	_dmrk setMarkerTypeLocal "loc_Ruin";
 	_dmrk setMarkerColor colorOccupants;
 
-	sidesX setVariable [_mrk, Occupants, true];
+	// Gang Warfare: Randomly assign cities to Gang 1 (Occupants) or Gang 2 (Invaders)
+	// Police/Rivals have no bases - they only respond to conflicts
+	private _controlSide = if (random 100 < 50) then {Invaders} else {Occupants};
+	sidesX setVariable [_mrk, _controlSide, true];
+	
+	// Update marker color to match controlling side
+	_mrk setMarkerColorLocal ([colorOccupants, colorInvaders] select (_controlSide == Invaders));
+	_dmrk setMarkerColor ([colorOccupants, colorInvaders] select (_controlSide == Invaders));
+	
 	_info = [_numCiv, _numVeh, 75, 0];				// initial 75% gov, 0% rebel support
 	server setVariable [_nameX, _info, true];
 };	//find in congigs faster then find location in 25000 radius
@@ -400,6 +408,19 @@ publicvariable "A3A_fuelStationTypes";
 publicVariable "milAdministrationsX";
 publicvariable "A3A_milAdministrations";
 publicvariable "A3A_destroyedMilAdministrations";
+
+// Gang Warfare: Initialize cities with gang ownership at game start
+Info("Initializing gang warfare cities");
+{
+    private _currentSide = sidesX getVariable [_x, sideUnknown];
+    
+    // If city has no owner (sideUnknown or teamPlayer in gang warfare), assign to a random gang
+    if (_currentSide == sideUnknown || _currentSide == teamPlayer) then {
+        private _gangSide = selectRandom [Occupants, Invaders];
+        sidesX setVariable [_x, _gangSide, true];
+        ServerInfo_2("City %1 assigned to %2", _x, str _gangSide);
+    };
+} forEach citiesX;
 
 initZonesDone = true;				// signal headless clients that they can start nav init
 publicVariable "initZonesDone";

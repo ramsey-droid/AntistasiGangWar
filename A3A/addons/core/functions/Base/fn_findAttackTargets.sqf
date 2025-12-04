@@ -22,7 +22,8 @@ _possibleStartBases pushBack (["NATO_carrier", "CSAT_carrier"] select (_side == 
 private _airportPositions = _possibleStartBases apply { markerPos _x };
 
 private _possibleTargets = airportsX + outposts + seaports + factories + resourcesX + milbases;
-if (_targetSide == teamPlayer) then {_possibleTargets = _possibleTargets + citiesX};
+// Gang Warfare: Allow gangs to attack each other's cities
+if (_targetSide == teamPlayer || {_targetSide in [Occupants, Invaders]}) then {_possibleTargets = _possibleTargets + citiesX};
 _possibleTargets = _possibleTargets select {sidesX getVariable [_x,sideUnknown] == _targetSide};
 
 // Add rebel HQ as attack target if the enemy side knows about it
@@ -99,7 +100,23 @@ private _finalWeights = [];
     } else {
         private _baseValue = call {
             if (_x in outposts) exitWith { [20, 25] select (count (_radioTowers inAreaArray _x) > 0) };
-            if (_x == "Synd_HQ") exitWith { 60 };
+            if (_x == "Synd_HQ") exitWith { 
+                // Gang Warfare: Increase HQ target value at high aggression
+                private _aggro = [aggressionOccupants, aggressionInvaders] select (_side == Invaders);
+                private _hqValue = 60;
+                
+                // At high aggression (80+), gangs are more likely to go after your HQ
+                if (_aggro >= 80) then {
+                    _hqValue = _hqValue * (1 + (_aggro - 80) / 40); // Up to 1.5x multiplier at 100 aggro
+                };
+                
+                // Higher value if police aggression is also high (gang warfare escalation)
+                if (!isNil "aggressionLevelPolice" && {aggressionLevelPolice >= 80}) then {
+                    _hqValue = _hqValue * 1.3;
+                };
+                
+                _hqValue;
+            };
             if (_x in seaports) exitWith { 20 };
             if (_x in milbases) exitWith { 40 };
             if (_x in airportsX) exitWith { [60, 90] select (count _possibleStartBases == 1) };        // If down to carrier, more important to take an airfield

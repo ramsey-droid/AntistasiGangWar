@@ -67,7 +67,7 @@ switch (_type) do {
 					if (([_site] call _checkRivalsTaskPossibility)) then {
 						[[_site],"A3A_fnc_RIV_AS_Traitor"] remoteExec ["A3A_fnc_scheduler",2];
 					} else {
-						private _assassinationMissions = ["A3A_fnc_AS_Traitor", 0.5, "A3A_fnc_AS_Smasher", 0.3, "A3A_fnc_AS_Zombies", 0.3];
+						private _assassinationMissions = ["A3A_fnc_AS_CorruptCop", 0.9, "A3A_fnc_AS_Judge", 1.0, "A3A_fnc_AS_Traitor", 0.5, "A3A_fnc_AS_Smasher", 0.3, "A3A_fnc_AS_Zombies", 0.3];
 						private _assassinationMission = selectRandomWeighted _assassinationMissions;
 						[[_site],_assassinationMission] remoteExec ["A3A_fnc_scheduler", 2];
 					};
@@ -108,8 +108,8 @@ switch (_type) do {
 
 	case "DES": {
 		//find apropriate sites
-		_possibleMarkers = [airportsX, petros, true] call A3A_fnc_findIfNearAndHostile;
-		_possibleMarkers = _possibleMarkers select {spawner getVariable _x != 0};
+		_possibleMarkers = [airportsX + citiesX, petros, true] call A3A_fnc_findIfNearAndHostile;
+		_possibleMarkers = _possibleMarkers select {(_x in citiesX) or {spawner getVariable _x != 0}};
 
 		private _controlsX = [controlsX select {!(isOnRoad (getMarkerPos _x))}, petros, true] call A3A_fnc_findIfNearAndHostile;
 		private _nearbyFriendlyMarkers = markersX select {
@@ -148,17 +148,18 @@ switch (_type) do {
 						[[_site],"A3A_fnc_DES_Heli"] remoteExec ["A3A_fnc_scheduler",2];
 					};
 				};
-				case (_site in antennas): {
-					[[_site],"A3A_fnc_DES_antenna"] remoteExec ["A3A_fnc_scheduler",2];
-				};
-				case (_site in controlsX): {
-					[[_site],"A3A_fnc_DES_Artillery"] remoteExec ["A3A_fnc_scheduler",2];
-				};
+			case (_site in antennas): {
+				[[_site],"A3A_fnc_DES_antenna"] remoteExec ["A3A_fnc_scheduler",2];
+			};
+			case (_site in controlsX): {
+				[[_site],"A3A_fnc_DES_Artillery"] remoteExec ["A3A_fnc_scheduler",2];
+			};
+			case (_site in citiesX): {
+				[[_site],"A3A_fnc_DES_JuryCar"] remoteExec ["A3A_fnc_scheduler",2];
 			};
 		};
 	};
-
-	case "LOG": {
+};	case "LOG": {
 		//Add unspawned outposts for ammo trucks, and seaports for salvage
 		_possibleMarkers = [seaports + outposts, petros, true] call A3A_fnc_findIfNearAndHostile;
 		_possibleMarkers = _possibleMarkers select {(_x in seaports) or (spawner getVariable _x != 0)};

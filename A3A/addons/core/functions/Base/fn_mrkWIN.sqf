@@ -23,12 +23,14 @@ FIX_LINE_NUMBERS()
 
 params ["_flagX","_caller","_actionID","_argument"];
 
+scopeName "main";
+
 if (_caller isNotEqualTo player) exitWith {
     // These can only get called if someone updates the functionality and forgets to update this.
     ServerError("Flag action mrkWIN must be locally called");
 };
 
-private _markerX = [airportsX + resourcesX + factories + outposts + seaports + milbases, getPosATL _flagX] call BIS_fnc_nearestPosition;
+private _markerX = [airportsX + resourcesX + factories + outposts + seaports + milbases + citiesX, getPosATL _flagX] call BIS_fnc_nearestPosition;
 
 // private _hideEnemyMarkers = missionNamespace getVariable ["A3U_setting_hideEnemyMarkers",false];
 if (hideEnemyMarkers) then {
@@ -44,6 +46,28 @@ if !(player call A3A_fnc_canFight) exitWith { ServerError("Action somehow used b
 if (captive player) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_noundercover"] call SCRT_fnc_misc_deniedHint;};
 if ((_markerX in airportsX) and {tierWar < 3}) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_noairpwl3"] call SCRT_fnc_misc_deniedHint;};
 if ((_markerX in milbases) and {tierWar < 3}) exitWith {[localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_nomilwl3"] call SCRT_fnc_misc_deniedHint;};
+
+// Gang Warfare: Check if city requires cache destruction first
+if (_markerX in citiesX) then {
+	private _cachesTotal = missionNamespace getVariable [format ["%1_cachesTotal", _markerX], 0];
+	
+	if (_cachesTotal > 0) then {
+		private _cachesClear = missionNamespace getVariable [format ["%1_cachesClear", _markerX], false];
+		
+		if (!_cachesClear) then {
+			private _cachesDestroyed = missionNamespace getVariable [format ["%1_cachesDestroyed", _markerX], 0];
+			private _remaining = _cachesTotal - _cachesDestroyed;
+			
+			[
+				"Cache Destruction Required",
+				format ["You must destroy all %1 weapon caches before capturing %2. %3 caches remaining.", _cachesTotal, [_markerX] call A3A_fnc_localizar, _remaining]
+			] call SCRT_fnc_misc_deniedHint;
+			
+			// Return from function
+			breakOut "main";
+		};
+	};
+};
 
 // This damn ineffective multiplayer lock will be fixed with a future library addition. Not worth the effort to fix At the Moment. - C.Serafin
 //Check if the flag is locked
@@ -79,7 +103,8 @@ private _enemyValue = 0;
 } forEach (allUnits inAreaArray [_markerPos, _capRadius, _capRadius]);
 
 
-if (_enemyValue > 2*_rebelValue) exitWith
+// Gang Warfare: Skip enemy proximity check for cities - caches are the requirement
+if (!(_markerX in citiesX) && {_enemyValue > 2*_rebelValue}) exitWith
 {
     ServerInfo_4("Outpost at %1 (%2): Flag capture cancelled due to enemy value (%3) greater than 2*rebel value (%4)", _outpostGridSquare, _markerX, _enemyValue, _rebelValue);
     [localize "STR_A3A_Base_mrkWin_header", localize "STR_A3A_Base_mrkWin_nearenemy"] call SCRT_fnc_misc_deniedHint;

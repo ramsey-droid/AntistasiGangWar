@@ -40,4 +40,7 @@ private _invGroups = ((A3A_faction_inv get "groupsTierSquads") apply {_x select 
 private _milGroups = (A3A_faction_occ get "groupsMilitiaSquads") + (A3A_faction_occ get "groupsMilitiaMedium");
 { [_x, _milGroups, _invGroups] call _fnc_initGarrison } forEach resourcesX + factories + seaports + (outposts select {sidesX getVariable [_x, sideUnknown] == Occupants});
 
+// Gang Warfare: Add garrisons to cities/towns
+{ [_x, _occGroups, _invGroups] call _fnc_initGarrison } forEach citiesX;
+
 Info("InitGarrisons completed");

@@ -28,8 +28,33 @@ while {true} do
     //Filter out all elements which have passed the 0 value
     aggressionStackInvaders = aggressionStackInvaders select {(_x select 0) * (_x select 1) < 0};
 
+    // Gang Warfare: Update police aggression stack
+    aggressionStackPolice = aggressionStackPolice apply {[(_x select 0) + (_x select 1), (_x select 1)]};
+    aggressionStackPolice = aggressionStackPolice select {(_x select 0) * (_x select 1) < 0};
+
     prestigeIsChanging = false;
     [] call A3A_fnc_calculateAggression;
+    [] call A3A_fnc_calculatePoliceAggression;
+
+    // Gang Warfare: Police HQ raid at maximum heat
+    if (aggressionLevelPolice >= 5 && !bigAttackInProgress) then {
+        // Initialize timer if not exists
+        if (isNil "A3A_policeMaxHeatTime") then { A3A_policeMaxHeatTime = time };
+        
+        private _heatDuration = (time - A3A_policeMaxHeatTime) / 60; // Minutes at max heat
+        private _raidChance = 5 + (_heatDuration * 2); // 5% base + 2% per minute at max heat
+        
+        if (random 100 < _raidChance) then {
+            Info_2("Police aggression level %1 - triggering HQ raid after %2 minutes", aggressionLevelPolice, _heatDuration);
+            [] spawn A3A_fnc_policeRaidHQ;
+            A3A_policeMaxHeatTime = time + 1800; // Cooldown: no more raids for 30 minutes
+        };
+    } else {
+        // Reset timer when heat drops below max
+        if (!isNil "A3A_policeMaxHeatTime" && aggressionLevelPolice < 5) then {
+            A3A_policeMaxHeatTime = nil;
+        };
+    };
 
     // Update the recent kill lists, clear out expired entries
     { _x set [2, _x#2 - 1000] } forEach A3A_recentDamageOcc;
@@ -73,6 +98,13 @@ while {true} do
 
     if (A3A_resourcesAttackOcc > 0 && !bigAttackInProgress) then
     {
+        // Gang Warfare: Add bonus attack resources when aggression is very high to trigger more HQ attacks
+        if (aggressionOccupants >= 80) then {
+            private _bonusResources = (aggressionOccupants - 80) * 5; // 0-100 bonus at 80-100 aggro
+            A3A_resourcesAttackOcc = A3A_resourcesAttackOcc + _bonusResources;
+            Debug_1("High aggression (%1) - added bonus attack resources", aggressionOccupants);
+        };
+        
         private _success = [Occupants] call A3A_fnc_chooseAttack;
         if (!_success) then {
             // something went wrong, don't spam
@@ -101,6 +133,13 @@ while {true} do
 
         if (A3A_resourcesAttackInv > 0 && !bigAttackInProgress) then
         {
+            // Gang Warfare: Add bonus attack resources when aggression is very high
+            if (aggressionInvaders >= 80) then {
+                private _bonusResources = (aggressionInvaders - 80) * 5;
+                A3A_resourcesAttackInv = A3A_resourcesAttackInv + _bonusResources;
+                Debug_1("High aggression (%1) - added bonus attack resources", aggressionInvaders);
+            };
+            
             private _success = [Invaders] call A3A_fnc_chooseAttack;
             if (!_success) then {
                 // something went wrong, don't spam

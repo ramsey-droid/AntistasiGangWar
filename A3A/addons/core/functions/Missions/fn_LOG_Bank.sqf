@@ -1,6 +1,6 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
-//Mission: Logistics bank mission
+// Gang Warfare: Bank heist mission - rob a bank guarded by police
 
 params ["_bank"];
 if (!isServer and hasInterface) exitWith {};
@@ -50,16 +50,18 @@ private _taskId = "LOG" + str A3A_taskCount;
 ] call BIS_fnc_taskCreate;
 [_taskId, "LOG", "CREATED"] remoteExec ["A3A_fnc_taskUpdate", 2];
 
-// Creating guards
+// Gang Warfare: Creating police guards instead of military
 private _groups = [];
 private _soldiers = [];
 for "_i" from 1 to 4 do {
     private _groupType = if (_difficultX) then { 
-        selectRandom ([_faction get "groupsTierSmall"] call SCRT_fnc_unit_flattenTier) 
+        // High heat: SWAT-level response
+        selectRandom ([Faction(A3A_faction_riv) get "groupsSWATFireteam"] call SCRT_fnc_unit_flattenTier) 
     } else { 
-        _faction get "groupPolice" 
+        // Low heat: Regular police patrol
+        Faction(A3A_faction_riv) get "groupPolice" 
     };
-    private _groupX = [_positionX, Occupants, _groupType] call A3A_fnc_spawnGroup;
+    private _groupX = [_positionX, A3A_faction_riv, _groupType] call A3A_fnc_spawnGroup;
     sleep 0.5;
     [_groupX, "Patrol_Area", 25, 50, 100, true, _positionX, true] call A3A_fnc_patrolLoop;
     { [_x, ""] call A3A_fnc_NATOinit; _soldiers pushBack _x } forEach units _groupX;
@@ -84,8 +86,9 @@ if (dateToNumber date > _dateLimitNum || !alive _truckX) then {
     [-10 * _bonus, theBoss] call A3A_fnc_addScorePlayer;
 } else {
     private _countX = 120 * _bonus;
-    private _reveal = [_positionX, Occupants] call A3A_fnc_calculateSupportCallReveal;
-    [Occupants, _truckX, _positionX, 4, _reveal] remoteExec ["A3A_fnc_requestSupport", 2];
+    // Gang Warfare: Trigger police QRF instead of military support
+    ["PoliceBankRobbery", Rivals, "defence", 1000, false, _positionX, 1, -1] remoteExec ["A3A_fnc_SUP_QRFLand", 2];
+    [A3A_faction_riv, 15 * _bonus, 60] remoteExec ["A3A_fnc_addPoliceAggression", 2];
     [10 * _bonus, -20 * _bonus, _markerX] remoteExec ["A3A_fnc_citySupportChange", 2];
     ["TaskFailed", ["", format [localize "STR_A3A_fn_mission_log_bank_alert", _nameDest]]] remoteExec ["BIS_fnc_showNotification", Occupants];
 
@@ -141,7 +144,8 @@ waitUntil {
 if (_truckX distance _posbase < 50 && dateToNumber date < _dateLimitNum) then {
     [_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
     [0, 5000 * _bonus] remoteExec ["A3A_fnc_resourcesFIA", 2];
-    [Occupants, 20 * _bonus, 120] remoteExec ["A3A_fnc_addAggression", 2];
+    // Gang Warfare: Successful heist increases police heat significantly
+    [A3A_faction_riv, 25 * _bonus, 90] remoteExec ["A3A_fnc_addPoliceAggression", 2];
     [1800 * _bonus, Occupants] remoteExec ["A3A_fnc_timingCA", 2];
     
     {

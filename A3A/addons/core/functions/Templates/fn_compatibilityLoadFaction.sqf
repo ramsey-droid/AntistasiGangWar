@@ -20,7 +20,13 @@ Info_2("Compatibility loading template: '%1' as side %2", _file, _side);
 private _factionDefaultFile = ["EnemyDefaults","EnemyDefaults","RebelDefaults","CivilianDefaults"] #([west, east, independent, civilian] find _side);
 _factionDefaultFile = QPATHTOFOLDER(Templates\Templates\FactionDefaults) + "\" + _factionDefaultFile + ".sqf";
 
-private _faction = [[_factionDefaultFile,_file]] call A3A_fnc_loadFaction;
+// Prepare gang customization for rebel faction if it exists
+private _customization = createHashMap;
+if (_side == independent && !isNil "A3A_gangCustomization") then {
+    _customization = +A3A_gangCustomization; // Deep copy
+};
+
+private _faction = [[_factionDefaultFile,_file], _customization] call A3A_fnc_loadFaction;
 private _factionPrefix = ["occ", "inv", "reb", "civ"] #([west, east, independent, civilian] find _side);
 missionNamespace setVariable ["A3A_faction_" + _factionPrefix, _faction];
 [_faction, _factionPrefix] call A3A_fnc_compileGroups;

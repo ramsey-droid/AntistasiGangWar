@@ -310,6 +310,9 @@ serverInitDone = true; publicVariable "serverInitDone";
 Info("Setting serverInitDone as true");
 A3A_startupState = "completed"; publicVariable "A3A_startupState";
 
+// Gang warfare: Police (Rivals) are always active as response force, never defeated
+areRivalsDefeated = false;
+publicVariable "areRivalsDefeated";
 
 // ********************* Initialize loops *******************************************
 

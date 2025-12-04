@@ -145,7 +145,7 @@ private _startTimeDisplay = _startTime select 1;
 //creating Task
 private _taskId = "LOG" + str A3A_taskCount;
 private _rebelTaskText = format [
-    localize "STR_A3A_Missions_LOG_crashsite_task_header", 
+    "Smuggler Plane Crash", 
     _faction get "name", 
     _destinationName,
     _displayTime
@@ -154,7 +154,7 @@ private _rebelTaskText = format [
 [
     [teamPlayer,civilian],
     _taskId,
-    [format [localize "STR_A3A_Missions_LOG_crashsite_task_desc", _faction get "name", _startTimeDisplay, _displayTime], localize "STR_A3A_Missions_LOG_crashsite_task_header", _markerX],
+    [format ["A smuggler plane carrying weapons and drugs has crashed near %2. Rival gang %1 is scrambling to recover the cargo. Get there first and secure the stash before %3.", _faction get "name", _destinationName, _displayTime], "Smuggler Plane Crash", _markerX],
     _crashPositionMarker,
     false,
     0,
@@ -450,7 +450,7 @@ if (!isNil "traderMarker") then { //checking if trader is spawned
     [
         [teamPlayer,civilian],
         _taskId2,
-        [format [localize "STR_A3A_Missions_LOG_crashsite_task_alt", _faction get "name", _destinationName, _displayTime], localize "STR_A3A_Missions_LOG_crashsite_task_header", _markerX],
+        [format ["Recover the smuggler cargo from the crash site near %2 and sell it to the black market trader for maximum profit. Rival gang %1 wants it too. Move fast before %3.", _faction get "name", _destinationName, _displayTime], "Sell Smuggler Cargo", _markerX],
         traderMarker,
         false,
         0,
@@ -837,16 +837,17 @@ switch(true) do
         [0, 600] remoteExec ["A3A_fnc_resourcesFIA",2];
         [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
 
+        // Smuggler cargo recovered - weapons and cash
         { 
             [20*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [350*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+            [500*_bonus,_x] call A3A_fnc_addMoneyPlayer;
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
 
         [10*_bonus,theBoss] call A3A_fnc_addScorePlayer;
-        [250*_bonus,theBoss,true] call A3A_fnc_addMoneyPlayer;
-        ["Large", _sideX] remoteExec ["A3A_fnc_selectIntel", 2];
+        [300*_bonus,theBoss,true] call A3A_fnc_addMoneyPlayer;
 
-        for "_i" from 0 to 3 do {
+        // Unlock weapons instead of intel
+        for "_i" from 0 to 2 do {
             [(position _box), 6000, 1200, false] spawn SCRT_fnc_common_recon;
             if (hideEnemyMarkers) then {
                 if (random 100 >= 70) then {
@@ -869,13 +870,14 @@ switch(true) do
         [0, 1200] remoteExec ["A3A_fnc_resourcesFIA",2];
         [3600, _sideX] remoteExec ["A3A_fnc_timingCA",2];
 
+        // Sold smuggler cargo to black market - huge cash payout
         { 
             [30*_bonus,_x] call A3A_fnc_addScorePlayer;
-            [700*_bonus,_x] call A3A_fnc_addMoneyPlayer;
+            [1000*_bonus,_x] call A3A_fnc_addMoneyPlayer;
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
         
         [20*_bonus,theBoss] call A3A_fnc_addScorePlayer;
-        [500*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [700*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
     };
     default
     {

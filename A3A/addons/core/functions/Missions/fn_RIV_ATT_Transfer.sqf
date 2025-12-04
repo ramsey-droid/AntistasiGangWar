@@ -1,7 +1,7 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
 params ["_marker"];
-//Mission: Prevent transfer of gear and vehicels to Rivals
+//Mission: Intercept Gang Weapons Convoy
 if (!isServer and hasInterface) exitWith {};
 private _positionX = getMarkerPos _marker;
 private _hideoutPosition = [
@@ -105,13 +105,13 @@ private _fnc_spawnConvoyVehicle = {
 //////////////////////////////////////////////
 //  Task        	                        //
 //////////////////////////////////////////////
-private _taskId = "RIV_ATT" + str A3A_taskCount;
+private _taskId = "LOG" + str A3A_taskCount;
 [
     [teamPlayer,civilian],
     _taskId,
     [
-        format [localize "STR_RIV_ATT_transfer_text", A3A_faction_riv get "name", ([_marker] call A3A_fnc_localizar), _displayTime],
-        format [localize "STR_RIV_ATT_transfer_header", A3A_faction_riv get "name"],
+        format ["Intercept the %1 gang's weapons convoy heading to %2 before %3. Steal or destroy their shipment.", _faction get "name", ([_marker] call A3A_fnc_localizar), _displayTime],
+        format ["Intercept %1 Convoy", _faction get "name"],
         _marker
     ],
     _hideoutPosition,
@@ -121,7 +121,7 @@ private _taskId = "RIV_ATT" + str A3A_taskCount;
     "destroy",///maybe change the icon
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RIV_ATT", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 
 waitUntil {
     sleep 1;
@@ -261,7 +261,7 @@ if (_isDifficult) then {
         [], //blacklist positions
         [_hideoutPosition, _hideoutPosition] //default position
     ] call BIS_fnc_findSafePos;
-    private _sentry = [_position, Rivals, (selectRandom (A3A_faction_riv get "groupsSentry"))] call A3A_fnc_spawnGroup;
+    private _sentry = [_position, _sideX, (selectRandom (_faction get "groupsSentry"))] call A3A_fnc_spawnGroup;
     {[_x] call A3A_fnc_NATOinit} forEach (units _sentry);
     [_sentry, _hideoutPosition, 100] call bis_fnc_taskPatrol;
     _groups pushBack _sentry;
@@ -270,25 +270,25 @@ if (_isDifficult) then {
 //  Patrol vehicle 	                        //
 //////////////////////////////////////////////
 private _vehicleClass = if (_isDifficult) then {
-    selectRandom ((A3A_faction_riv get "vehiclesRivalsLightArmed") + (A3A_faction_riv get "vehiclesRivalsAPCs") + (A3A_faction_riv get "vehiclesRivalsTanks"));
+    selectRandom ((_faction get "vehiclesLightArmed") + (_faction get "vehiclesAPCs") + (_faction get "vehiclesTanks"));
 } else {
-    selectRandom (A3A_faction_riv get "vehiclesRivalsLightArmed");
+    selectRandom (_faction get "vehiclesLightArmed");
 };
 private _vehiclePosAndDir = [_hideoutPosition, _vehicleClass, 250, true] call SCRT_fnc_common_findSafePositionForVehicle; 
-private _patrolVehicleData = [(_vehiclePosAndDir select 0), 0, _vehicleClass, Rivals] call A3A_fnc_RivalsSpawnVehicle;
+private _patrolVehicleData = [(_vehiclePosAndDir select 0), 0, _vehicleClass, _sideX] call A3A_fnc_spawnVehicle;
 private _patrolVeh = _patrolVehicleData select 0;
 _patrolVeh setDir (_vehiclePosAndDir select 1);
 private _patrolVehCrew = _patrolVehicleData select 1;
 private _patrolVehGroup = _patrolVehicleData select 2;
 {[_x] call A3A_fnc_NATOinit} forEach _patrolVehCrew;
-[_patrolVeh, Rivals] call A3A_fnc_AIVEHinit;
+[_patrolVeh, _sideX] call A3A_fnc_AIVEHinit;
 _groups pushBack _patrolVehGroup;
 _vehicles pushBack _patrolVeh;
 [_patrolVehGroup, _hideoutPosition, 250] call bis_fnc_taskPatrol;
     
-private _vehicletransferClass = if (_isDifficult) then { selectRandom ((_faction get "vehiclesCargoTrucks") + (A3A_faction_riv get "vehiclesRivalsAPCs") + (A3A_faction_riv get "vehiclesRivalsTanks"));
+private _vehicletransferClass = if (_isDifficult) then { selectRandom ((_faction get "vehiclesCargoTrucks") + (_faction get "vehiclesAPCs") + (_faction get "vehiclesTanks"));
     } else {
-        selectRandom ((_faction get "vehiclesCargoTrucks") + (A3A_faction_riv get "vehiclesRivalsLightArmed"));
+        selectRandom ((_faction get "vehiclesCargoTrucks") + (_faction get "vehiclesLightArmed"));
     }; ///check if vehicle is cargo truck or vehicle to transfer, if cargo truck create or move loot crate to truck.
 private _escortvehicle = if (_isDifficult) then {
     selectRandom ((_faction get "vehiclesLightAPCs") + (_faction get "vehiclesAPCs") + (_faction get "vehiclesIFVs") + (_faction get "vehiclesLightArmed") + 
@@ -382,40 +382,41 @@ waitUntil {
 switch(true) do {
     case (dateToNumber date > _dateLimitNum): {
         Info("Time is out, cancelling task.");
-        [_taskId, "RIV_ATT", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
     };
     case (!isNil "_vehObj" && {(!alive _vehObj || {_vehObj inArea [getMarkerPos respawnTeamPlayer, 50, 50, 0, false]})}): {
-        Info("Transfer vehicle destroyed or stolen, success.");
-        [_taskId, "RIV_ATT", "SUCCEEDED"] call A3A_fnc_taskSetState;
+        Info("Gang convoy vehicle destroyed or stolen, success.");
+        [_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
         [0, 1500] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        // Convoy intercept rewards
         { 
             [50,_x] call A3A_fnc_addScorePlayer;
-            [800,_x] call A3A_fnc_addMoneyPlayer;
+            [1200,_x] call A3A_fnc_addMoneyPlayer;
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
         [25,theBoss] call A3A_fnc_addScorePlayer;
-        [400,theBoss, true] call A3A_fnc_addMoneyPlayer;
-        [_marker, "HIDEOUT"] remoteExecCall ["SCRT_fnc_rivals_destroyLocation",2];
+        [800,theBoss, true] call A3A_fnc_addMoneyPlayer;
     };
     case (!isNil "_lootContainer" && {(!alive _lootContainer || {_lootContainer inArea [getMarkerPos respawnTeamPlayer, 50, 50, 0, false]})}): {
-        Info("Transfer vehicle destroyed or stolen, success.");
-        [_taskId, "RIV_ATT", "SUCCEEDED"] call A3A_fnc_taskSetState;
+        Info("Gang convoy cargo destroyed or stolen, success.");
+        [_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
         [0, 1500] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        // Convoy intercept rewards
         { 
             [50,_x] call A3A_fnc_addScorePlayer;
-            [800,_x] call A3A_fnc_addMoneyPlayer;
+            [1200,_x] call A3A_fnc_addMoneyPlayer;
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
         [25,theBoss] call A3A_fnc_addScorePlayer;
-        [400,theBoss, true] call A3A_fnc_addMoneyPlayer;
-        [_marker, "HIDEOUT"] remoteExecCall ["SCRT_fnc_rivals_destroyLocation",2];
+        [800,theBoss, true] call A3A_fnc_addMoneyPlayer;
     };
     default {
         Error("Unexpected behaviour, cancelling mission.");
-        [_taskId, "RIV_ATT", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
     };
-    ///add fail condition (increase rivals activity)
 };
-[_taskId, "RIV_ATT", 5] spawn A3A_fnc_taskDelete;
+[_taskId, "LOG", 5] spawn A3A_fnc_taskDelete;
 sleep 30;
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
-Info("Kill Cell Leader cleanup complete.");
+Info("Intercept Convoy cleanup complete.");

@@ -30,7 +30,12 @@ private _freeBases = [];
 private _weights = [];
 {
     _x params ["_marker", "_navDist"];
-    if (sidesX getVariable [_marker, sideUnknown] != _side) then {continue};
+    // Gang Warfare: Police (Rivals) can spawn from any non-rebel base
+    if (_side == Rivals) then {
+        if (sidesX getVariable [_marker, sideUnknown] == teamPlayer) then {continue};
+    } else {
+        if (sidesX getVariable [_marker, sideUnknown] != _side) then {continue};
+    };
     if (dateToNumber date < server getVariable [_marker, 0]) then {continue};       // addTimeForIdle
     //if (spawner getVariable _marker == 0) then {continue};                           // spawn places should coexist now...
     if ([_marker, "Vehicle"] call A3A_fnc_countFreeSpawnPositions == 0) then {continue};             // maybe request by required place count?

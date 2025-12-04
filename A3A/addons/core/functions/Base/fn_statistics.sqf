@@ -21,10 +21,11 @@ private _rank = localize (rank _player);
 private _ucovertxt = [(localize "STR_info_bar_off"), (localize "STR_info_bar_on")] select ((captive _player) and !(_player getVariable ["incapacitated",false]));
 private _rallytxt = [(localize "STR_info_bar_absent"), (localize "STR_info_bar_deployed")] select (!isNil "isRallyPointPlaced" && {isRallyPointPlaced});
 if (_player getVariable ["isAFK", false]) then { _rallytxt = _rallytxt + " | <t color='#A81D1D'>AFK</t>" };
-private _rivalsActivityTxt = [
-	"",
-	(format [" " + (localize "STR_info_bar_rivals_activity"), A3A_faction_riv get "name", [inactivityLevelRivals] call SCRT_fnc_rivals_getActivityLevelString])
-] select (areRivalsEnabled && {areRivalsDiscovered && {!areRivalsDefeated}});
+// Gang Warfare: Show police heat level instead of rivals activity
+private _policeHeatTxt = "";
+if (!areRivalsDefeated) then {
+	_policeHeatTxt = format [" | Police Heat: %1", [aggressionLevelPolice] call A3A_fnc_getAggroLevelString];
+};
 
 private _aggrString = nil;
 
@@ -62,7 +63,7 @@ if (limitHR != 0) then {
 	_hrMax = format[" / %1",_hrLimit]; 
 };
 
-_aggrString = _aggrString + _rivalsActivityTxt;
+_aggrString = _aggrString + _policeHeatTxt;
 
 if (isNil "theBoss" || {theBoss isEqualTo objNull}) exitWith {
 	_textX = format [

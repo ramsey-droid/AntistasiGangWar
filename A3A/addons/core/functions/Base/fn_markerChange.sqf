@@ -23,7 +23,13 @@ private _prestigeInvaders = [0, 0];
 private _flagX = objNull;
 private _size = [_markerX] call A3A_fnc_sizeMarker;
 
-if ((!(_markerX in citiesX)) and (spawner getVariable _markerX != 2)) then {
+// Gang Warfare: Cities have persistent flags stored in missionNamespace
+if (_markerX in citiesX) then {
+	_flagX = missionNamespace getVariable [format ["%1_flag", _markerX], objNull];
+};
+
+// For non-cities OR if city flag wasn't found, use original logic
+if (isNull _flagX && {(!(_markerX in citiesX)) and (spawner getVariable _markerX != 2)}) then {
 	private _flagsX = nearestObjects [_positionX, ["FlagCarrierCore"], _size];
 	_flagX = _flagsX select 0;
 };
@@ -47,6 +53,75 @@ switch (_loser) do {
 
 garrison setVariable [_markerX,[],true];
 sidesX setVariable [_markerX,_winner,true];
+
+// Gang Warfare: Clear cache data when town changes hands
+if (_markerX in citiesX) then {
+	// Clear old cache variables
+	missionNamespace setVariable [format ["%1_cacheObjects", _markerX], nil, true];
+	missionNamespace setVariable [format ["%1_cachesTotal", _markerX], nil, true];
+	missionNamespace setVariable [format ["%1_cachesDestroyed", _markerX], nil, true];
+	missionNamespace setVariable [format ["%1_cachePositions", _markerX], nil, true];
+	missionNamespace setVariable [format ["%1_cachesClear", _markerX], nil, true];
+};
+
+// Gang Warfare: Trigger police response when territory changes hands (spawn directly like Rivals)
+// Response scales by heat level: 0-1 = 1 Sentry squad, 2-3 = 2 Fireteam squads, 4-5 = 3 Squad groups + vehicles
+if (_loser != sideUnknown) then {
+    [_positionX] spawn {
+        params ["_pos"];
+        sleep (60 + random 60); // Delay response
+        
+        private _heatLevel = aggressionLevelPolice;
+        
+        // Determine squad count and type based on heat
+        private _squadCount = call {
+            if (_heatLevel <= 1) exitWith { 1 };
+            if (_heatLevel <= 3) exitWith { 2 };
+            3 // Heat 4-5
+        };
+        
+        private _groupArrayName = call {
+            if (_heatLevel <= 1) exitWith { "groupsSWATSentry" };
+            if (_heatLevel <= 3) exitWith { "groupsSWATFireteam" };
+            "groupsSWATSquad" // Heat 4-5
+        };
+        
+        // Spawn vehicles at high heat
+        private _spawnVehicles = (_heatLevel >= 4);
+        
+        for "_i" from 1 to _squadCount do {
+            private _spawnPos = [_pos, 200, 400, 5, 0, 0.3, 0] call BIS_fnc_findSafePos;
+            
+            // Spawn vehicle first if applicable
+            private _vehicle = objNull;
+            if (_spawnVehicles && {random 100 < 60}) then {
+                private _vehType = selectRandom (A3A_faction_riv get "vehiclesPolice");
+                if (_vehType != "" && {!isNil "_vehType"}) then {
+                    _vehicle = ([_spawnPos, random 360, _vehType, Rivals] call A3A_fnc_RivalsSpawnVehicle) select 0;
+                };
+            };
+            
+            // Spawn squad
+            private _groupType = selectRandom (A3A_faction_riv get _groupArrayName);
+            private _group = [_spawnPos, Rivals, _groupType] call A3A_fnc_RivalsSpawnGroup;
+            
+            {[_x] call A3A_fnc_NATOinit} forEach units _group;
+            
+            // Assign vehicle crew if spawned
+            if (!isNull _vehicle) then {
+                [_group, _vehicle, _pos] spawn {
+                    params ["_grp", "_veh", "_targetPos"];
+                    (units _grp) select [0, 3] apply {_x moveInAny _veh};
+                    [_grp, "Vehicle_Patrol", 50, 200, 300, false, _targetPos, false] call A3A_fnc_patrolLoop;
+                };
+            } else {
+                [_group, "Patrol_Area", 50, 200, 300, false, _pos, false] call A3A_fnc_patrolLoop;
+            };
+            
+            sleep 10;
+        };
+    };
+};
 
 Debug_1("Side changed for %1", _markerX);
 
@@ -112,6 +187,105 @@ else
 	garrison setVariable [format ["%1_garrison", _markerX], _garrison, true];
 	garrison setVariable [format ["%1_requested", _markerX], _request, true];
 	//End ========================================================================
+	
+	// Gang Warfare: Rival gang counterattack for cities
+	if (_markerX in citiesX && {_loser in [Occupants, Invaders]} && {_winner in [Occupants, Invaders]}) then {
+		// Chance for counterattack based on war tier (higher tier = more aggressive)
+		if (random 10 < tierWar) then {
+			private _vehCount = 1 + floor (tierWar / 3); // 1-3 vehicles based on tier
+			
+			ServerInfo_3("Gang counterattack: %1 sending %2 vehicles to recapture %3", str _loser, _vehCount, _markerX);
+			
+			// Delay counterattack 2-5 minutes
+			[_markerX, _loser, _vehCount] spawn {
+				params ["_marker", "_attackSide", "_vehicles"];
+				sleep (120 + random 180);
+				
+				// Check if marker is still enemy-held
+				if (sidesX getVariable [_marker, sideUnknown] != _attackSide) then {
+					[[_marker, _attackSide, _vehicles, 0.5], "A3A_fnc_singleAttack"] call A3A_fnc_scheduler;
+				};
+			};
+		};
+	};
+	
+	// Gang Warfare: Spawn caches in town when gang takes control
+	if (_markerX in citiesX && {_winner in [Occupants, Invaders]}) then {
+		[_markerX, _winner] spawn {
+			params ["_marker", "_side"];
+			// Wait for garrison to spawn
+			sleep 30;
+			
+			// Clean up old caches from previous owner
+			private _oldCaches = missionNamespace getVariable [format ["%1_caches", _marker], []];
+			{
+				if (!isNull _x && {alive _x}) then {
+					deleteVehicle _x;
+				};
+			} forEach _oldCaches;
+			
+			// Reset cache tracking variables
+			missionNamespace setVariable [format ["%1_caches", _marker], [], true];
+			missionNamespace setVariable [format ["%1_cachesDestroyed", _marker], 0, true];
+			missionNamespace setVariable [format ["%1_cachesClear", _marker], false, true];
+			
+			// Spawn new caches for new owner
+			private _caches = [_marker, _side] call A3A_fnc_spawnTownCaches;
+			
+			// Initialize each cache
+			{
+				[_x] call A3A_fnc_initTownCache;
+			} forEach _caches;
+			
+			Info_2("Spawned and initialized %1 caches in %2", count _caches, _marker);
+			
+			// Schedule cache respawn 2-4 hours from now
+			private _respawnTime = time + (7200 + random 7200); // 2-4 hours
+			missionNamespace setVariable [format ["%1_cacheRespawnTime", _marker], _respawnTime, true];
+			
+			// Start respawn monitoring loop
+			[_marker, _side] spawn {
+				params ["_marker", "_side"];
+				
+				while {true} do {
+					sleep 300; // Check every 5 minutes
+					
+					// Exit if town changed sides
+					if (sidesX getVariable [_marker, sideUnknown] != _side) exitWith {
+						Info_1("Cache respawn loop ended for %1 - town changed sides", _marker);
+					};
+					
+					// Check if it's time to respawn caches
+					private _respawnTime = missionNamespace getVariable [format ["%1_cacheRespawnTime", _marker], -1];
+					if (_respawnTime > 0 && time >= _respawnTime) then {
+						private _cachesClear = missionNamespace getVariable [format ["%1_cachesClear", _marker], false];
+						
+						// Only respawn if all caches were destroyed
+						if (_cachesClear) then {
+							Info_1("Respawning caches in %1", _marker);
+							
+							// Reset cache status
+							missionNamespace setVariable [format ["%1_cachesClear", _marker], false, true];
+							missionNamespace setVariable [format ["%1_cachesDestroyed", _marker], 0, true];
+							
+							// Spawn new caches if zone is active
+							if ((spawner getVariable [_marker, 2]) == 1) then {
+								private _newCaches = [_marker, _side] call A3A_fnc_spawnTownCaches;
+								{
+									[_x] call A3A_fnc_initTownCache;
+								} forEach _newCaches;
+								Info_2("Respawned %1 caches in %2", count _newCaches, _marker);
+							};
+							
+							// Schedule next respawn
+							private _nextRespawn = time + (7200 + random 7200);
+							missionNamespace setVariable [format ["%1_cacheRespawnTime", _marker], _nextRespawn, true];
+						};
+					};
+				};
+			};
+		};
+	};
 };
 
 [_markerX, [_loser, _winner]] call A3A_fnc_updateReinfState;
@@ -135,6 +309,28 @@ _sides = _sides - [_winner,_loser];
 _other = _sides select 0;
 
 switch (true) do {
+	case (_markerX in citiesX): {
+		// Gang Warfare: City capture notifications
+		private _cityName = [_markerX] call A3A_fnc_localizar;
+		
+		if (_winner == teamPlayer) then {
+			Debug_1("aggroEvent | Rebels liberated city %1", _cityName);
+			["TaskSucceeded", ["", format ["City %1 liberated!", _cityName]]] remoteExec ["BIS_fnc_showNotification", _winner];
+			["TaskFailed", ["", format ["Lost control of %1!", _cityName]]] remoteExec ["BIS_fnc_showNotification", _loser];
+			["TaskUpdated", ["", format ["%1 lost %2 to the rebels", _textX, _cityName]]] remoteExec ["BIS_fnc_showNotification", _other];
+		} else {
+			// Gang vs gang city capture
+			private _winnerFaction = if (_winner == Occupants) then {Occupants} else {Invaders};
+			private _winnerName = FactionGet(_winnerFaction, "name");
+			ServerInfo_3("Gang warfare: %1 captured %2 from %3", _winnerName, _cityName, str _loser);
+			
+			["TaskSucceeded", ["", format ["%1 captured!", _cityName]]] remoteExec ["BIS_fnc_showNotification", _winner];
+			["TaskFailed", ["", format ["Lost control of %1!", _cityName]]] remoteExec ["BIS_fnc_showNotification", _loser];
+			if (_other == teamPlayer) then {
+				["TaskUpdated", ["", format ["%1 captured %2", _winnerName, _cityName]]] remoteExec ["BIS_fnc_showNotification", _other];
+			};
+		};
+	};
 	case (_markerX in airportsX): {
 		if (_winner == teamPlayer) then {
 			[0,10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];

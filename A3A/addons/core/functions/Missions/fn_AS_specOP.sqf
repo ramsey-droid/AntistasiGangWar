@@ -64,25 +64,23 @@ if (dateToNumber date > _dateLimitNum) then
 } else {
 	[_taskId, "AS", "SUCCEEDED"] call A3A_fnc_taskSetState;
 	if (_difficultX) then {
-		[0,400] remoteExec ["A3A_fnc_resourcesFIA",2];
 		[0,10,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 		[1200, _sideX] remoteExec ["A3A_fnc_timingCA",2];
 		{ 
 			[30, _x] call A3A_fnc_addScorePlayer;
-			[750,_x] call A3A_fnc_addMoneyPlayer;
+			[1200,_x] call A3A_fnc_addMoneyPlayer; // Difficult: 1200 per player
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 		[20, theBoss] call A3A_fnc_addScorePlayer;
-        [400,theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [800,theBoss, true] call A3A_fnc_addMoneyPlayer; // Difficult: 800 boss cut
 	} else {
-		[0,200] remoteExec ["A3A_fnc_resourcesFIA",2];
 		[0,5,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 		[600, _sideX] remoteExec ["A3A_fnc_timingCA",2];
 		{ 
 			[20, _x] call A3A_fnc_addScorePlayer;
-        	[450,_x] call A3A_fnc_addMoneyPlayer;
+        	[700,_x] call A3A_fnc_addMoneyPlayer; // Easy: 700 per player
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 		[10, theBoss] call A3A_fnc_addScorePlayer;
-        [200,theBoss, true] call A3A_fnc_addMoneyPlayer;
+        [400,theBoss, true] call A3A_fnc_addMoneyPlayer; // Easy: 400 boss cut
 	};
 
 	[_sideX, 10, 60] remoteExec ["A3A_fnc_addAggression", 2];

@@ -64,7 +64,24 @@ private _fnc_initMarkerList =
 private _mapInfoRoot = if (isClass (missionConfigFile/"A3A"/"mapInfo"/toLower worldName)) then {missionConfigFile} else {configFile};
 getArray (_mapInfoRoot/"A3A"/"mapInfo"/toLower worldName/"garrison") params ["", ["_mrkCSAT",[],[[]]], "", ["_controlsCSAT",[],[[]]]];
 
-// This only sets the sides for mission-file roadblocks. Generated ones are handled by generateRoadblock
+// Gang Warfare: Randomly distribute territories between Gang 1 (Occupants) and Gang 2 (Invaders)
+// Create random distribution for all major locations
+private _allMajorLocations = airportsX + resourcesX + factories + outposts + milbases + seaports;
+_mrkCSAT = [];
+{
+    if (random 100 < 50) then {  // 50/50 chance for each location
+        _mrkCSAT pushBack _x;
+    };
+} forEach _allMajorLocations;
+
+// Gang Warfare: Randomly distribute checkpoints/roadblocks between gangs (Police/Rivals are response-only, no bases)
+_controlsCSAT = [];
+{
+    if (random 100 < 50) then {
+        _controlsCSAT pushBack _x;
+    };
+} forEach controlsX;
+
 private _controlsNATO = controlsX - _controlsCSAT;
 {sidesX setVariable [_x, Occupants, true]} forEach _controlsNATO;
 {sidesX setVariable [_x, Invaders, true]} forEach _controlsCSAT;

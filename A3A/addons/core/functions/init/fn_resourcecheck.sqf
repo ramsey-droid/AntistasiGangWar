@@ -100,6 +100,11 @@ while {true} do {
 		_resAdd = _resAdd + _resAddCity;
 		_hrAdd = _hrAdd + _hrAddCity;
 
+		// Gang Warfare: Disabled automatic town flip based on civilian support
+		// Towns must be captured by destroying caches and having military superiority
+		// Civilian support still affects resources but not territory control
+		
+		/*
 		if (_supportGov < _supportReb && {sidesX getVariable [_city,sideUnknown] == Occupants}) then {
 			["TaskSucceeded", ["", format [localize "STR_notifiers_city_joined",_city,FactionGet(reb,"name")]]] remoteExec ["BIS_fnc_showNotification",teamPlayer];
 			sidesX setVariable [_city,teamPlayer,true];
@@ -126,6 +131,7 @@ while {true} do {
 			sleep 5;
 			[] call A3A_fnc_tierCheck;
 		};
+		*/
 	} forEach citiesX;
 
 	call A3A_fnc_checkWinCondition;

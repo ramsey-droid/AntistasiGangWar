@@ -110,6 +110,13 @@ if (_varName in specialVarLoads) then {
             [true] spawn A3A_fnc_calculateAggression;
         };
 
+        // Gang Warfare: Load police aggression
+        case 'aggressionPolice': {
+            aggressionLevelPolice = _varValue select 0;
+            aggressionStackPolice = +(_varValue select 1);
+            [true] spawn A3A_fnc_calculatePoliceAggression;
+        };
+
         case 'inactivityRivals': {
 			inactivityLevelRivals = _varValue select 0;
             publicVariable "inactivityLevelRivals";

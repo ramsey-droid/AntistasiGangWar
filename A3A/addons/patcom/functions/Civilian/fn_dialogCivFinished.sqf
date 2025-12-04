@@ -174,6 +174,31 @@ if !(captive _caller) then { // {aggressionOccupants >= random [30, 50, 70]}
         "STR_antistasi_actions_talk_with_civ_fail_notundercover1",
         "STR_antistasi_actions_talk_with_civ_fail_notundercover2"
     ];
+    
+    // Gang Warfare: Civilian might call police if they don't like player's faction
+    // Check city support at civilian's location
+    private _nearCity = [citiesX, getPos _unit] call BIS_fnc_nearestPosition;
+    private _citySupport = [_nearCity] call A3A_fnc_getSupportCity;
+    
+    // Lower city support = higher chance to call police
+    // Support ranges from -100 to 100, we want 0-100% call chance
+    // Negative support (civilians hate player) = high call chance
+    // Positive support (civilians like player) = low call chance
+    private _callPoliceChance = (50 - (_citySupport / 2)) max 10; // 10-90% range
+    
+    if (random 100 < _callPoliceChance) then {
+        // Civilian reports player to police
+        ["PoliceCivilianReport", Rivals, "defence", 400, false, getPos _unit, 0.7, -1] remoteExec ["A3A_fnc_SUP_QRFLand", 2];
+        [Rivals, 5, 20] remoteExec ["A3A_fnc_addPoliceAggression", 2];
+        
+        // Optional: Give the civilian a hostile response
+        _failMessage = selectRandom [
+            "STR_antistasi_actions_talk_with_civ_fail_calling_police1",
+            "STR_antistasi_actions_talk_with_civ_fail_calling_police2",
+            "I'm calling the police!",
+            "Get away from me, I know who you are!"
+        ];
+    };
 };
 
 [_unit, (localize _failMessage)] remoteExec ["globalChat", _caller];

@@ -92,12 +92,12 @@ class politicalVictory
 	picture = "A3AU_Political_Victory";
 	pictureColor[] = {0.0,0.5,0.0,1};
 };
-class destroyedSites
+class bossKilled
 {
-	title = $STR_end_mission_defeat_title;
-	subtitle = $STR_end_mission_defeat_subtitle;
-	description = $STR_end_mission_defeat_desc;
-	picture = "A3AU_Population_Death";
+	title = $STR_end_mission_boss_killed_title;
+	subtitle = $STR_end_mission_boss_killed_subtitle;
+	description = $STR_end_mission_boss_killed_desc;
+	picture = "A3AU_Boss_Killed";
 	pictureColor[] = {0.5,0.0,0.0,1};
 };
 class HRLoss

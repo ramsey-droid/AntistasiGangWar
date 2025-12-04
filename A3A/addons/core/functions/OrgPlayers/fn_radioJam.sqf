@@ -1,6 +1,9 @@
 #define JAM_RADIUS 1000
 #define JAM_STRENGTH 49
 
+// Primal mode: Disable antenna radio jamming (1700s-era radios didn't exist)
+if (A3A_primalMode == 1) exitWith {};
+
 // Pre-generate antenna -> base mappings to save scanning
 private _sideX = side group player;
 private _bases = outposts + airportsx + seaports + milbases;

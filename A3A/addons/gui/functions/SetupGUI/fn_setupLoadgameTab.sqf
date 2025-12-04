@@ -232,6 +232,29 @@ switch (_mode) do
         private _paramsData = ["getParams"] call A3A_fnc_setupParamsTab;
         _saveData set ["params", _paramsData];
 
+        // Gang customization: Extract gang name and flag from UI
+        private _gangName = ctrlText (_display displayCtrl A3A_IDC_SETUP_GANGNAMEEDIT);
+        private _gangFlagCombo = _display displayCtrl A3A_IDC_SETUP_GANGFLAGCOMBO;
+        private _gangFlagIndex = lbCurSel _gangFlagCombo;
+        private _gangFlagClass = _gangFlagCombo lbData _gangFlagIndex;
+        private _gangFlagTexture = _gangFlagCombo lbPicture _gangFlagIndex;
+        
+        private _gangOriginCombo = _display displayCtrl A3A_IDC_SETUP_GANGORIGINCOMBO;
+        private _gangOriginIndex = lbCurSel _gangOriginCombo;
+        private _gangOrigin = _gangOriginCombo lbData _gangOriginIndex;
+        
+        // Store gang customization globally for faction loading
+        A3A_gangCustomization = createHashMapFromArray [
+            ["gangName", _gangName],
+            ["flag", _gangFlagClass],
+            ["flagTexture", _gangFlagTexture],
+            ["gangOrigin", _gangOrigin]
+        ];
+        publicVariable "A3A_gangCustomization";
+        
+        // Save gang customization to save data for persistence
+        _saveData set ["gangCustomization", A3A_gangCustomization];
+
         // Set data & function for confirmation, then open confirmation box
         _display setVariable ["confirmData", [_confirmText, A3A_fnc_setupLoadgameTab, "startGameConfirm"]];
         _display setVariable ["newSaveData", _saveData];

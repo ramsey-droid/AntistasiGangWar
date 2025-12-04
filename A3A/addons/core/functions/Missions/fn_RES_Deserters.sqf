@@ -48,10 +48,10 @@ if (count _potentials > 0) then {
 diag_log _countX;
 private _taskId = "RES" + str A3A_taskCount;
 if (count _potentials > 0) then {
-	[[teamPlayer,civilian],_taskId,[format [localize "STR_A3A_Missions_RES_Deserters_task_desc",_nameDest,_displayTime],localize "STR_A3A_Missions_RES_Deserters_task_header",_markerX],_spawnPos,false,0,true,"run",true] call BIS_fnc_taskCreate;///add stringtables
+	[[teamPlayer,civilian],_taskId,[format ["Recruit former gang members looking to join us in %1. Get them back to our safehouse before %2. Rival gang patrols are hunting them.",_nameDest,_displayTime],"Recruit Muscle",_markerX],_spawnPos,false,0,true,"run",true] call BIS_fnc_taskCreate;
 	[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 } else {
-	[[teamPlayer,civilian],_taskId,[format [localize "STR_A3A_Missions_RES_Deserters_task_desc",_nameDest,_displayTime],localize "STR_A3A_Missions_RES_Deserters_task_header",_markerX],_positionX,false,0,true,"run",true] call BIS_fnc_taskCreate;
+	[[teamPlayer,civilian],_taskId,[format ["Recruit former gang members looking to join us in %1. Get them back to our safehouse before %2. Rival gang patrols are hunting them.",_nameDest,_displayTime],"Recruit Muscle",_markerX],_positionX,false,0,true,"run",true] call BIS_fnc_taskCreate;
 	[_taskId, "RES", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 };
 waitUntil {
@@ -124,18 +124,34 @@ for "_i" from 0 to _countX do {
 		if (count _potentials > 0) then {
 			
 			_unit = [_grpDeserters, _unitRandom,_spawnPos, [], 3, "NONE"] call A3A_fnc_createUnit;
-			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_occ get "faces")], ["speaker", selectRandom (A3A_faction_occ get "voices")]]] call A3A_fnc_setIdentity;
+			// Use gang customization instead of faction
+			private _gangOrigin = selectRandom (A3A_gangOriginsData select 1);
+			private _gangFaces = _gangOrigin get "faces";
+			private _gangVoices = _gangOrigin get "voices";
+			[_unit, createHashMapFromArray [["face", selectRandom _gangFaces], ["speaker", selectRandom _gangVoices]]] call A3A_fnc_setIdentity;
 		} else {
 			_unit = [_grpDeserters, _unitRandom, (_posHouse select _i), [], 0, "NONE"] call A3A_fnc_createUnit;
-			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_occ get "faces")], ["speaker", selectRandom (A3A_faction_occ get "voices")]]] call A3A_fnc_setIdentity;
+			// Use gang customization instead of faction
+			private _gangOrigin = selectRandom (A3A_gangOriginsData select 1);
+			private _gangFaces = _gangOrigin get "faces";
+			private _gangVoices = _gangOrigin get "voices";
+			[_unit, createHashMapFromArray [["face", selectRandom _gangFaces], ["speaker", selectRandom _gangVoices]]] call A3A_fnc_setIdentity;
 		};
 	} else {
 		if (count _potentials > 0) then {
 			_unit = [_grpDeserters, _unitRandom, (_posHouse select _i), [], 0, "NONE"] call A3A_fnc_createUnit;
-			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_inv get "faces")], ["speaker", selectRandom (A3A_faction_inv get "voices")]]] call A3A_fnc_setIdentity;
+			// Use gang customization instead of faction
+			private _gangOrigin = selectRandom (A3A_gangOriginsData select 1);
+			private _gangFaces = _gangOrigin get "faces";
+			private _gangVoices = _gangOrigin get "voices";
+			[_unit, createHashMapFromArray [["face", selectRandom _gangFaces], ["speaker", selectRandom _gangVoices]]] call A3A_fnc_setIdentity;
 		} else {
 			_unit = [_grpDeserters, _unitRandom,_spawnPos, [], 3, "NONE"] call A3A_fnc_createUnit;
-			[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_inv get "faces")], ["speaker", selectRandom (A3A_faction_inv get "voices")]]] call A3A_fnc_setIdentity;
+			// Use gang customization instead of faction
+			private _gangOrigin = selectRandom (A3A_gangOriginsData select 1);
+			private _gangFaces = _gangOrigin get "faces";
+			private _gangVoices = _gangOrigin get "voices";
+			[_unit, createHashMapFromArray [["face", selectRandom _gangFaces], ["speaker", selectRandom _gangVoices]]] call A3A_fnc_setIdentity;
 		};
 	};
 	_unit allowDamage false;
@@ -187,9 +203,10 @@ if ({alive _x} count _Deserters == 0) then {
 	[_hr,_resourcesFIA] remoteExec ["A3A_fnc_resourcesFIA",2];
 	[0,10*_bonus,_positionX] remoteExec ["A3A_fnc_citySupportChange",2];
 	[Occupants, -(_countX * 1.5), 90] remoteExec ["A3A_fnc_addAggression",2];
+	// Gang recruitment rewards - cash per recruit
 	{
-		[_countX, _x] call A3A_fnc_addScorePlayer;
-		[_countX*10,_x] call A3A_fnc_addMoneyPlayer;
+		[_countX*2, _x] call A3A_fnc_addScorePlayer;
+		[_countX*250,_x] call A3A_fnc_addMoneyPlayer;
 	} forEach (call SCRT_fnc_misc_getRebelPlayers);
 	for "_i" from 0 to 2 do {
         [(getMarkerPos respawnTeamPlayer), 6000, 1200, false] spawn SCRT_fnc_common_recon;
@@ -198,9 +215,9 @@ if ({alive _x} count _Deserters == 0) then {
         };
         uiSleep 60;
     };
-	private _bonusAmount = round (_countX*_bonus/2);
+	private _bonusAmount = round (_countX*_bonus);
 	[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
-    [(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
+    [(_bonusAmount*150),theBoss, true] call A3A_fnc_addMoneyPlayer;
 	{[_x] join _grpDeserters; [_x] orderGetin false} forEach _Deserters;
 };
 sleep 60;

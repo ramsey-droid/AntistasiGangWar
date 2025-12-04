@@ -8,6 +8,12 @@ if (isRemoteExecuted and remoteExecutedOwner != owner A3A_setupPlayer) exitWith 
 params ["_saveData"];
 Info_1("startGame called with data %1", _saveData);
 
+// Restore gang customization from save data if it exists
+if (_saveData getOrDefault ["gangCustomization", nil] isNotEqualTo nil) then {
+    A3A_gangCustomization = _saveData get "gangCustomization";
+    publicVariable "A3A_gangCustomization";
+};
+
 // savedata sanity checks could go here 
 
 

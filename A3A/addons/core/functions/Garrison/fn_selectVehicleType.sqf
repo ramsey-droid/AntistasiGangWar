@@ -14,6 +14,13 @@ private _faction = Faction(_side);
 
 Verbose_2("SelectVehicleType: Selecting vehicle now, preferred is %1, side is %2", _preference, _side);
 
+// Primal Mode: Disable all AI aircraft
+if (A3A_primalMode == 1) then {
+    if (_preference in ["HELI_PATROL", "HELI_LIGHT", "HELI_TRANSPORT", "HELI_DEFAULT", "HELI_ATTACK", "AIR_DRONE", "AIR_GENERIC", "AIR_DEFAULT"]) exitWith {
+        "";
+    };
+};
+
 if(_preference == "LAND_AIR") exitWith { selectRandom (_faction get "vehiclesAA") };
 if(_preference == "LAND_TANK") exitWith { selectRandom (_faction get "vehiclesTanks") };
 

@@ -298,7 +298,58 @@ class A3A_SetupDialog : A3A_TabbedDialog
                     x = 4 * GRID_W;
                     y = 8 * GRID_H;
                     w = 38 * GRID_W;
-                    h = 40 * GRID_H;
+                    h = 20 * GRID_H;
+                };
+
+                // Gang Customization Section
+                class GangNameLabel: A3A_Text {
+                    idc = A3A_IDC_SETUP_GANGNAMELABEL;
+                    text = "Gang Name:";
+                    x = 4 * GRID_W;
+                    y = 30 * GRID_H;
+                    w = 38 * GRID_W;
+                    h = 2 * GRID_H;
+                };
+                class GangNameEdit: A3A_Edit {
+                    idc = A3A_IDC_SETUP_GANGNAMEEDIT;
+                    text = "Los Santos Criminals";
+                    x = 4 * GRID_W;
+                    y = 32 * GRID_H;
+                    w = 38 * GRID_W;
+                    h = 3 * GRID_H;
+                    maxChars = 40;
+                };
+
+                class GangFlagLabel: A3A_Text {
+                    idc = A3A_IDC_SETUP_GANGFLAGLABEL;
+                    text = "Gang Flag:";
+                    x = 4 * GRID_W;
+                    y = 37 * GRID_H;
+                    w = 38 * GRID_W;
+                    h = 2 * GRID_H;
+                };
+                class GangFlagCombo: A3A_ComboBox_Small {
+                    idc = A3A_IDC_SETUP_GANGFLAGCOMBO;
+                    x = 4 * GRID_W;
+                    y = 39 * GRID_H;
+                    w = 38 * GRID_W;
+                    h = 3 * GRID_H;
+                };
+
+                class GangOriginLabel: A3A_Text {
+                    idc = A3A_IDC_SETUP_GANGORIGINLABEL;
+                    text = "Gang Origin:";
+                    x = 4 * GRID_W;
+                    y = 44 * GRID_H;
+                    w = 38 * GRID_W;
+                    h = 2 * GRID_H;
+                };
+                class GangOriginCombo: A3A_ComboBox_Small {
+                    idc = A3A_IDC_SETUP_GANGORIGINCOMBO;
+                    x = 4 * GRID_W;
+                    y = 46 * GRID_H;
+                    w = 38 * GRID_W;
+                    h = 3 * GRID_H;
                 };
 
                 class CiviliansLabel: A3A_SectionLabelRight {

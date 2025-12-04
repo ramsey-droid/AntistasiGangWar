@@ -126,7 +126,7 @@ class Params
     {
         title = $STR_A3AU_loss_condition;
         values[] = {0,1,2,3};
-        texts[] = {$STR_A3AU_loss_condition_pop_death,$STR_A3AU_loss_condition_hr,$STR_A3AU_loss_condition_money,$STR_A3AU_loss_condition_all};
+        texts[] = {$STR_A3AU_loss_condition_boss_death,$STR_A3AU_loss_condition_hr,$STR_A3AU_loss_condition_money,$STR_A3AU_loss_condition_all};
         default = 0;
         lockOnSave = 1;
     };
@@ -396,6 +396,13 @@ class Params
         texts[] = {"5", "10", "15", "20"};
         default = 5;
         lockInGame = 1;
+    };
+    class primalMode: AIParams
+    {
+        title = "Primal Mode (No AI Aircraft)";
+        values[] = {0,1};
+        texts[] = {"Disabled", "Enabled"};
+        default = 1;
     };
 
     class BalanceParamsSpacer : AIParamsSpacer

@@ -28,13 +28,13 @@ _popMajority = _popTotal * 0.75;
 
 switch (lossCondition) do
 {
-    //3rd of the pop dead
+    // Gang Warfare: Boss killed
     case 0:
     {
-        if (_popKilled > (_popTotal / 3)) then
+        if (!alive petros || {isNull petros}) then
         {
             isNil {["ended", true] call A3A_fnc_writebackSaveVar};
-            ["destroyedSites",false,true] remoteExec ["BIS_fnc_endMission"];
+            ["bossKilled",false,true] remoteExec ["BIS_fnc_endMission"];
         };
     };
 
@@ -62,7 +62,7 @@ switch (lossCondition) do
     //hardcore (all loss conditions in one)
     case 3:
     {
-        if ((_factionMoney <= 0) || {_hr <= 0} || {_popKilled > (_popTotal / 3)}) then
+        if ((_factionMoney <= 0) || {_hr <= 0} || {!alive petros} || {isNull petros}) then
         {
             isNil {["ended", true] call A3A_fnc_writebackSaveVar};
             ["hardcoreLoss",false,true] remoteExec ["BIS_fnc_endMission"];

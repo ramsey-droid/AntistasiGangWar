@@ -1,6 +1,8 @@
 /*
 Maintainer: John Jordan
-    Create invader city punishment attack
+    Create gang retaliation attack on rebel-controlled city
+    Gang sends forces to intimidate civilians, damage property, and reassert control
+    No mass civilian killings - gang warfare theme with intimidation instead
 
 Scope: Server, although written to work on HCs
 Environment: Scheduled, should be spawned
@@ -27,7 +29,7 @@ if (areInvadersDefeated) exitWith {
 
 params ["_mrkDest", "_mrkOrigin", "_delay"];
 
-ServerInfo_2("Launching CSAT Punishment Against %1 from %2", _mrkDest, _mrkOrigin);
+ServerInfo_2("Launching Gang Retaliation Against %1 from %2", _mrkDest, _mrkOrigin);
 
 // Mostly to prevent fast travel
 forcedSpawn pushBack _mrkDest; publicVariable "forcedSpawn";
@@ -37,8 +39,8 @@ private _posOrigin = getMarkerPos _mrkOrigin;
 private _size = [_mrkDest] call A3A_fnc_sizeMarker;
 
 private _nameDest = [_mrkDest] call A3A_fnc_localizar;
-private _taskId = "invaderPunish" + str A3A_taskCount;
-[[teamPlayer,civilian,Occupants],_taskId,[format [localize "STR_invaderPunish_desc",_nameDest,FactionGet(inv,"name")],format [localize "STR_invaderPunish_task",FactionGet(inv,"name")],_mrkDest],_posDest,false,0,true,"Defend",true] call BIS_fnc_taskCreate;
+private _taskId = "gangRetaliation" + str A3A_taskCount;
+[[teamPlayer,civilian,Occupants],_taskId,[format ["A rival gang is launching a retaliation attack on %1! Defend the territory from hostile takeover.",_nameDest],format ["Gang Retaliation: %1",_nameDest],_mrkDest],_posDest,false,0,true,"Defend",true] call BIS_fnc_taskCreate;
 [_taskId, "invaderPunish", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 
 
@@ -58,40 +60,54 @@ _data params ["_resources", "_vehicles", "_crewGroups", "_cargoGroups"];
 A3A_supportStrikes pushBack [Invaders, "TROOPS", markerPos _mrkDest, time + 1800, 1800, _resources];
 
 
-// Call up some artillery
+// Call up some artillery for intimidation (won't kill many civs, just property damage)
 private _artyTargPos = _posDest getPos [_size/3, random 360];
 // ["_side", "_target", "_resPool", "_precision", "_reveal", "_delay"];
 [Invaders, _artyTargPos, "attack", 0, 0, 0] call A3A_fnc_requestArtillery;
 
 
-// Spawn in the "civilians" (rebel defenders)
-private _numCiv = (server getVariable _mrkDest) select 0;
-_numCiv = 4 + round sqrt (_numCiv);
-if (_numCiv > 30) then {_numCiv = 30};
+// Spawn rebel defenders (your gang members defending territory)
+private _numDefenders = (server getVariable _mrkDest) select 0;
+_numDefenders = 4 + round sqrt (_numDefenders);
+if (_numDefenders > 30) then {_numDefenders = 30};
 
-private _civilians = [];
-private _civGroups = [];
-private _civWeapons = unlockedsniperrifles + unlockedmachineguns + unlockedshotguns + unlockedrifles + unlockedsmgs + unlockedhandguns;
-while {count _civilians < _numCiv} do
+private _defenders = [];
+private _defenderGroups = [];
+private _faction = Faction(teamPlayer);
+private _defenderTypes = (_faction get "groupsTierSquads") apply {[_x] call SCRT_fnc_unit_getTiered};
+
+while {count _defenders < _numDefenders} do
 {
-    private _groupCivil = createGroup teamPlayer;
-    _civGroups pushBack _groupCivil;
+    private _groupDefender = createGroup teamPlayer;
+    _defenderGroups pushBack _groupDefender;
     private _pos = while {true} do {
         private _pos = _posDest getPos [random _size / 2,random 360];
         if (!surfaceIsWater _pos) exitWith { _pos };
     };
-    for "_i" from 1 to (4 min (_numCiv - count _civilians)) do
+    
+    // Spawn 2-4 defenders per group
+    private _squadSize = 2 + floor(random 3);
+    for "_i" from 1 to (_squadSize min (_numDefenders - count _defenders)) do
     {
-        private _identity = [A3A_faction_civ, FactionGet(reb, "unitUnarmed")] call A3A_fnc_createRandomIdentity;
-        private _civ = [_groupCivil, FactionGet(reb, "unitUnarmed"), _pos, [], 0, "NONE", _identity] call A3A_fnc_createUnit;
-        [_civ, createHashMapFromArray [["face", selectRandom (A3A_faction_civ get "faces")], ["speaker", "NoVoice"]]] call A3A_fnc_setIdentity;
-        _civ forceAddUniform selectRandom (A3A_faction_civ get "uniforms");
-        _civ addHeadgear selectRandom (A3A_faction_civ get "headgear");
-        [_civ, selectRandom _civWeapons, 5, 0] call BIS_fnc_addWeapon;
-        _civ setSkill 0.5;
-        _civilians pushBack _civ;
+        private _unitType = selectRandom (flatten _defenderTypes);
+        private _defender = [_groupDefender, _unitType, _pos, [], 0, "NONE"] call A3A_fnc_createUnit;
+        _defender setSkill 0.5;
+        _defenders pushBack _defender;
     };
-    [_groupCivil, "Patrol_Defend", 0, 100, -1, true, _pos, false] call A3A_fnc_patrolLoop;
+    [_groupDefender, "Patrol_Defend", 0, 100, -1, true, _pos, false] call A3A_fnc_patrolLoop;
+};
+
+// Spawn some civilian vehicles to be destroyed (property damage)
+private _civVehicles = [];
+private _civVehTypes = A3A_faction_civ get "vehiclesCivCar";
+for "_i" from 1 to (3 + floor(random 5)) do {
+    private _vehPos = _posDest getPos [random _size / 2, random 360];
+    private _roadNear = _vehPos nearRoads 50;
+    if (count _roadNear > 0) then {
+        _vehPos = getPos (selectRandom _roadNear);
+    };
+    private _vehicle = createVehicle [selectRandom _civVehTypes, _vehPos, [], 0, "NONE"];
+    _civVehicles pushBack _vehicle;
 };
 
 
@@ -103,9 +119,8 @@ private _soldiers = [];
 
 waitUntil {
     sleep 10;
-//    Debug_4("Soldiers %1 initial, %2 active. Civs %3 initial, %4 active", count _soldiers, {_x call A3A_fnc_canFight} count _soldiers, count _civilians, {alive _x} count _civilians);
     ({_x call A3A_fnc_canFight} count _soldiers < count _soldiers / 3)
-    or (time > _missionMinTime and ({alive _x} count _civilians < count _civilians / 4))
+    or (time > _missionMinTime and ({alive _x} count _defenders < count _defenders / 4))
     or (time > _missionExpireTime)
 };
 
@@ -115,12 +130,12 @@ private _fnc_adjustNearCities = {
         private _dist = getMarkerPos _x distance2d _position;
         if (_dist > _maxDist) then { continue };
         private _suppChange = linearConversion [0, _maxDist, _dist, _maxSupport, 0, true];
-        [0,_suppChange,_x,false] spawn A3A_fnc_citySupportChange;		// don't scale this by pop
+        [0,_suppChange,_x,false] spawn A3A_fnc_citySupportChange;
     } forEach citiesX;
 };
 
 if (({_x call A3A_fnc_canFight} count _soldiers < count _soldiers / 3) or (time > _missionExpireTime)) then {
-    Info_1("Rebels defeated a punishment attack against %1", _mrkDest);
+    Info_1("Gang successfully defended retaliation attack against %1", _mrkDest);
     [_taskId, "invaderPunish", "SUCCEEDED"] call A3A_fnc_taskSetState;
     [_posDest, 30, 3000] call _fnc_adjustNearCities;
 
@@ -132,26 +147,41 @@ if (({_x call A3A_fnc_canFight} count _soldiers < count _soldiers / 3) or (time 
 
     [10,theBoss] call A3A_fnc_addScorePlayer;
     [round (100*((tierWar/3) max 1)), theBoss, true] call A3A_fnc_addMoneyPlayer;
+    
+    // Clean up property damage
+    {deleteVehicle _x} forEach _civVehicles;
 } else {
-    Info_1("Rebels lost a punishment attack against %1", _mrkDest);
+    Info_1("Gang lost retaliation attack against %1 - territory intimidated", _mrkDest);
     [_taskId, "invaderPunish", "FAILED"] call A3A_fnc_taskSetState;
     [_posDest, -30, 3000] call _fnc_adjustNearCities;
 
-    // Invaders pay extra to destroy a city
+    // Gang retaliation consequences: property damage, increased aggression, support loss
     private _citypop = (server getVariable _mrkDest) select 0;
-    [-4 * _citypop * A3A_balancePlayerScale, Invaders, "attack"] remoteExec ["A3A_fnc_addEnemyResources", 2];
-
-    destroyedSites = destroyedSites + [_mrkDest];
-    publicVariable "destroyedSites";
-    private _mineTypes = A3A_faction_inv get "minefieldAPERS";
-    for "_i" from 1 to 60 do {
-        private _mineX = createMine [selectRandom _mineTypes,_posDest,[],_size];
-        Invaders revealMine _mineX;
+    [-2 * _citypop * A3A_balancePlayerScale, Invaders, "attack"] remoteExec ["A3A_fnc_addEnemyResources", 2];
+    
+    // Destroy civilian vehicles (property damage)
+    {
+        _x setDamage 1;
+        [_x, 3] remoteExec ["A3A_fnc_burnVehicle", 2];
+    } forEach _civVehicles;
+    
+    // Mark territory as intimidated but NOT destroyed (no mass killings in gang warfare)
+    // Increase enemy garrison instead of destroying the city
+    private _currentGarrison = garrison getVariable [_mrkDest, []];
+    private _reinforcements = [];
+    private _faction = Faction(Invaders);
+    private _gangUnits = (_faction get "groupsTierSquads") apply {[_x] call SCRT_fnc_unit_getTiered};
+    
+    // Add 8-15 additional gang members to garrison
+    for "_i" from 1 to (8 + floor(random 8)) do {
+        _reinforcements pushBack (selectRandom (flatten _gangUnits));
     };
-    [_mrkDest] call A3A_fnc_destroyCity;
-    // Putting this stuff here is a bit gross, but currently there's no cityFlip function. Usually done by resourceCheck.
+    
+    garrison setVariable [_mrkDest, _currentGarrison + _reinforcements, true];
+    Info_2("Added %1 gang reinforcements to intimidated town %2", count _reinforcements, _mrkDest);
+    
+    // Flip town to attacker control
     sidesX setVariable [_mrkDest, Invaders, true];
-    garrison setVariable [_mrkDest, [], true];
     [_mrkDest] call A3A_fnc_mrkUpdate;
 };
 
@@ -166,7 +196,7 @@ forcedSpawn = forcedSpawn - [_mrkDest]; publicVariable "forcedSpawn";
 { [_x] spawn A3A_fnc_VEHDespawner } forEach _vehicles;
 { [_x] spawn A3A_fnc_enemyReturnToBase } forEach _crewGroups + _cargoGroups;
 
-// When the city marker is despawned, get rid of the civilians
+// When the city marker is despawned, get rid of the defenders
 waitUntil {sleep 5; (spawner getVariable _mrkDest == 2)};
-{deleteVehicle _x} forEach _civilians;
-{deleteGroup _x} forEach _civGroups;
+{deleteVehicle _x} forEach _defenders;
+{deleteGroup _x} forEach _defenderGroups;

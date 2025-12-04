@@ -280,7 +280,8 @@ switch (_mode) do
 
         // Add saved factions if valid
         // configNames of the occ/inv/reb/civ factions, written by setupLoadgameTab
-        (_display getVariable "savedFactions") params ["_savedFactions", "_savedAddons", "_savedDLC"];
+        private _savedFactionsData = _display getVariable ["savedFactions", [[], [], []]];
+        _savedFactionsData params ["_savedFactions", ["_savedAddons", []], ["_savedDLC", []]];
         Debug_3("Saved factions: %1 Addons: %2 DLC: %3", _savedFactions, _savedAddons, _savedDLC);
 
         private _failedFactions = [];
@@ -302,12 +303,64 @@ switch (_mode) do
             { _x append _missingFactions#_forEachIndex } forEach _factions;
         };
 
-        if (_savedFactions isEqualTo []) then { _savedFactions = ["", "", "", "", ""] };
-        [A3A_IDC_SETUP_OCCUPANTSLISTBOX, _factions#0, _savedFactions#0] call _fnc_fillListBox;
-        [A3A_IDC_SETUP_INVADERSLISTBOX, _factions#1, _savedFactions#1] call _fnc_fillListBox;
-        [A3A_IDC_SETUP_REBELSLISTBOX, _factions#2, _savedFactions#2] call _fnc_fillListBox;
-        [A3A_IDC_SETUP_CIVILIANSLISTBOX, _factions#3, _savedFactions#3] call _fnc_fillListBox;
-        [A3A_IDC_SETUP_RIVALSLISTBOX, _factions#4, _savedFactions#4] call _fnc_fillListBox;
+        // Create selection array from saved faction names (convert to configNames for selection)
+        private _savedSelections = _savedFactions apply { if (_x != "") then { _x } else { "" } };
+        if (_savedSelections isEqualTo []) then { _savedSelections = ["", "", "", "", ""] };
+        
+        [A3A_IDC_SETUP_OCCUPANTSLISTBOX, _factions#0, _savedSelections#0] call _fnc_fillListBox;
+        [A3A_IDC_SETUP_INVADERSLISTBOX, _factions#1, _savedSelections#1] call _fnc_fillListBox;
+        [A3A_IDC_SETUP_REBELSLISTBOX, _factions#2, _savedSelections#2] call _fnc_fillListBox;
+        [A3A_IDC_SETUP_CIVILIANSLISTBOX, _factions#3, _savedSelections#3] call _fnc_fillListBox;
+        [A3A_IDC_SETUP_RIVALSLISTBOX, _factions#4, _savedSelections#4] call _fnc_fillListBox;
+
+        // Populate gang flag combo box
+        private _gangFlagCombo = _display displayCtrl A3A_IDC_SETUP_GANGFLAGCOMBO;
+        lbClear _gangFlagCombo;
+        
+        private _gangFlags = [
+            ["Flag_Blue_F", "a3\data_f\flags\flag_blue_co.paa", "Blue"],
+            ["Flag_Green_F", "a3\data_f\flags\flag_green_co.paa", "Green"],
+            ["Flag_Red_F", "a3\data_f\flags\flag_red_co.paa", "Red"],
+            ["Flag_White_F", "a3\data_f\flags\flag_white_co.paa", "White"],
+            ["Flag_Altis_F", "a3\data_f\flags\flag_altis_co.paa", "Altis"],
+            ["Flag_AAF_F", "a3\data_f\flags\flag_aaf_co.paa", "AAF"],
+            ["Flag_FIA_F", "a3\data_f\flags\flag_fia_co.paa", "FIA"],
+            ["Flag_CSAT_F", "a3\data_f\flags\flag_csat_co.paa", "CSAT"],
+            ["Flag_NATO_F", "a3\data_f\flags\flag_nato_co.paa", "NATO"]
+        ];
+        
+        {
+            _x params ["_flagClass", "_flagTexture", "_flagName"];
+            private _index = _gangFlagCombo lbAdd _flagName;
+            _gangFlagCombo lbSetData [_index, _flagClass];
+            _gangFlagCombo lbSetValue [_index, _forEachIndex];
+            _gangFlagCombo lbSetPicture [_index, _flagTexture];
+        } forEach _gangFlags;
+        
+        _gangFlagCombo lbSetCurSel 0;
+
+        // Populate gang origin combo box
+        private _gangOriginCombo = _display displayCtrl A3A_IDC_SETUP_GANGORIGINCOMBO;
+        lbClear _gangOriginCombo;
+        
+        private _gangOrigins = [
+            ["street", "Street Gang", "Urban street gangs with pistols, SMGs, and civilian vehicles"],
+            ["biker", "Biker Gang", "Motorcycle clubs with shotguns, rifles, and choppers"],
+            ["cartel", "Cartel", "Drug cartels with assault rifles, SUVs, and heavy weapons"],
+            ["militia", "Militia", "Paramilitary groups with military rifles and tactical gear"],
+            ["mafia", "Mafia", "Organized crime with suits, SMGs, and luxury cars"],
+            ["guerrilla", "Guerrilla", "Freedom fighters with mixed weapons and improvised vehicles"],
+            ["yakuza", "Yakuza", "Japanese crime syndicates with katanas, pistols, and unique vehicles"]
+        ];
+        
+        {
+            _x params ["_originID", "_originName", "_originDesc"];
+            private _index = _gangOriginCombo lbAdd _originName;
+            _gangOriginCombo lbSetData [_index, _originID];
+            _gangOriginCombo lbSetTooltip [_index, _originDesc];
+        } forEach _gangOrigins;
+        
+        _gangOriginCombo lbSetCurSel 0;
 
         ["update", [_expandLBs]] call A3A_fnc_setupFactionsTab;
     };

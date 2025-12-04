@@ -3,7 +3,7 @@ FIX_LINE_NUMBERS()
 
 params ["_markerX"];
 
-//Mission: Rescue the prisoners
+// Gang Warfare: Prison break - free captured gang members from police custody
 if (!isServer and hasInterface) exitWith{};
 
 private _difficultX = random 10 < tierWar;
@@ -52,8 +52,13 @@ if (count _potentials > 0) then {
 private _grpPOW = createGroup teamPlayer;
 
 for "_i" from 0 to _countX do {
+	// Gang Warfare: Prisoners are captured gang members
 	private _unit = [_grpPOW, FactionGet(reb,"unitUnarmed"), (_posHouse select _i), [], 0, "NONE"] call A3A_fnc_createUnit;
-	[_unit, createHashMapFromArray [["face", selectRandom (A3A_faction_reb get "faces")], ["speaker", selectRandom (A3A_faction_reb get "voices")]]] call A3A_fnc_setIdentity;
+	// Apply gang customization if available
+	private _gangOrigin = missionNamespace getVariable ["A3A_gangOrigin", "street"];
+	private _gangFaces = (A3A_gangOriginsData getOrDefault [_gangOrigin, createHashMap]) getOrDefault ["faces", A3A_faction_reb get "faces"];
+	private _gangVoices = (A3A_gangOriginsData getOrDefault [_gangOrigin, createHashMap]) getOrDefault ["voices", A3A_faction_reb get "voices"];
+	[_unit, createHashMapFromArray [["face", selectRandom _gangFaces], ["speaker", selectRandom _gangVoices]]] call A3A_fnc_setIdentity;
 	_unit allowDamage false;
 	_unit setCaptive true;
 	_unit disableAI "MOVE";

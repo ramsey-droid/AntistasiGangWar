@@ -91,6 +91,8 @@ private _destroyedPositions = destroyedBuildings apply { getPosATL _x };
 //Save aggression values
 ["aggressionOccupants", [aggressionLevelOccupants, aggressionStackOccupants]] call A3A_fnc_setStatVariable;
 ["aggressionInvaders", [aggressionLevelInvaders, aggressionStackInvaders]] call A3A_fnc_setStatVariable;
+// Gang Warfare: Save police aggression
+["aggressionPolice", [aggressionLevelPolice, aggressionStackPolice]] call A3A_fnc_setStatVariable;
 
 //Antistasi Plus variables
 ["supportPoints", supportPoints] call A3A_fnc_setStatVariable;

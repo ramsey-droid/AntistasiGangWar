@@ -97,6 +97,11 @@ while {_currentUnitCount < (_maxUnitSend - 2) && {_maxCargoSpaceNeeded+_maxVehic
             Verbose_1("No reinf vehicle found, selecting not needed transport vehicle, needs space for %1 passengers", _neededCargoSpace);
             if (_isAir) then
             {
+                // Primal Mode: No AI helicopters
+                if (A3A_primalMode == 1) exitWith {
+                    _currentSelected = "";
+                };
+                
                 if (_neededCargoSpace <= 4) then
                 {
                     _currentSelected = selectRandom (_faction get "vehiclesHelisLight");
@@ -124,7 +129,11 @@ while {_currentUnitCount < (_maxUnitSend - 2) && {_maxCargoSpaceNeeded+_maxVehic
                     else
                     {
                         //Select random truck or helicopter
-                        _currentSelected = selectRandom ((_faction get "vehiclesLightUnarmed") + (_faction get "vehiclesHelisLight") + (_faction get "vehiclesHelisTransport"));
+                        if (A3A_primalMode == 1) then {
+                            _currentSelected = selectRandom (_faction get "vehiclesLightUnarmed");
+                        } else {
+                            _currentSelected = selectRandom ((_faction get "vehiclesLightUnarmed") + (_faction get "vehiclesHelisLight") + (_faction get "vehiclesHelisTransport"));
+                        };
                     };
                 };
                 Verbose_1("Selected %1 as an ground or air transport vehicle", _currentSelected);

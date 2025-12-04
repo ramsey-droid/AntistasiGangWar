@@ -59,17 +59,20 @@ if(sidesX getVariable [_nearestAirport, sideUnknown] == teamPlayer) then
 };
 
 //If nearest antenna is owned by rebels increase chance, if near increase even more
-private _nearestAntenna = [antennas, _position] call BIS_fnc_nearestPosition;
-private _antennaMarker = [outposts + airportsX + milbases, _position] call BIS_fnc_nearestPosition;
-if(sidesX getVariable [_antennaMarker, sideUnknown] == teamPlayer) then
-{
-    _hardValue = _hardValue + 10;
-    _softValue = _softValue + 20;
-    if((getMarkerPos _antennaMarker) distance2D _position < 2000) then
-    {
-        _hardValue = _hardValue + 20;
-        _softValue = _softValue + 10;
-    };
+// Primal mode: Antennas don't provide support call reveal bonuses (no radio coordination in 1700s)
+if (A3A_primalMode != 1) then {
+	private _nearestAntenna = [antennas, _position] call BIS_fnc_nearestPosition;
+	private _antennaMarker = [outposts + airportsX + milbases, _position] call BIS_fnc_nearestPosition;
+	if(sidesX getVariable [_antennaMarker, sideUnknown] == teamPlayer) then
+	{
+	    _hardValue = _hardValue + 10;
+	    _softValue = _softValue + 20;
+	    if((getMarkerPos _antennaMarker) distance2D _position < 2000) then
+	    {
+	        _hardValue = _hardValue + 20;
+	        _softValue = _softValue + 10;
+	    };
+	};
 };
 
 //Calculate results

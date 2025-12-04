@@ -12,13 +12,19 @@
 
 #include "..\..\script_component.hpp"
 params [
-	["_filepaths",[],["",[]]]
+	["_filepaths",[],["",[]]],
+	["_customization", createHashMap, [createHashMap]]
 ];
 
 if (_filepaths isEqualType "") then {_filepaths = [_filepaths]};
 if (count _filepaths == 0) then {Error("No filepaths provided.")};
 
 private _dataStore = createHashMap;
+
+// Pre-populate with customization values (like gang name, flag, etc.)
+{
+	_dataStore set [_x, _y];
+} forEach _customization;
 
 private _fnc_saveToTemplate = {
 	params ["_name", "_data"];

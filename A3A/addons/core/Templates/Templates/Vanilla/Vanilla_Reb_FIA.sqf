@@ -19,15 +19,125 @@ private _hasEF = "ef" in A3A_enabledDLC;
 //   Rebel Information   //
 ///////////////////////////
 
-["name", "FIA"] call _fnc_saveToTemplate;
+// Use customization values if provided, otherwise use defaults
+private _name = _dataStore getOrDefault ["gangName", "Create new gang [CUP]"];
+private _flag = _dataStore getOrDefault ["flag", "Flag_FIA_F"];
+private _flagTexture = _dataStore getOrDefault ["flagTexture", "a3\data_f\flags\flag_fia_co.paa"];
+private _gangOrigin = _dataStore getOrDefault ["gangOrigin", ""];
 
-["flag", "Flag_FIA_F"] call _fnc_saveToTemplate;
-["flagTexture", "a3\data_f\flags\flag_fia_co.paa"] call _fnc_saveToTemplate;
-["flagMarkerType", "flag_FIA"] call _fnc_saveToTemplate;
+["name", _name] call _fnc_saveToTemplate;
+["flag", _flag] call _fnc_saveToTemplate;
+["flagTexture", _flagTexture] call _fnc_saveToTemplate;
+["flagMarkerType", _flag] call _fnc_saveToTemplate;
+
+// Gang origin customization - override starting equipment based on origin
+private _originUniforms = [];
+private _originEquipment = []; // Full equipment array including weapons, magazines, vests, backpacks, etc.
+private _originVehicles = [];
+private _originHeadgear = [];
+
+switch (_gangOrigin) do {
+    case "street": {
+        _originUniforms = ["CUP_U_O_CHDKZ_Lopotev","CUP_U_C_Tracksuit_02", "CUP_U_C_Tracksuit_01", "CUP_U_C_Tracksuit_04","CUP_U_C_Tracksuit_03","CUP_U_C_racketeer_02","CUP_U_C_racketeer_04","CUP_U_C_racketeer_01","CUP_U_C_racketeer_03"];
+        _originEquipment = [
+            "CUP_hgun_TEC9_FA", "CUP_smg_Mac10_rail", "CUP_hgun_TaurusTracker455",
+            "CUP_32Rnd_9x19_TEC9", "CUP_30Rnd_45ACP_MAC10_M", "CUP_6Rnd_45ACP_M",
+            "CUP_V_C_Police_Holster", "B_CivilianBackpack_01_Everyday_Astra_F",
+            "B_CivilianBackpack_01_Everyday_Black_F", "B_CivilianBackpack_01_Sport_Blue_F"
+        ];
+        _originVehicles = ["C_Offroad_01_F", "C_Hatchback_01_F"];
+        _originHeadgear = ["H_Cap_blk", "H_Cap_red", "H_Cap_blu", "H_Bandanna_surfer", "H_Bandanna_surfer_blk", "H_Bandanna_surfer_grn"];
+    };
+    case "biker": {
+        _originUniforms = ["CUP_U_C_racketeer_03","U_C_Man_casual_4_F", "U_C_Man_casual_5_F", "U_C_Man_casual_6_F", "CUP_U_C_Rocker_04", "CUP_U_C_Rocker_01", "CUP_U_C_Rocker_03", "CUP_U_C_Rocker_02"];
+        _originEquipment = [
+            "CUP_hgun_TEC9", "CUP_hgun_SWM327MP", "CUP_hgun_Colt1911",
+            "CUP_7Rnd_45ACP_1911", "CUP_32Rnd_9x19_TEC9", "CUP_1Rnd_12Gauge_Pellets_No00_Buck",
+            "CUP_V_OI_TKI_Jacket1_06","CUP_V_C_Police_Holster"
+        ];
+        _originVehicles = ["CUP_C_TT650_CIV","CUP_C_TT650_TK_CIV","B_Quadbike_01_F","CUP_O_TT650_CHDKZ"];
+        _originHeadgear = ["H_Bandanna_gry", "H_Bandanna_blu", "H_Bandanna_cbr", "H_Watchcap_blk", "H_Booniehat_khk"];
+    };
+    case "cartel": {
+        _originUniforms = ["CUP_U_O_Partisan_TTsKO", "CUP_U_O_Partisan_TTsKO_Mixed", "CUP_U_O_Partisan_VSR_Mixed1", "CUP_U_O_Partisan_VSR_Mixed2"];
+        _originEquipment = [
+            "arifle_AKM_F", "arifle_AKS_F", "hgun_Pistol_heavy_02_F",
+            "30Rnd_762x39_Mag_F", "6Rnd_45ACP_Cylinder",
+            "HandGrenade", "SmokeShell",
+            ["IEDUrbanSmall_Remote_Mag", 10], ["IEDLandSmall_Remote_Mag", 10],
+            "B_FieldPack_oli", "B_Carryall_oli",
+            "V_BandollierB_khk", "CUP_V_B_JPC_Black_Light",
+            "Binocular", "acc_flashlight", "optic_Aco"
+        ];
+        _originVehicles = ["C_SUV_01_F", "C_Offroad_01_F"];
+        _originHeadgear = ["H_Bandanna_khk", "H_Bandanna_sand", "H_Bandanna_sgg", "H_Cap_oli", "H_Watchcap_khk"];
+    };
+    case "militia": {
+        _originUniforms = ["U_I_C_Soldier_Para_1_F", "U_I_C_Soldier_Para_2_F", "U_I_C_Soldier_Para_3_F"];
+        _originEquipment = [
+            "arifle_Mk20_F", "arifle_SDAR_F", "hgun_P07_F",
+            "30Rnd_556x45_Stanag", "20Rnd_556x45_UW_mag", "16Rnd_9x21_Mag",
+            "HandGrenade", "SmokeShell",
+            ["IEDUrbanSmall_Remote_Mag", 8], ["IEDLandSmall_Remote_Mag", 8],
+            "B_AssaultPack_rgr", "B_FieldPack_oli",
+            "V_BandollierB_rgr", "V_TacVest_oli",
+            "Binocular", "acc_flashlight", "optic_Holosight"
+        ];
+        _originVehicles = ["I_G_Offroad_01_armed_F"];
+        _originHeadgear = ["H_Booniehat_oli", "H_Booniehat_khk", "H_Watchcap_camo", "H_Bandanna_camo", "H_Beret_blk"];
+    };
+    case "mafia": {
+        _originUniforms = ["U_C_Man_casual_1_F", "U_C_Man_casual_2_F", "U_I_C_Soldier_Bandit_5_F"];
+        _originEquipment = [
+            "SMG_02_F", "hgun_P07_F", "hgun_Pistol_heavy_01_F",
+            "30Rnd_9x21_Mag", "16Rnd_9x21_Mag", "11Rnd_45ACP_Mag",
+            "MiniGrenade", "SmokeShell",
+            "B_FieldPack_blk", "B_AssaultPack_blk",
+            "V_Rangemaster_belt", "V_BandollierB_blk",
+            "Binocular", "acc_flashlight", "muzzle_snds_L"
+        ];
+        _originVehicles = ["C_SUV_01_F", "C_Hatchback_01_sport_F"];
+        _originHeadgear = ["H_Hat_grey", "H_Hat_brown", "H_Hat_tan", "H_Cap_blk"];
+    };
+    case "guerrilla": {
+        _originUniforms = ["U_I_C_Soldier_Bandit_1_F", "U_I_C_Soldier_Bandit_2_F", "U_I_C_Soldier_Bandit_3_F"];
+        _originEquipment = [
+            "arifle_Mk20_plain_F", "arifle_TRG20_F", "hgun_ACPC2_F",
+            "30Rnd_556x45_Stanag", "9Rnd_45ACP_Mag",
+            "HandGrenade", "SmokeShell",
+            ["IEDUrbanSmall_Remote_Mag", 10], ["IEDLandSmall_Remote_Mag", 10], ["IEDUrbanBig_Remote_Mag", 3],
+            "B_FieldPack_khk", "B_AssaultPack_rgr", "B_Carryall_oli",
+            "V_BandollierB_khk", "V_TacVest_oli", "V_Rangemaster_belt",
+            "Binocular", "acc_flashlight", "optic_Aco",
+            ["launch_RPG32_F", 2], ["RPG32_F", 6]
+        ];
+        _originVehicles = ["I_G_Offroad_01_F", "I_G_Van_01_transport_F"];
+        _originHeadgear = ["H_Booniehat_tan", "H_Bandanna_khk", "H_Shemag_olive", "H_ShemagOpen_tan", "H_Watchcap_khk"];
+    };
+    case "yakuza": {
+        _originUniforms = ["U_C_Man_casual_1_F", "U_C_Man_casual_2_F", "U_I_C_Soldier_Bandit_5_F"];
+        _originEquipment = [
+            "SMG_01_F", "hgun_Pistol_heavy_01_F",
+            "30Rnd_45ACP_Mag_SMG_01", "11Rnd_45ACP_Mag",
+            "MiniGrenade", "SmokeShell",
+            "B_FieldPack_blk", "B_AssaultPack_blk",
+            "V_Rangemaster_belt", "V_BandollierB_blk",
+            "Binocular", "acc_flashlight"
+        ];
+        _originVehicles = ["C_Quadbike_01_F", "C_SUV_01_F"];
+        _originHeadgear = ["H_Bandanna_gry", "H_Cap_blk", "H_Watchcap_blk"];
+    };
+};
 
 private _vehiclesBasic = ["I_G_Quadbike_01_F"];
 private _vehiclesLightUnarmed = ["I_G_Offroad_01_F"];
 private _vehiclesLightArmed = ["I_G_Offroad_01_armed_F"];
+
+// Override with gang origin-specific vehicles if origin is selected
+if (_gangOrigin != "" && count _originVehicles > 0) then {
+    _vehiclesBasic = _originVehicles;
+    _vehiclesLightUnarmed = _originVehicles;
+};
 private _vehiclesAt = ["I_G_Offroad_01_AT_F"];
 private _VehTruck = ["I_G_Van_01_transport_F"];
 private _vehicleAA = [];
@@ -143,6 +253,7 @@ if (isClass (configFile >> "cfgVehicles" >> "vnx_b_air_ac119_02_01")) then {
 //  Rebel Starting Gear  //
 ///////////////////////////
 
+// Base starting equipment (used if no gang origin is selected)
 private _initialRebelEquipment = [
     "hgun_Pistol_heavy_02_F",
     "hgun_PDW2000_F",
@@ -156,6 +267,11 @@ private _initialRebelEquipment = [
     "B_FieldPack_blk","B_AssaultPack_blk",
     ["launch_RPG32_F", 2], ["RPG32_F", 6]
 ];
+
+// Override with gang origin-specific complete equipment set if origin is selected
+if (_gangOrigin != "" && count _originEquipment > 0) then {
+    _initialRebelEquipment = _originEquipment;
+};
 
 if (A3A_hasTFAR) then {_initialRebelEquipment append ["tf_microdagr","tf_anprc154"]};
 if (A3A_hasTFAR && startWithLongRangeRadio) then {_initialRebelEquipment append ["tf_anprc155","tf_anprc155_coyote"]};
@@ -176,6 +292,11 @@ private _rebUniforms = [
     "U_I_L_Uniform_01_deserter_F",
     "U_C_HunterBody_grn"
 ];
+
+// Override with gang origin-specific uniforms if origin is selected
+if (_gangOrigin != "" && count _originUniforms > 0) then {
+    _rebUniforms = _originUniforms;
+};
 
 private _dlcUniforms = [];
 
@@ -226,6 +347,11 @@ private _headgear = [
     "H_StrawHat",
     "H_StrawHat_dark"
 ];
+
+// Override with gang origin-specific headgear if origin is selected
+if (_gangOrigin != "" && count _originHeadgear > 0) then {
+    _headgear = _originHeadgear;
+};
 
 private _dlcheadgear = [];
 

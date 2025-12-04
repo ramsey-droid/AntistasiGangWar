@@ -3,7 +3,7 @@ FIX_LINE_NUMBERS()
 
 params ["_markerX"];
 
-//Mission: Logistic supplies
+//Gang Warfare: Deliver protection racket payments/contraband to assert control
 if (!isServer and hasInterface) exitWith{};
 
 private _groups = [];
@@ -121,14 +121,16 @@ if ((dateToNumber date > _dateLimitNum) or {isNull _truckX}) then {
 	if ((dateToNumber date < _dateLimitNum) and !(isNull _truckX)) then {
 		[petros,"hint", format [localize "STR_A3A_Missions_SUPP_Supplies_success", _nameDest], localize "STR_A3A_Missions_SUPP_Supplies_tip_header"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
 		[_taskId, "SUPP", "SUCCEEDED"] call A3A_fnc_taskSetState;
+		// Gang Warfare: Asserting control over territory gives cash + reduces rival gang aggression
 		{ 
 			[15*_bonus,_x] call A3A_fnc_addScorePlayer;
     		[300*_bonus,_x] call A3A_fnc_addMoneyPlayer;
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 		[5*_bonus,theBoss] call A3A_fnc_addScorePlayer;
     	[100*_bonus,theBoss, true] call A3A_fnc_addMoneyPlayer;
+		// Gang Warfare: Doesn't increase civilian support, but reduces rival gang control
 		[-15*_bonus,15*_bonus,_markerX] remoteExec ["A3A_fnc_citySupportChange",2];
-		Debug("aggroEvent | Rebels won a supply mission");
+		Debug("aggroEvent | Gang asserted control via protection racket");
 		[Occupants, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
 	} else {
 		[_taskId, "SUPP", "FAILED"] call A3A_fnc_taskSetState;

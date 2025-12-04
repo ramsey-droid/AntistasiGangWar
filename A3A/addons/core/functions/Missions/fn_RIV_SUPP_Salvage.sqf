@@ -5,7 +5,10 @@ params ["_markerX"];
 
 if (!isServer and hasInterface) exitWith{};
 
-Info_1("Salvage Ambushed Truck Init, marker: %1", _markerX);
+// Select rival gang faction (Occupants or Invaders)
+private _sideX = if (sidesX getVariable [_markerX, sideUnknown] == Occupants) then {Invaders} else {Occupants};
+
+Info_2("Salvage Ambushed Truck Init, marker: %1, rival gang: %2", _markerX, _sideX);
 
 private _vehicles = [];
 private _groups = [];
@@ -13,7 +16,7 @@ private _others = [];
 private _isDifficult = random 10 < tierWar && {([] call SCRT_fnc_rivals_rollProbability)};
 private _positionX = getMarkerPos _markerX;
 
-private _faction = A3A_faction_riv;
+private _faction = Faction(_sideX);
 
 private _limit = if (_isDifficult) then {
 	45 call SCRT_fnc_misc_getTimeLimit
@@ -167,8 +170,8 @@ private _taskId = "SUPP" + str A3A_taskCount;
 	[teamPlayer,civilian],
 	_taskId,
 	[
-		format [localize "STR_A3A_Missions_RIV_SUPP_Salvage_task_desc", _nameDest, _faction get "name", _displayTime],
-		localize "STR_A3A_Missions_RIV_SUPP_Salvage_task_header",
+		format ["Our supply truck was ambushed by the %2 gang near %1. Recover the cargo before %3 and get it to the safehouse.", _nameDest, _faction get "name", _displayTime],
+		"Salvage Ambushed Truck",
 		_markerX
 	],_startingRoadPosition,false,0,true,"truck",true] call BIS_fnc_taskCreate;
 [_taskId, "SUPP", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
@@ -258,16 +261,16 @@ if (dateToNumber date < _dateLimitNum) then {
 	_barricade setVectorUp surfaceNormal position _barricade;
 	_others append [_canOpener, _barricade];
 
-	private _groupGunner = createGroup Rivals;
+	private _groupGunner = createGroup _sideX;
 	private _staticWeaponClass = selectRandom (_faction get "staticLowWeapons");
 	private _weaponPos = [_barricadePos, 7, _dirBarricade + 270] call BIS_Fnc_relPos;
 	private _weapon = createVehicle [_staticWeaponClass, _weaponPos, [], 0 , "NONE"];
 	_weapon setDir ([_weapon, _truck] call BIS_fnc_dirTo);
 	_vehicles pushBack _weapon;
 
-	private _gunner = [_groupGunner, _faction get "unitRifle", _positionX, [], 0, "NONE"] call A3A_fnc_RivalsCreateUnit;
+	private _gunner = [_groupGunner, _faction get "unitRifle", _positionX, [], 0, "NONE"] call A3A_fnc_createUnit;
 	[_gunner] call A3A_fnc_NATOinit;
-	[_gunner, Rivals] call A3A_fnc_AIVEHinit;
+	[_gunner, _sideX] call A3A_fnc_AIVEHinit;
 	_gunner moveInGunner _weapon;
 	_groups pushBack _groupGunner;
 
@@ -278,9 +281,9 @@ if (dateToNumber date < _dateLimitNum) then {
 		private _minesCount = round random [3,5,7];
 		private _mines = (_faction get "minefieldAPERS");
 		for "_i" from 1 to _minesCount do {
-			private _mineX = createMine [selectRandom _mines, _startingRoadPosition, [], 25];
-			Rivals revealMine _mineX;
-			_vehicles pushBack _mineX;
+		private _mineX = createMine [selectRandom _mines, _startingRoadPosition, [], 25];
+		_sideX revealMine _mineX;
+		_vehicles pushBack _mineX;
 	#if __A3_DEBUG__
 			teamPlayer revealMine _mineX;
 	#endif
@@ -293,7 +296,7 @@ if (dateToNumber date < _dateLimitNum) then {
 		(_faction get "groupsFireteam")
 	};
 
-	private _barricadePatrolGroup = [_barricadePos, Rivals, (selectRandom _patrolPool)] call A3A_fnc_RivalsSpawnGroup;
+	private _barricadePatrolGroup = [_barricadePos, _sideX, (selectRandom _patrolPool)] call A3A_fnc_spawnGroup;
 	(units _barricadePatrolGroup) apply {
 		[_x,""] call A3A_fnc_NATOinit;
 	};
@@ -301,7 +304,7 @@ if (dateToNumber date < _dateLimitNum) then {
 	[_barricadePatrolGroup, "Patrol_Defend", 0, 200, -1, true, _barricadePos, false] call A3A_fnc_patrolLoop;
 	_groups pushBack _barricadePatrolGroup;
 
-	private _truckPatrolGroup = [_startingRoadPosition, Rivals, (selectRandom _patrolPool)] call A3A_fnc_RivalsSpawnGroup;
+	private _truckPatrolGroup = [_startingRoadPosition, _sideX, (selectRandom _patrolPool)] call A3A_fnc_spawnGroup;
 	(units _truckPatrolGroup) apply {
 		[_x,""] call A3A_fnc_NATOinit;
 	};
@@ -327,22 +330,19 @@ switch(true) do {
 	};
 	case (_foodSacks inArea [_positionX, 50, 50, 0, false, -1] && {isNull attachedTo _foodSacks and isNull ropeAttachedTo _foodSacks }): {
 		Info("Success, box is in the city.");
-		[petros,"hint", format [localize "STR_A3A_Missions_SUPP_Supplies_success", _nameDest], localize "STR_A3A_Missions_SUPP_Supplies_tip_header"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
+		[petros,"hint", format ["Supply cargo recovered and delivered to %1. Good work.", _nameDest], "Supply Delivery"] remoteExec ["A3A_fnc_commsMP",[teamPlayer,civilian]];
 		[_taskId, "SUPP", "SUCCEEDED"] call A3A_fnc_taskSetState;
+		// Salvage mission rewards
 		{ 
 			[round (15*_factor),_x] call A3A_fnc_addScorePlayer;
-    		[round (300*_factor),_x] call A3A_fnc_addMoneyPlayer;
+    		[round (400*_factor),_x] call A3A_fnc_addMoneyPlayer;
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 		[5*_factor,theBoss] call A3A_fnc_addScorePlayer;
-    	[round (100*_factor), theBoss, true] call A3A_fnc_addMoneyPlayer;
+    	[round (200*_factor), theBoss, true] call A3A_fnc_addMoneyPlayer;
 		[-15*_factor, 15*_factor , _markerX] remoteExec ["A3A_fnc_citySupportChange",2];
-		Debug("aggroEvent | Rebels won a supply mission");
-		[Occupants, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
+		[_sideX, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
 
 		[0, round (300 * _factor)] remoteExec ["A3A_fnc_resourcesFIA",2];
-
-		[20*_factor, (100/baseRivalsDecay)] remoteExec ["SCRT_fnc_rivals_reduceActivity",2];
-		[10*_factor] remoteExecCall ["SCRT_fnc_rivals_addProgressToRivalsLocationReveal", 2];
 	};
 	default {
 		Error("Unknown mission state, aborting.");

@@ -66,6 +66,9 @@ private _fnc_buildSupportHM =
         if ("u" in _flags and !allowUnfairSupports) then { continue };
         if ("f" in _flags and !allowFuturisticSupports) then { continue };
         if ("fu" in _flags and !allowFuturisticUnfairSupports) then { continue };
+        
+        // Primal Mode (always enabled): Disable all air-based supports
+        if (_suppType in ["AIRSTRIKE", "ASF", "CAS", "CASDIVE", "QRFAIR", "QRFVEHAIRDROP", "QRFORBITAL", "CARPETBOMBS", "GUNSHIP", "SAM", "CRUISEMISSILE", "ORBITALSTRIKE", "UAV", "UAVAttack"]) then { continue };
 
         private _weight = [_weight, _lowAirWeight] select _lowAir;
         _suppHM set [_suppType, [_baseType, _weight, _effRadius, _strikepower]];

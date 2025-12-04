@@ -13,6 +13,17 @@ private _side = _veh getVariable ["ownerSide", teamPlayer];
 private _vehCost = A3A_vehicleResourceCosts getOrDefault [typeof _veh, 0];
 if (!alive _veh || {(_side != Occupants && _side != Invaders) || {_vehCost == 0 || {_veh in (A3A_faction_all get "vehiclesRivals")}}}) exitWith {};
 
+// Gang Warfare: Trigger police response for destroyed vehicles (gang warfare escalation)
+if (!alive _veh && _vehCost > 0 && _side in [Occupants, Invaders, teamPlayer]) then {
+    private _killer = _veh getVariable ["A3A_killedBy", objNull];
+    if (!isNull _killer) then {
+        private _killerSide = side group _killer;
+        if (_killerSide != _side && {_killerSide in [Occupants, Invaders, teamPlayer]}) then {
+            ["PoliceVehicleDestroyed", Rivals, "defence", 400, false, getPosATL _veh, 0.6, -1] call A3A_fnc_SUP_QRFLand;
+        };
+    };
+};
+
 // Apparently some vehicles (eg. CUP C47, su25) return an empty array for getAllHitPointsDamage
 Debug_1("Calculating damage for vehicle type %1", typeof _veh);
 private _vehDamage = damage _veh;

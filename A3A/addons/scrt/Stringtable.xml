@@ -154,14 +154,14 @@
         </Container>
         <Container name="blackmarket">
             <Key ID="STR_A3AP_blackmarket_seap">
-                <Original>Rebels need to control at least one seaport to access the black market.</Original>
+                <Original>The Gang needs to control at least one docks to access the black market.</Original>
                 <Russian>Повстанцам необходимо контроллировать хотя бы один морской порт для получения доступа к чёрному рынку.</Russian>
                 <Chinesesimp>至少需要控制一个海港才能进入黑市</Chinesesimp>
                 <Korean>반군은 암시장에 접근하기 위해 적어도 하나의 항구를 통제할 필요가 있습니다.</Korean>
                 <French>Les rebelles doivent contrôler au moins un port maritime pour accéder au marché noir.</French>
             </Key>
             <Key ID="STR_A3AP_blackmarket_res">
-                <Original>Rebels need to control at least one resource to access the black market.</Original>
+                <Original>The Gang needs to control at least one front business to access the black market.</Original>
                 <Russian>Повстанцам необходимо контроллировать хотя бы одну ресурсную точку для получения доступа к чёрному рынку.</Russian>
                 <Chinesesimp>至少需要控制一种资源才能进入黑市。</Chinesesimp>
                 <Korean>반군은 암시장에 접근하기 위해 적어도 하나의 자원채취소를 통제할 필요가 있습니다.</Korean>
@@ -1017,7 +1017,7 @@
                 <French>Aucun</French>
             </Key>
             <Key ID="STR_generic_commander_only">
-                <Original>Only the commander has access to this function.</Original>
+                <Original>Only the boss has access to this function.</Original>
                 <Russian>Только командир имеет доступ к этой функции.</Russian>
                 <Chinesesimp>只有指挥官才能使用这个功能</Chinesesimp>
                 <Korean>지휘관만 이 기능에 액세스할 수 있습니다.</Korean>
@@ -1059,14 +1059,14 @@
                 <French>Aucune unité ou escouade sélectionnée.</French>
             </Key>
             <Key ID="STR_mission_request_header">
-                <Original>Mission Request</Original>
+                <Original>Job Request</Original>
                 <Russian>Запрос Миссий</Russian>
                 <Chinesesimp>任务要求</Chinesesimp>
                 <Korean>임무 요청</Korean>
                 <French>Demander une mission</French>
             </Key>
             <Key ID="STR_generic_dismiss_squads">
-                <Original>Dismiss Squad</Original>
+                <Original>Dismiss Crew</Original>
                 <Russian>Роспуск отряда</Russian>
                 <Chinesesimp>解散小队</Chinesesimp>
                 <Korean>분대 해산</Korean>
@@ -1591,7 +1591,7 @@
                 <French>Vous ne pouvez pas choisir le PVP tant que la mission n'a pas commencé. Si vous n'avez pas choisi intentionnellement un rôle PVP, assurez-vous de choisir le côté rebelle (généralement vert).</French>
             </Key>
             <Key ID="STR_end_mission_BossMiss_title">
-                <Original>Rebel Commander is missing</Original>
+                <Original>Gang Boss is missing</Original>
                 <Russian>Командир повстанцев отсутствует</Russian>
                 <Chinesesimp>抵抗军指挥官失踪</Chinesesimp>
                 <Korean>반군 지휘관 부재</Korean>
@@ -1718,19 +1718,26 @@
                 <Korean>나라가 파괴됨</Korean>
                 <French>Le pays est détruit</French>
             </Key>
-            <Key ID="STR_end_mission_defeat_subtitle">
-                <Original>The country was destroyed by OPFOR</Original>
-                <Russian>Страна была уничтожена OPFOR'ом</Russian>
-                <Chinesesimp>国家被OPFOR摧毁</Chinesesimp>
-                <Korean>나라가 침략군에 의해 파괴되었습니다</Korean>
-                <French>Le pays a été détruit par l'OPFOR</French>
+            <Key ID="STR_end_mission_boss_killed_title">
+                <Original>Boss Killed</Original>
+                <Russian>Босс убит</Russian>
+                <Chinesesimp>老板被杀</Chinesesimp>
+                <Korean>보스 사망</Korean>
+                <French>Le chef est mort</French>
             </Key>
-            <Key ID="STR_end_mission_defeat_desc">
-                <Original>A humanitarian catastrophe has ruined the country, nobody wants to live here anymore.</Original>
-                <Russian>Гуманитарная катастрофа разорила страну, никто не хочет там жить.</Russian>
-                <Chinesesimp>人道主义灾难毁了这个国家，没有人愿意住在那里。</Chinesesimp>
-                <Korean>인도주의적 재앙이 나라를 망쳤고, 아무도 그 곳에서 살려고 하지 않습니다.</Korean>
-                <French>La catastrophe humanitaire a ruiné le pays, personne ne veut y vivre.</French>
+            <Key ID="STR_end_mission_boss_killed_subtitle">
+                <Original>Your gang leader has been killed</Original>
+                <Russian>Лидер вашей банды был убит</Russian>
+                <Chinesesimp>你的帮派老大被杀了</Chinesesimp>
+                <Korean>갱 리더가 죽었습니다</Korean>
+                <French>Le chef de votre gang a été tué</French>
+            </Key>
+            <Key ID="STR_end_mission_boss_killed_desc">
+                <Original>Without leadership, the gang has fallen apart. Territory lost, respect gone, game over.</Original>
+                <Russian>Без лидерства банда распалась. Территория потеряна, уважение исчезло, игра окончена.</Russian>
+                <Chinesesimp>失去领导，帮派分崩离析。地盘丢失，威望不再，游戏结束。</Chinesesimp>
+                <Korean>리더십이 없으면 갱은 무너집니다. 영토를 잃고 존경을 잃었습니다. 게임 오버.</Korean>
+                <French>Sans leadership, le gang s'est effondré. Territoire perdu, respect disparu, fin du jeu.</French>
             </Key>
             <Key ID="STR_end_mission_no_hr_defeat_title">
                 <Original>No Manpower Left</Original>
@@ -2028,14 +2035,14 @@
                 <French>%1 Emplacement mortier</French>
             </Key>
             <Key ID="STR_marker_roadblock">
-                <Original>%1 Roadblock</Original>
+                <Original>%1 Checkpoint</Original>
                 <Russian>Блокпост %1</Russian>
                 <Chinesesimp>%1 路障</Chinesesimp>
                 <Korean>%1 검문소</Korean>
                 <French>%1 Barrage routier</French>
             </Key>
             <Key ID="STR_marker_watchpost">
-                <Original>%1 Observation Post</Original>
+                <Original>%1 Lookout</Original>
                 <Russian>Пункт наблюдения %1</Russian>
                 <Chinesesimp>%1 观察哨</Chinesesimp>
                 <Korean>%1 관측 지점</Korean>
@@ -3976,14 +3983,14 @@
                 <French>Barrage routier détruit</French>
             </Key>
             <Key ID="STR_notifiers_miladmin_destroyed">
-                <Original>Military Administration Destroyed</Original>
+                <Original>Stash House Destroyed</Original>
                 <Russian>Администрация уничтожена</Russian>
                 <Chinesesimp>军事管理机构被摧毁</Chinesesimp>
                 <Korean>군 행정부 파괴됨</Korean>
                 <French>Destruction de l'administration militaire</French>
             </Key>
             <Key ID="STR_notifiers_miladmin_captured">
-                <Original>Military Administration Captured</Original>
+                <Original>Stash House Captured</Original>
                 <Russian>Администрация захвачена</Russian>
                 <Chinesesimp>军事管理机构被占领</Chinesesimp>
                 <Korean>군 행정부 점령</Korean>
@@ -5560,7 +5567,7 @@
                 <French>Chance pour l'IA ennemie abattue de devenir inconsciente au lieu d'être tuée après avoir subi suffisamment de dégâts.</French>
             </Key>
             <Key ID="STR_params_unconChanceReb">
-                <Original>Rebel AI unconscious chance</Original>
+                <Original>Gang AI unconscious chance</Original>
                 <Russian>Бессознательный шанс ИИ повстанцев</Russian>
                 <Chinesesimp>叛军AI无意识几率</Chinesesimp>
                 <Korean>반란군 AI 무의식 확률</Korean>
@@ -6163,7 +6170,7 @@
                 <French>OPTIONS DE MINUTERIE</French>
             </Key>
             <Key ID="STR_params_rebelBalanceParams">
-                <Original>REBEL BALANCE OPTIONS</Original>
+                <Original>GANG BALANCE OPTIONS</Original>
                 <Russian>ВАРИАНТЫ БАЛАНСА ПОВСТАНЦЕВ</Russian>
                 <Chinesesimp>REBEL 余额选项</Chinesesimp>
                 <Korean>반란군 밸런스 옵션</Korean>
@@ -6342,49 +6349,49 @@
         </Container>
         <Container name="marker_names">
             <Key ID="STR_outpost">
-                <Original>%1 Outpost</Original>
+                <Original>%1 Hideout</Original>
                 <Russian>Аванпост %1</Russian>
                 <Chinesesimp>%1 哨站</Chinesesimp>
                 <Korean>%1 전초 기지</Korean>
                 <French>%1 Avant-poste</French>
             </Key>
             <Key ID="STR_airbase">
-                <Original>%1 Airbase</Original>
+                <Original>%1 Airstrip</Original>
                 <Russian>Авиабаза %1</Russian>
                 <Chinesesimp>%1 空军基地</Chinesesimp>
                 <Korean>%1 공군 기지</Korean>
                 <French>Base aérienne %1</French>
             </Key>
             <Key ID="STR_resources">
-                <Original>Resources</Original>
+                <Original>Front Business</Original>
                 <Russian>Ресурсы</Russian>
                 <Chinesesimp>资源</Chinesesimp>
                 <Korean>자원채취소</Korean>
                 <French>Ressources</French>
             </Key>
             <Key ID="STR_factory">
-                <Original>Factory</Original>
+                <Original>Warehouse</Original>
                 <Russian>Фабрика</Russian>
                 <Chinesesimp>工厂</Chinesesimp>
                 <Korean>공장</Korean>
                 <French>Usine</French>
             </Key>
             <Key ID="STR_port_river">
-                <Original>River Port</Original>
+                <Original>Docks</Original>
                 <Russian>Речной порт</Russian>
                 <Chinesesimp>河港</Chinesesimp>
                 <Korean>강항</Korean>
                 <French>Port fluvial</French>
             </Key>
             <Key ID="STR_port_sea">
-                <Original>Sea Port</Original>
+                <Original>Docks</Original>
                 <Russian>Морской порт</Russian>
                 <Chinesesimp>海港</Chinesesimp>
                 <Korean>항구</Korean>
                 <French>Port maritime</French>
             </Key>
             <Key ID="STR_milbase">
-                <Original>%1 Military Base</Original>
+                <Original>%1 Compound</Original>
                 <Russian>Военная база %1</Russian>
                 <Chinesesimp>%1 军事基地</Chinesesimp>
                 <Korean>%1 군사 기지</Korean>
@@ -6412,7 +6419,7 @@
                 <French>Ravitaillement en carburant</French>
             </Key>
             <Key ID="STR_milAdministration">
-                <Original>Military Administration</Original>
+                <Original>Stash House</Original>
                 <Russian>Военная администрация</Russian>
                 <Chinesesimp>军事管理机构</Chinesesimp>
                 <Korean>군 행정부</Korean>
@@ -7455,7 +7462,7 @@
                 <French>Menu du commandant</French>
             </Key>
             <Key ID="STR_rebel_menu_header">
-                <Original>Rebel Menu</Original>
+                <Original>Gang Menu</Original>
                 <Russian>Меню повстанца</Russian>
                 <Chinesesimp>抵抗军菜单</Chinesesimp>
                 <Korean>반군 메뉴</Korean>
@@ -7840,7 +7847,7 @@
                 <French>Vol de l'hélicoptère à butin</French>
             </Key>
             <Key ID="STR_commander_menu_loot_heli_tooltip">
-                <Original>Rebel helicopter arrives and helps with collecting scattered loot and drops crate with gathered loot at the marked zone.</Original>
+                <Original>Gang helicopter arrives and helps with collecting scattered loot and drops crate with gathered loot at the marked zone.</Original>
                 <Russian>Прилетает вертолет повстанцев, помогает собрать разбросанную добычу и сбрасывает ящик с собранной добычей в отмеченной зоне.</Russian>
                 <Chinesesimp>抵抗军直升机抵达并帮助收集散落的战利品，并将装有收集到的战利品的箱子丢在标记区域。</Chinesesimp>
                 <Korean>아군 헬리콥터가 도착하여 흩어진 전리품을 모으는 것을 돕고 표시된 구역이 모인 전리품과 함께 상자를 떨어뜨립니다.</Korean>
@@ -8708,7 +8715,7 @@
                 <French>Permet au commandant d'annuler les choix des troupes rebelles en matière d'armes et d'équipement. Réservé aux commandants EXPÉRIMENTÉS qui savent ce qu'ils font.</French>
             </Key>
             <Key ID="STR_antistasi_dialogs_hq_button_rebel_loadouts_menu_title_text">
-                <Original>Rebel Loadouts</Original>
+                <Original>Gang Loadouts</Original>
                 <Russian>Снаряжение повстанцев</Russian>
                 <Chinesesimp>抵抗军装备</Chinesesimp>
                 <Korean>반군 로드아웃</Korean>
@@ -9829,14 +9836,14 @@
                 <French>Un %1 interfère avec nos opérations dans la région. Allez-y et détruisez-le avant %2.</French>
             </Key>
             <Key ID="STR_CON_Outpost_outposts_task">
-                <Original>Take Outpost</Original>
+                <Original>Raid Gang Safehouse</Original>
                 <Russian>Захватите аванпост</Russian>
                 <Chinesesimp>占领哨站</Chinesesimp>
                 <Korean>전초 기지 점령</Korean>
                 <French>Prendre l'avant-poste</French>
             </Key>
             <Key ID="STR_CON_Outpost_outposts_desc">
-                <Original>A %1 is disturbing our operations in the area. Go there and capture it before %2.</Original>
+                <Original>A rival gang's %1 safehouse is operating in the area. Go there and take it over before %2.</Original>
                 <Russian>%1 мешает нашим операциям в окрестностях. Отправляйтесь туда и уничтожьте его до %2.</Russian>
                 <Chinesesimp>%1 正在扰乱我们在该地区的行动。 去那里，在 %2 之前占领它。</Chinesesimp>
                 <Korean>%1은(는) 해당 지역에서의 우리 작전을 방해하고 있습니다. 해당 지역으로 가서 %2 이전까지 점령하십시오.</Korean>
@@ -9886,7 +9893,7 @@
                 <French>Saisir l'administration</French>
             </Key>
             <Key ID="STR_CON_MilAdmin_desc">
-                <Original>A military administration forces their rule on the local population. We should deal with it so the people can live freely. Free any prisoners you find and kill the military officer stationed there to seize it. Do this before %2.</Original>
+                <Original>A rival gang stash house is enforcing their rule on the local turf. We should deal with it so the people can live freely. Free any prisoners you find and kill the gang leader stationed there to take it over. Do this before %2.</Original>
                 <Russian>Военная администрация населенного пункта %1 утверждает свое господство и применяет силу к нашему населению, мы должны разобраться с этим, чтобы люди смогли вздохнуть спокойно. Убейте военного администратора для захвата. Сделайте это до %2.</Russian>
                 <Chinesesimp>一个卡瓦拉的军事管理机构宣称他们对我们人民的统治和武力，我们应该处理这个问题，这样人民才能松一口气。杀死军事行政官以夺取它。在%2之前。</Chinesesimp>
                 <Korean>해당 도시의 군 행정부는 우리 국민들에게 그들의 통치와 무력행사의 정당성을 주장합니다. 우린 사람들이 자유롭게 숨쉴 수 있도록 그들을 처리해야 합니다. 군 행정부의 관리자를 죽이고 점령하십시오. %2 이전에 완료하십시오.</Korean>
@@ -9949,28 +9956,28 @@
                 <French>Un officier de haut rang %5 se déplacera de %1 à %2 à %3. Interceptez son véhicule et éliminez-le. Nous devons le faire avant %4.</French>
             </Key>
             <Key ID="STR_A3A_Missions_AS_specOP_task_header">
-                <Original>Eliminate SpecOps team</Original>
+                <Original>Eliminate Elite Hit Squad</Original>
                 <Russian>Устраните отряд спецназа</Russian>
                 <Chinesesimp>消灭特遣队</Chinesesimp>
                 <Korean>특수부대 팀 제거</Korean>
                 <French>Éliminer l'équipe SpecOps</French>
             </Key>
             <Key ID="STR_A3A_Missions_AS_specOP_task_desc">
-                <Original>We have spotted a %1 SpecOps team patrolling around a %2. Eliminate them and we will have one less problem. Do this before %3. Be careful, they are very experienced and tough boys.</Original>
+                <Original>The %1 gang has sent their best shooters to patrol around %2. Take them out before %3 and we'll have one less crew to worry about. Watch yourself - these aren't some street punks, they're stone cold killers.</Original>
                 <Russian>Мы обнаружили отряд специального назначения %1, патрулирующий окрестности %2. Устраните их и у нас будет на одну проблему меньше. Сделайте это до %3. Будьте осторожны - они довольно профессиональные и крепкие ребята.</Russian>
                 <Chinesesimp>我们发现了 %1 特遣队在 %2 周围巡逻。 消除它们，这样我们就会少一个问题。 在 %3 之前执行此任务。 小心，他们是训练有素装备精良的士兵。</Chinesesimp>
                 <Korean>%1의 특수부대 팀이 %2 주위를 순찰하는 걸 발견했습니다. 그들을 제거하면 우린 문제가 하나 줄어들 것입니다. %3 이전에 완료하십시오. 조심하십시오, 그들은 저렇게 보여도 만만한 녀석들이 아닙니다.</Korean>
                 <French>Nous avons repéré une équipe de %1 SpecOps qui patrouille autour d'un %2. Éliminez-les et nous aurons un problème de moins. Faites-le avant %3. Faites attention, ce sont des gars très expérimentés et très durs.</French>
             </Key>
             <Key ID="STR_A3A_Missions_AS_Traitor_task_header">
-                <Original>Kill the Traitor</Original>
+                <Original>Eliminate the Snitch</Original>
                 <Russian>Убейте предателя</Russian>
                 <Chinesesimp>杀死内鬼</Chinesesimp>
                 <Korean>배신자 사살</Korean>
                 <French>Tuer le traître</French>
             </Key>
             <Key ID="STR_A3A_Missions_AS_Traitor_task_desc">
-                <Original>A traitor has scheduled a meeting with the %1 in %2. Kill him before he provides enough intel to give us trouble. Do this before %3. We don't know exactly where this meeting will happen but you will be able to find the building he is in by the nearby offroad vehicle and %1 presence.</Original>
+                <Original>We got a rat in our crew meeting with the %1 cops in %2. Take out this snitch before he spills everything about our operation. Do it before %3. We don't know the exact spot, but look for the building with a parked car and %1 security nearby.</Original>
                 <Russian>Предатель назначил встречу с %1 в %2. Убейте его до того как он выдаст достаточно информации о нас. Сделайте это до %3. Мы не знаем точно где произойдёт эта встреча. Вы узнаете конкретное здание по припаркованному рядом автомобилю и присутствию охраны от %1.</Russian>
                 <Chinesesimp>内鬼已安排在 %2 与 %1 会面。 在他提供足够的情报给我们带来麻烦之前杀了他。 在 %3 之前执行此任务。 我们不知道这次会议的确切地点。 你要通过识别停在附近的载具和 %1 携带的安保人员，找到在哪个建筑交易。</Chinesesimp>
                 <Korean>배신자가 %2에서 %1과의 만남을 예약했습니다. 그가 우리에게 문제를 일으킬 만큼 충분한 정보를 제공하기 전에 그를 죽이십시오. %3 이전에 완료하십시오. 우린 이 만남이 어디서 일어날 지 모릅니다. 근처 차량 및 %1의 존재로 건물을 알아볼 수 있습니다.</Korean>
@@ -10039,14 +10046,14 @@
                 <French>Un convoi en provenance de %1 est sur le point de partir à %2. Il fournira du carburant à %3. Essayez de l'intercepter. Volez ou détruisez ce camion avant qu'il n'atteigne sa destination.</French>
             </Key>
             <Key ID="STR_A3A_Missions_AS_Convoy_task_header_armor">
-                <Original>Intercept Armored Convoy</Original>
+                <Original>Intercept Armored Vehicles</Original>
                 <Russian>Перехватите конвой бронетехники</Russian>
                 <Chinesesimp>拦截装甲车队</Chinesesimp>
                 <Korean>장갑차량 호송대 방해</Korean>
                 <French>Intercepter un convoi blindé</French>
             </Key>
             <Key ID="STR_A3A_Missions_AS_Convoy_task_dest_armor">
-                <Original>A convoy from the %1 is about to depart at %2. It will reinforce the %3 with armored vehicles. Try to intercept it. Steal or destroy that armor before it reaches its destination.</Original>
+                <Original>The %1 gang is moving armored vehicles from %2 to reinforce %3. Intercept and steal or destroy those vehicles before they arrive.</Original>
                 <Russian>Конвой из %1 скоро начнёт движение в пункт назначения в %2. Он усилит %3 тяжелой техникой. Попробуйте перехватить его. Украдите или уничтожьте бронетехнику до того как она достигнет точки назначения.</Russian>
                 <Chinesesimp>来自 %1 的车队即将在 %2 出发。 它将用装甲车增援 %3。 尝试拦截它。 在卡车到达目的地之前偷走或摧毁它。</Chinesesimp>
                 <Korean>%1의 호송 차량이 %2에서 출발하려고 합니다. %3을 장갑 차량으로 증원할 것입니다. 그들을 방해하십시오. 목적지에 도착하기 전에 차량을 훔치거나 파괴하십시오.</Korean>
@@ -10221,14 +10228,14 @@
                 <French>Notre avion va déposer une cargaison à %1. Allez-y et lancez une grenade fumigène sur le sol, le pilote remarquera le signal et larguera la cargaison. Apportez la cargaison au QG. Faites-le avant %2.</French>
             </Key>
             <Key ID="STR_A3A_Missions_LOG_Ammo_task_header">
-                <Original>Steal or Destroy Ammo Truck</Original>
+                <Original>Hijack Drug Shipment</Original>
                 <Russian>Угоните или уничтожьте грузовик с боеприпасами</Russian>
                 <Chinesesimp>偷窃或摧毁弹药车</Chinesesimp>
                 <Korean>탄약트럭 노획 또는 파괴</Korean>
                 <French>Voler ou détruire un camion de munitions</French>
             </Key>
             <Key ID="STR_A3A_Missions_LOG_Ammo_task_desc">
-                <Original>We've spotted an ammo truck in the %1. Go there and destroy or steal it. Do it before %2.</Original>
+                <Original>We've spotted a rival gang's drug shipment truck in %1. Go there and destroy or steal it. Do it before %2.</Original>
                 <Russian>Мы заметили грузовик с боеприпасами в %1. Идите туда и либо угоните его в штаб, либо уничтожьте. Сделайте это до %2.</Russian>
                 <Chinesesimp>我们在 %1 发现了一辆弹药卡车。 去摧毁或偷走它。 在 %2 之前完成。</Chinesesimp>
                 <Korean>%1에서 탄약트럭이 포착되었습니다. 가서 파괴하거나 노획하십시오. %2 이전에 완료하십시오.</Korean>
@@ -10291,64 +10298,247 @@
                 <French>L'hélicoptère %1 avec une cargaison de valeur a été abattu à %2. Apportez la cargaison de l'hélicoptère au QG avant l'arrivée de l'équipe de secours ennemie. Nous devons l'obtenir avant %3. Les troupes ennemies de première ligne ont déjà trouvé le site du crash et le gardent.</French>
             </Key>
             <Key ID="STR_A3A_Missions_LOG_crashsite_task_header">
-                <Original>Reconnaissance Vehicle Crash Site</Original>
+                <Original>Smuggler Plane Crash</Original>
                 <Russian>Направляйтесь на предпологаемое место крушения</Russian>
                 <Chinesesimp>侦察坠毁现场</Chinesesimp>
                 <Korean>정찰 차량 파괴 현장</Korean>
             </Key>
             <Key ID="STR_A3A_Missions_LOG_crashsite_task_desc">
-                <Original>%1s' reconnaissance vehicle sent a distress signal. The vehicles trajectory suggests that the crash is expected to happen at %2. Collect the data and bring it back to HQ before the enemy recovery team. We must get it before %3. Enemy frontline troops are on their way to recover the data.</Original>
+                <Original>A smuggler plane carrying valuable cargo crashed at %2. Get there and secure the weapons/drugs before the %1s' recovery team. We must get it before %3. Their enforcers are already on the way.</Original>
                 <Russian>Транспорт %1 c разведданными был подбит в %2. Соберите их и доставьте в штаб до того как их заберёт вражеская эвакуационная команда. Мы должны сделать это %3. Вражеские передовые отряды уже в пути.</Russian>
                 <Chinesesimp>%1s 的侦察机发出求救信号。车辆轨迹表明坠机预计发生在 %2。收集数据并在敌方恢复小组到达之前将其带回总部。我们必须在 %3 之前拿到它。敌方前线部队正在前往恢复数据的途中。</Chinesesimp>
                 <Korean>%1의 정찰 차량이 구조 신호를 보냈습니다. 차량의 궤적을 보면 충돌은 %2에서 발생한 것으로 예상됩니다. 데이터를 수집하여 적의 구조팀보다 먼저 본부로 가져오십시오. %3 이전에 가져와야 합니다. 적의 최전선 부대가 데이터를 복구하기 위해 출발했습니다.</Korean>
             </Key>
             <Key ID="STR_A3A_Missions_LOG_crashsite_task_alt">
-                <Original>Deliver the crashsite data to the arms dealer. He will pay handsomely! Petros won't be too upset about it.</Original>
+                <Original>Deliver the cargo to a black market dealer. They'll pay well for it!</Original>
                 <Russian>Доставьте данные торговцу оружием. Он щедро за них заплатит (Петрос не сильно расстроится).</Russian>
                 <Chinesesimp>将坠机现场数据交给军火商。他会付给他丰厚的报酬！Petros 不会对此太难过。</Chinesesimp>
                 <Korean>충돌 현장 데이터를 암거래상에게 전달하십시오. 그는 후하게 대가를 쳐줄 겁니다! 페트로스는 별로 화내지 않을 것입니다.</Korean>
             </Key>
             <Key ID="STR_A3A_Missions_SUPP_Supplies_task_header">
-                <Original>Deliver Supplies to %1</Original>
+                <Original>Collect Protection Money from %1</Original>
                 <Russian>Доставьте припасы в %1</Russian>
                 <Chinesesimp>将物资运送到 %1</Chinesesimp>
                 <Korean>%1에 보급품 전달</Korean>
                 <French>Livrer des fournitures à %1</French>
             </Key>
             <Key ID="STR_A3A_Missions_SUPP_Supplies_task_desc">
-                <Original>%1 is in need of supplies. We may improve our relationship with the town if we are the ones who provide them. I have placed a crate with supplies near our HQ. Deliver the crate to the town center and distribute supplies to the population. Do this before %2.</Original>
+                <Original>It's time to collect protection money from businesses in %1. I've prepared a case for the collections near HQ. Take it to the town center and collect from the local businesses. Let them know who runs this territory. Do this before %2.</Original>
                 <Russian>Население %1 нуждается в гуманитарных поставках. Мы можем улучшить отношение к нам в этом населённом пункте если мы предоставим им всё необходимое.  У нас тут в шатбе завалялся ящик с припасами, доставьте этот ящик в центр населённого пункта и раздайте припасы населению. Сделайте это до %2.</Russian>
                 <Chinesesimp>%1 的人民需要物资。 如果我们是提供它们的人，我们可能会改善与该城市的关系。 我在总部附近放了一个装有补给品的箱子。 将箱子运送到 %1 市中心并向居民分发补给品。 在 %2 之前执行此任务。</Chinesesimp>
                 <Korean>%1의 주민들이 보급품을 필요로 합니다. 우리가 제공해준다면 해당 도시의 우호도가 증가할 것입니다. %1 도심부에 화물을 배달하고 보급품을 주민들에게 나눠주십시오. %2 이전에 완료하십시오.</Korean>
                 <French>%1 population a besoin de fournitures. Nous pouvons améliorer nos relations avec cette ville si nous sommes ceux qui les fournissent. J'ai placé une caisse de ravitaillement près de notre QG. Livrez la caisse au centre de la ville de %1 et distribuez les vivres à la population. Faites-le avant %2.</French>
             </Key>
             <Key ID="STR_A3A_Missions_SUPP_Supplies_tip_header">
-                <Original>Delivery of supplies</Original>
+                <Original>Protection Racket</Original>
                 <Russian>Доставка припасов</Russian>
                 <Chinesesimp>物资配送</Chinesesimp>
                 <Korean>보급품 배달</Korean>
                 <French>Livraison de fournitures</French>
             </Key>
             <Key ID="STR_A3A_Missions_SUPP_Supplies_tip">
-                <Original>Deliver this box to %1 locality center, unload it to start distributing supplies to people.</Original>
+                <Original>Take this case to %1 town center and unload it to start collecting protection money from local businesses.</Original>
                 <Russian>Доставьте этот ящик в центр населенного пункта %1, разгрузите его чтобы начать раздачу припасов людям.</Russian>
                 <Chinesesimp>把这个箱子送到%1的地区中心，卸下它，向人们分发物资。</Chinesesimp>
                 <Korean>해당 상자를 %1의 중심부에 배달하고, 주민들에게 보금품을 나누기 위해선 짐을 내리십시오.</Korean>
                 <French>Livrez cette boîte au centre de la localité %1, déchargez-la pour commencer à distribuer des fournitures aux gens.</French>
             </Key>
             <Key ID="STR_A3A_Missions_SUPP_Supplies_enemynear">
-                <Original>Keep the area clear of hostiles for %1 more seconds.</Original>
+                <Original>Keep collecting for %1 more seconds. Don't let rival gang members interrupt!</Original>
                 <Russian>Не пускайте врагов к ящику в течение %1 секунд.</Russian>
                 <Chinesesimp>保持该区域没有敌人 %1 秒。</Chinesesimp>
                 <Korean>%1초 동안 적이 없도록 하십시오.</Korean>
                 <French>Gardez la zone exempte d'hostiles pendant %1 secondes supplémentaires.</French>
             </Key>
             <Key ID="STR_A3A_Missions_SUPP_Supplies_success">
-                <Original>Supplies have been successfully delivered and distributed amongst the population. %1's people love you!</Original>
+                <Original>Protection money collected successfully from %1. The locals know who's in charge now!</Original>
                 <Russian>Припасы были успешно доставлены и распространены среди населения. Народ %1 любит вас!</Russian>
                 <Chinesesimp>物资已成功交付并分发给民众。 %1人爱你！</Chinesesimp>
                 <Korean>보급품이 성공적으로 배달되고 주민들에게 나눠졌습니다. %1의 주민들은 이제 당신들을 사랑합니다!</Korean>
                 <French>Les fournitures ont été livrées et distribuées avec succès à la population. Les gens de "%1" vous aiment !</French>
+            </Key>
+            <Key ID="STR_A3A_Missions_AS_Judge_task_header">
+                <Original>Intimidate the Judge</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_AS_Judge_task_desc">
+                <Original>There's a judge in %1 who's been causing problems for our operations. They're presiding over gang-related cases and handing down harsh sentences. We need to send a message. You can eliminate them permanently or kidnap them briefly to make our point clear. Your choice, but make it count. Complete this before %2.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_AS_Judge_action_kidnap">
+                <Original>Kidnap Judge</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_AS_Judge_kidnapped_header">
+                <Original>Judge Captured</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_AS_Judge_kidnapped_text">
+                <Original>You've captured the judge. Hold them for a few minutes to make your point, then they'll be released with a message.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Chop_task_header">
+                <Original>Chop Shop Delivery</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Chop_task_desc">
+                <Original>We've got a buyer lined up for a %1 from %2. Steal it and deliver to our chop shop in %3 before the heat gets too intense. Watch out - these vehicles have trackers that'll alert the cops after a few minutes. Complete this before %4.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Chop_marker_target">
+                <Original>Target Vehicle</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Chop_marker_shop">
+                <Original>Chop Shop</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Chop_tracker_header">
+                <Original>Tracker Active!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Chop_tracker_text">
+                <Original>The vehicle's tracker is active! Police are on their way to your location!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Chop_bonus_header">
+                <Original>Condition Bonus</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Chop_bonus_text">
+                <Original>You delivered the vehicle in excellent condition! +%1% bonus payment!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_task_header">
+                <Original>Money Laundering Run</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_task_desc">
+                <Original>We've got dirty money stashed in %1 locations that needs to get clean. Pick up the cash from each stash house and deliver it all to our front business in %2. Watch out for police checkpoints on the way. Get this done before %3.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_marker_stash">
+                <Original>Stash House %1</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_marker_laundry">
+                <Original>Front Business</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_action_collect">
+                <Original>Collect Money</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_collected_header">
+                <Original>Money Collected</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_collected_text">
+                <Original>Collected $%1. Get it to the laundry location!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_novehicle_header">
+                <Original>No Vehicle</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_novehicle_text">
+                <Original>You need the laundry vehicle nearby to collect the money!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_checkpoint_header">
+                <Original>Police Checkpoint Ahead</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_checkpoint_text">
+                <Original>Police have set up a checkpoint on your route. Find another way or prepare for a confrontation.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_perfect_header">
+                <Original>Perfect Run!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_LOG_Launder_perfect_text">
+                <Original>You collected all the money! Full payment received.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_task_header">
+                <Original>Rescue the Boss's Family</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_task_desc">
+                <Original>A rival gang has kidnapped someone close to the boss and they're holding them in %1. This is personal. Get them out alive and bring them back to HQ. If they die, there will be hell to pay. You have until %2.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_action_free">
+                <Original>Free Hostage</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_freed_header">
+                <Original>Hostage Freed</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_freed_text">
+                <Original>Get them back to HQ safely!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_alarm_header">
+                <Original>Alarm Triggered!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_alarm_text">
+                <Original>The rivals know you're here! Reinforcements are coming!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_reinforcements_header">
+                <Original>Reinforcements Arrived!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_reinforcements_text">
+                <Original>Rival gang reinforcements have arrived!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_success_header">
+                <Original>Family Rescued</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_success_text">
+                <Original>The boss's family member is safe. The boss is very grateful.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_dead_header">
+                <Original>Mission Failed</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_RES_Hostage_dead_text">
+                <Original>The hostage is dead. The boss will not forgive this failure.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_DES_Lab_task_header">
+                <Original>Destroy Rival Drug Lab</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_DES_Lab_task_desc">
+                <Original>A rival gang is running a drug lab in %1 that's cutting into our profits. Destroy all their equipment to shut it down. Be careful - these places are usually booby-trapped. Complete this before %2.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_DES_Lab_explosion_header">
+                <Original>Chemical Explosion!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_DES_Lab_explosion_text">
+                <Original>The lab equipment is destroyed! Get clear of the chemical explosion!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_task_header">
+                <Original>Take Over Nightclub</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_task_desc">
+                <Original>There's a nightclub in %1 that's currently under rival gang control. Take it over and hold it to establish it as our territory. This could be a good source of income. Complete this before %2.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_hold_header">
+                <Original>Area Cleared</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_hold_text">
+                <Original>Hold the nightclub for %1 seconds to establish control!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_contested_header">
+                <Original>Area Contested</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_contested_text">
+                <Original>The area is under attack! Clear it again to continue.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_counterattack_header">
+                <Original>Counterattack Incoming!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_counterattack_text">
+                <Original>Rival gang reinforcements are moving in to retake the club!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_success_header">
+                <Original>Nightclub Secured</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_CON_Club_success_text">
+                <Original>The nightclub is now under our control. This territory is ours!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Contraband_task_header">
+                <Original>Smuggle Weapons Shipment</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Contraband_task_desc">
+                <Original>A weapons shipment has arrived at %1. Pick it up and deliver it to our distribution point in %2 before the deadline. Watch out for police checkpoints and rival gangs who might try to steal our merchandise. Complete this before %3.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Contraband_marker_pickup">
+                <Original>Weapons Pickup</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Contraband_marker_delivery">
+                <Original>Distribution Point</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Contraband_ambush_header">
+                <Original>Ambush!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Contraband_ambush_text">
+                <Original>A rival gang is trying to steal our weapons!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Contraband_success_header">
+                <Original>Weapons Delivered</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Contraband_success_text">
+                <Original>The weapons have been successfully delivered to our distribution network!</Original>
             </Key>
             <Key ID="STR_A3A_Missions_REP_Antenna_task_header">
                 <Original>Tower Rebuild Disrupt</Original>
@@ -10379,13 +10569,13 @@
                 <French>Un groupe de prisonniers de guerre attend d'être exécuté à %1. Nous devons les sauver avant %2. Amenez-les au QG.</French>
             </Key>
             <Key ID="STR_A3A_Missions_RES_Deserters_task_header">
-                <Original>Rescue Deserters</Original>
+                <Original>Recruit Muscle</Original>
                 <Russian>Спасите дезертиров</Russian>
                 <Chinesesimp>逃兵营救</Chinesesimp>
                 <Korean>탈영병 구조</Korean>
             </Key>
             <Key ID="STR_A3A_Missions_RES_Deserters_task_desc">
-                <Original>A group of enemy deserters is hiding at the %1, they are hunted by enemy group. We must rescue them before %2. Bring them to HQ.</Original>
+                <Original>Some skilled fighters are looking to join a crew at %1. They're being hunted by a rival gang. Rescue them before %2 and bring them to HQ.</Original>
                 <Russian>Группа вражеских дезертиров прячется в %1, их преследует вражеская группа. Мы должны спасти их до %2. Привезите их в штаб. </Russian>
                 <Chinesesimp>一群敌方逃兵躲藏在 %1，他们正在被敌方追捕。我们必须在 %2 之前救出他们。将他们带到总部。</Chinesesimp>
                 <Korean>탈주자 구조적의 탈영병 무리가 %1에 숨어 있고, 적 부대에게 쫓기고 있습니다. %2 이전에 구출해야 합니다. 본부로 데려오십시오.</Korean>
@@ -10419,14 +10609,14 @@
                 <French>Un groupe de supporters civils de %1 a été arrêté à %2 et est sur le point d'être envoyé en prison. Allez-y, libérez-les et amenez-les au QG pour qu'ils rejoignent notre cause. Faites-le avant %3.</French>
             </Key>
             <Key ID="STR_A3A_Missions_RES_Refugees_task_header_2">
-                <Original>Rescue Refugees</Original>
+                <Original>Protect Witnesses</Original>
                 <Russian>Спасите беженцев</Russian>
                 <Chinesesimp>拯救难民</Chinesesimp>
                 <Korean>난민 구출</Korean>
                 <French>Sauver les réfugiés</French>
             </Key>
             <Key ID="STR_A3A_Missions_RES_Refugees_task_desc_2">
-                <Original>A group of refugees is hiding in %1 waiting for evacuation. We have to find them before %2 does. If not, it is certain death for them. Bring them back to HQ. Do this before %3.</Original>
+                <Original>A group of civilians who witnessed a gang hit is hiding in %1. We need to get them to safety before the %2 gang finds them. Bring them to HQ before %3.</Original>
                 <Russian>Группа беженцев скрывается в %1, ожидая эвакуации. Мы должны найти их до того как их найдут %2. Если мы не успеем они, вероятно, умрут. Верните их в штаб. Сделайте это до %3.</Russian>
                 <Chinesesimp>一群难民躲在%1等待撤离。 我们必须在 %2 之前找到它们。 否则，他们必死无疑。 把他们带回总部。 在 %3 之前执行此任务。</Chinesesimp>
                 <Korean>난민 일행이 %1에 숨어서 구출을 기다리고 있습니다. %2이(가) 발견하기 전에 먼저 찾아야 합니다. 그렇지 않으면 그들은 확실하게 죽을 것입니다. 그들을 본부로 데려오십시오. %3 이전에 완료하십시오.</Korean>

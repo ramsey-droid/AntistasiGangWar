@@ -39,24 +39,24 @@ private _hasEF = "ef" in A3A_enabledDLC;
 
 ["vehiclesBasic", ["O_Quadbike_01_F"]] call _fnc_saveToTemplate;
 
-private _unarmedVehicles = ["O_MRAP_02_F"];
-private _armedVehicles = ["O_MRAP_02_hmg_F", "O_MRAP_02_gmg_F"];
-["vehiclesTrucks", ["O_Truck_02_transport_F", "O_Truck_02_covered_F", "O_Truck_03_transport_F", "O_Truck_03_covered_F"]] call _fnc_saveToTemplate;
-private _cargoTrucks = ["O_Truck_02_transport_F", "O_Truck_02_covered_F", "O_Truck_03_transport_F", "O_Truck_03_covered_F","O_UGV_01_F"];
-["vehiclesAmmoTrucks", ["O_Truck_02_Ammo_F", "O_Truck_03_ammo_F"]] call _fnc_saveToTemplate;
-["vehiclesRepairTrucks", ["O_Truck_02_box_F", "O_Truck_03_repair_F"]] call _fnc_saveToTemplate;
-["vehiclesFuelTrucks", ["O_Truck_03_fuel_F", "O_Truck_02_fuel_F"]] call _fnc_saveToTemplate;
-["vehiclesMedical", ["O_Truck_02_medical_F", "O_Truck_03_medical_F"]] call _fnc_saveToTemplate;
-private _lightAPCs = ["O_APC_Wheeled_02_rcws_v2_F"];
-["vehiclesAPCs", [ "O_APC_Wheeled_02_rcws_v2_F"]] call _fnc_saveToTemplate;
-private _IFVs = ["O_APC_Tracked_02_cannon_F"];
-private _airborneVehicles = ["O_APC_Wheeled_02_rcws_v2_F","O_UGV_01_rcws_F"];
-["vehiclesLightTanks", ["O_UGV_01_rcws_F"]] call _fnc_saveToTemplate;
-private _tanks = ["O_MBT_02_cannon_F","O_MBT_02_railgun_F"];
-private _aa = ["O_APC_Tracked_02_AA_F"];
+private _unarmedVehicles = ["CUP_C_Golf4_white_Civ", "CUP_C_Golf4_black_Civ", "CUP_C_Octavia_CIV", "CUP_C_Volha_CR_CIV"];
+private _armedVehicles = ["CUP_I_SUV_ION","CUP_C_UAZ_Open_TK_CIV"];
+["vehiclesTrucks", ["CUP_C_Ural_Civ_03"]] call _fnc_saveToTemplate;
+private _cargoTrucks = ["CUP_C_Ural_Civ_03"];
+["vehiclesAmmoTrucks", ["CUP_C_Ural_Civ_03"]] call _fnc_saveToTemplate;
+["vehiclesRepairTrucks", ["C_Truck_02_box_F"]] call _fnc_saveToTemplate;
+["vehiclesFuelTrucks", ["CUP_I_V3S_Refuel_TKG"]] call _fnc_saveToTemplate;
+["vehiclesMedical", ["CUP_C_Tigr_4x4_CIV"]] call _fnc_saveToTemplate;
+private _lightAPCs = ["CUP_C_Tigr_4x4_CIV"];
+["vehiclesAPCs", ["CUP_C_Tigr_4x4_CIV"]] call _fnc_saveToTemplate;
+private _IFVs = ["CUP_O_GAZ_Vodnik_Unarmed_RU"];
+private _airborneVehicles = ["CUP_C_Tigr_4x4_CIV"];
+["vehiclesLightTanks", ["CUP_O_BRDM2_HQ_CHDKZ"]] call _fnc_saveToTemplate;
+private _tanks = ["CUP_O_BRDM2_HQ_CHDKZ"];
+private _aa = ["CUP_O_UAZ_MG_SLA"];
 
 private _transportBoat = ["O_Boat_Transport_01_F"];
-private _gunBoat = ["O_Boat_Armed_01_hmg_F"];
+private _gunBoat = ["CUP_I_RHIB_RACS"];
 
 private _planesCAS = ["O_Plane_CAS_02_dynamicLoadout_F"];
 private _planesAA = ["O_Plane_CAS_02_dynamicLoadout_F"];
@@ -64,14 +64,14 @@ private _planesAA = ["O_Plane_CAS_02_dynamicLoadout_F"];
 private _planesTransport = [];
 private _gunship = [];
 
-private _helisLight = ["O_Heli_Light_02_unarmed_F"];
-private _transportHelicopters = ["O_Heli_Light_02_unarmed_F"];
+private _helisLight = ["CUP_C_412"];
+private _transportHelicopters = ["CUP_C_412"];
 
 ["vehiclesHelisTransport", _transportHelicopters] call _fnc_saveToTemplate;
-private _helisLightAttack = ["O_Heli_Light_02_dynamicLoadout_F"];
-["vehiclesHelisAttack", ["O_Heli_Attack_02_dynamicLoadout_F"]] call _fnc_saveToTemplate;
+private _helisLightAttack = ["CUP_C_412"];
+["vehiclesHelisAttack", ["CUP_C_412"]] call _fnc_saveToTemplate;
 
-private _airPatrol = ["O_Heli_Light_02_unarmed_F", "O_Heli_Light_02_dynamicLoadout_F"];
+private _airPatrol = ["CUP_C_Mi17_Civilian_RU", "CUP_C_412"];
 
 ["vehiclesArtillery", ["O_MBT_02_arty_F", "I_Truck_02_MRL_F"]] call _fnc_saveToTemplate;
 ["magazines", createHashMapFromArray [
@@ -83,12 +83,12 @@ private _airPatrol = ["O_Heli_Light_02_unarmed_F", "O_Heli_Light_02_dynamicLoado
 private _uavsPortable = ["I_UAV_01_F"];
 
 //Config special vehicles - militia vehicles are mostly used in the early game, police cars are being used by troops around cities -- Example:
-["vehiclesMilitiaTrucks", ["O_Truck_02_transport_F", "O_Truck_02_covered_F"]] call _fnc_saveToTemplate;
-private _militiaLightArmed = ["B_G_Offroad_01_armed_F"];
-private _militiaCars = ["B_G_Offroad_01_F"];
-private _militiaAPCs = ["O_APC_Wheeled_02_rcws_v2_F"];
+["vehiclesMilitiaTrucks", ["CUP_I_SUV_ION","O_T_Truck_02_F"]] call _fnc_saveToTemplate;
+private _militiaLightArmed = ["CUP_C_Tigr_4x4_CIV"];
+private _militiaCars = ["CUP_I_SUV_ION"];
+private _militiaAPCs = ["CUP_C_Tigr_4x4_CIV"];
 
-private _policeVehs = ["B_GEN_Offroad_01_gen_F"];
+private _policeVehs = ["CUP_I_SUV_ION"];
 
 ["staticMGs", ["I_HMG_02_high_F","O_HMG_01_high_F"]] call _fnc_saveToTemplate;
 ["staticAT", ["O_static_AT_F","O_GMG_01_high_F"]] call _fnc_saveToTemplate;
@@ -107,42 +107,6 @@ private _SAM = [];
 
 ["minefieldAT", ["ATMine"]] call _fnc_saveToTemplate;
 ["minefieldAPERS", ["APERSMine", "APERSBoundingMine"]] call _fnc_saveToTemplate;
-
-if (_hasJets) then {
-	#include "..\DLC_content\vehicles\Jets\Vanilla_CSAT.sqf"
-};
-
-if (_hasHelicopters) then {
-    #include "..\DLC_content\vehicles\Helicopters\Vanilla_CSAT.sqf"
-};
-
-if (_hasContact) then {
-    #include "..\DLC_content\vehicles\Contact\police_offroad.sqf"
-};
-
-if (_hasLawsOfWar) then {
-    #include "..\DLC_content\vehicles\Lawsofwar\police_van.sqf"
-};
-
-if (_hasApex) then {
-    #include "..\DLC_content\vehicles\Apex\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasRF) then {
-    #include "..\DLC_content\vehicles\RF\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasTanks) then {
-    #include "..\DLC_content\vehicles\Tanks\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasWs) then {
-    #include "..\DLC_content\vehicles\WS\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasEF) then {
-    #include "..\DLC_content\vehicles\EF\Vanilla_CSAT.sqf"
-};
 
 ["vehiclesAirPatrol", _airPatrol] call _fnc_saveToTemplate;
 ["vehiclesGunBoats", _gunBoat] call _fnc_saveToTemplate;
@@ -188,34 +152,26 @@ if (_hasEF) then {
 ///  Identities   ///
 /////////////////////
 
-["voices", ["Male01PER","Male02PER","Male03PER"]] call _fnc_saveToTemplate;
-["sfVoices", ["male01rus","male02rus","male03rus"]] call _fnc_saveToTemplate;
 
-private _faces = [
-    "PersianHead_A3_01","PersianHead_A3_02","PersianHead_A3_03","PersianHead_A3_04_a","PersianHead_A3_04_l","PersianHead_A3_04_sa"
-];
+["faces", ["LivonianHead_1","LivonianHead_2","LivonianHead_3","LivonianHead_4","LivonianHead_5",
+"LivonianHead_6","LivonianHead_7","LivonianHead_8","LivonianHead_9",
+"RussianHead_1","RussianHead_2","RussianHead_3","Sturrock",
+"WhiteHead_01","WhiteHead_02","WhiteHead_03","WhiteHead_04",
+"WhiteHead_07","WhiteHead_08","WhiteHead_09","WhiteHead_12",
+"WhiteHead_13","WhiteHead_14","WhiteHead_17","WhiteHead_18",
+"WhiteHead_21","WhiteHead_30"]] call _fnc_saveToTemplate;
+["voices", ["Male01RUS","Male02RUS","Male03RUS"]] call _fnc_saveToTemplate;
+["sfVoices", ["male01rus","male02rus","male03rus"]] call _fnc_saveToTemplate;
+"RussianMen" call _fnc_saveNames;
+
 private _sffaces = ["RussianHead_1","RussianHead_2","RussianHead_3","RussianHead_4","RussianHead_5"];
-if (_hasWs) then {
-    _faces append [
-        #include "..\DLC_content\faces\WS\WS_african.sqf"
-    ];
-};
-if (_hasSOG) then {
-    _faces append [
-        #include "..\DLC_content\faces\SOG\SOG_faces_persian.sqf"
-    ];
-    _sffaces append [
-        #include "..\DLC_content\faces\SOG\SOG_faces_russian.sqf"
-    ];
-};
+
 ["faces", _faces] call _fnc_saveToTemplate;
 ["sfFaces", _sffaces] call _fnc_saveToTemplate;
 ["sfInsignia", ["Spetsnaz223rdDetachment", "", ""]] call _fnc_saveToTemplate;
 
 ["insignia", ["GryffinRegiment", "", ""]] call _fnc_saveToTemplate;
 ["milInsignia", ["CSAT_ScimitarRegiment", "", ""]] call _fnc_saveToTemplate;
-
-"TakistaniMen" call _fnc_saveNames;
 
 //////////////////////////
 //       Loadouts       //
@@ -256,7 +212,7 @@ _loadoutData set ["smokeGrenades", ["SmokeShell"]];
 _loadoutData set ["signalsmokeGrenades", ["SmokeShellYellow", "SmokeShellRed", "SmokeShellPurple", "SmokeShellOrange", "SmokeShellGreen", "SmokeShellBlue"]];
 
 private _slglammo = ["UGL_FlareWhite_F", "UGL_FlareWhite_F", "1Rnd_SmokeRed_Grenade_shell", "1Rnd_SmokeGreen_Grenade_shell", "1Rnd_SmokeBlue_Grenade_shell"];
-private _glammo = ["1Rnd_HE_Grenade_shell", "1Rnd_HE_Grenade_shell", "1Rnd_Smoke_Grenade_shell"];
+private _glammo = ["CUP_1Rnd_HE_GP25_M", "CUP_1Rnd_SMOKE_GP25_M"];
 
 if (_hasRF) then {
     _slglammo pushBack "1Rnd_RC40_HE_shell_RF";
@@ -287,20 +243,20 @@ if (_hasArtOfWar) then {
 _loadoutData set ["cloakUniforms", ["U_O_FullGhillie_ard", "U_O_FullGhillie_sard", "U_O_GhillieSuit"]];
 _loadoutData set ["cloakVests", ["V_HarnessO_brn", "V_TacVest_khk"]];
 
-_loadoutData set ["traitorUniforms", ["U_O_officer_noInsignia_hex_F"]];
-_loadoutData set ["traitorVests", ["V_TacVest_brn", "V_TacVest_khk", "V_BandollierB_cbr", "V_BandollierB_khk"]];
-_loadoutData set ["traitorHats", ["H_Cap_tan", "H_Beret_CSAT_01_F"]];
+_loadoutData set ["traitorUniforms", ["CUP_U_C_Tracksuit_03"]];
+_loadoutData set ["traitorVests", ["CUP_V_C_Police_Holster"]];
+_loadoutData set ["traitorHats", ["CUP_H_C_Beanie_04"]];
 
-_loadoutData set ["uniforms", ["U_O_CombatUniform_ocamo"]];
+_loadoutData set ["uniforms", ["CUP_U_C_racketeer_03","CUP_U_C_racketeer_04","CUP_U_C_Tracksuit_02","CUP_U_C_Tracksuit_01","CUP_U_C_Woodlander_01","CUP_U_C_Woodlander_04"]];
 _loadoutData set ["vests", []];
 _loadoutData set ["Hvests", []];
 _loadoutData set ["glVests", []];
 _loadoutData set ["backpacks", []];
-_loadoutData set ["atBackpacks", ["B_Carryall_ocamo"]];
-_loadoutData set ["longRangeRadios", ["B_RadioBag_01_hex_F"]];
+_loadoutData set ["atBackpacks", ["CUP_B_RUS_Backpack"]];
+_loadoutData set ["longRangeRadios", ["CUP_B_RUS_Backpack"]];
 _loadoutData set ["helmets", []];
-_loadoutData set ["slHat", ["H_Beret_CSAT_01_F", "H_MilCap_ocamo"]];
-_loadoutData set ["sniHats", ["H_Booniehat_khk"]];
+_loadoutData set ["slHat", ["CUP_H_RUS_TSH_4_Brown", "CUP_H_C_Ushanka_03"]];
+_loadoutData set ["sniHats", ["CUP_H_FR_BeanieGreen"]];
 
 //Item *set* definitions. These are added in their entirety to unit loadouts. No randomisation is applied.
 _loadoutData set ["items_medical_basic", ["BASIC"] call A3A_fnc_itemset_medicalSupplies]; //this line defines the basic medical loadout for vanilla
@@ -336,20 +292,22 @@ _loadoutData set ["items_crew_extras", []];
 _loadoutData set ["items_unarmed_extras", []];
 
 _loadoutData set ["glasses", [
-    "G_Aviator",
-    "G_Shades_Black",
-    "G_Shades_Blue",
-    "G_Shades_Green",
-    "G_Shades_Red",
-    "G_Sport_Red",
-    "G_Sport_Blackyellow",
-    "G_Sport_BlackWhite",
-    "G_Sport_Checkered",
-    "G_Sport_Blackred",
-    "G_Sport_Greenblack"
+    "G_Balaclava_blk",
+    "G_Balaclava_oli",
+    "G_Bandanna_oli",
+    "CUP_G_RUS_Ratnik_Balaclava_Green_1",
+    "CUP_G_RUS_Ratnik_Balaclava_Green_2",
+    "CUP_G_RUS_Ratnik_Balaclava_Green_3",
+    "CUP_G_RUS_Ratnik_Balaclava_Olive_1",
+    "CUP_G_RUS_Ratnik_Balaclava_Winter_Green_2",
+    "CUP_G_Scarf_Face_Blk",
+    "CUP_RUS_Balaclava_blk",
+    "CUP_RUS_Balaclava_grn",
+    "CUP_RUS_Balaclava_rgr",
+    "CUP_RUS_Balaclava_tan"
 ]];
 
-_loadoutData set ["goggles", ["G_Lowprofile"]];
+_loadoutData set ["goggles", ["CUP_G_WristWatch"]];
 
 //TODO - ACE overrides for misc essentials, medical and engineer gear
 
@@ -474,8 +432,9 @@ _eliteLoadoutData set ["sniperRifles", [
 ["srifle_GM6_F", "", "", "optic_SOS", ["5Rnd_127x108_Mag", "5Rnd_127x108_APDS_Mag"], [], ""]
 ]];
 _eliteLoadoutData set ["sidearms", [
-["hgun_Pistol_heavy_02_F", "", "acc_flashlight_pistol", "optic_Yorris", [], [], ""],
-["hgun_Rook40_F", "", "", "", [], [], ""]
+["CUP_hgun_Makarov", "", "CUP_acc_LCU_PM_Laser", "", [], [], ""],
+["CUP_hgun_PB6P9", "", "", "", [], [], ""],
+["CUP_hgun_PMM", "", "", "", [], [], ""]
 ]];
 
 /////////////////////////////////
@@ -483,56 +442,50 @@ _eliteLoadoutData set ["sidearms", [
 /////////////////////////////////
 
 private _militaryLoadoutData = _loadoutData call _fnc_copyLoadoutData; 
-_militaryLoadoutData set ["vests", ["V_Chestrig_khk","V_HarnessO_brn"]];
-_militaryLoadoutData set ["glVests", ["V_HarnessOGL_brn","V_TacVest_khk","V_TacVestIR_blk"]];
-_militaryLoadoutData set ["Hvests", ["V_TacVest_brn","V_TacVest_khk","V_TacVestIR_blk"]];
-_militaryLoadoutData set ["backpacks", ["B_TacticalPack_ocamo", "B_Carryall_ocamo", "B_FieldPack_ocamo", "B_Carryall_cbr", "B_Kitbag_cbr"]];
-_militaryLoadoutData set ["helmets", ["H_HelmetO_ocamo", "H_HelmetLeaderO_ocamo"]];
+_militaryLoadoutData set ["vests", ["CUP_V_B_ALICE","CUP_V_C_Police_Holster"]];
+_militaryLoadoutData set ["glVests", ["V_CarrierRigKBT_01_Olive_F"]];
+_militaryLoadoutData set ["Hvests", ["CUP_V_CDF_6B3_2_Green"]];
+_militaryLoadoutData set ["backpacks", ["CUP_B_RUS_Backpack","CUP_B_RPGPack_Khaki"]];
+_militaryLoadoutData set ["helmets", ["CUP_H_SLA_BeanieGreen", "CUP_H_ChDKZ_Beanie","CUP_H_C_Ushanka_03", "CUP_H_C_Ushanka_02", "CUP_H_C_Ushanka_01", "CUP_H_C_Ushanka_04"]];
 _militaryLoadoutData set ["binoculars", ["Rangefinder"]];
 
 _militaryLoadoutData set ["slRifles", [
-["arifle_Katiba_F", "", "acc_flashlight", "optic_Arco_blk_F", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], [], ""],
-["arifle_Katiba_F", "", "acc_flashlight", "optic_Arco", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], [], ""],
-["arifle_Katiba_GL_F", "", "acc_flashlight", "optic_Arco_blk_F", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], _slglammo, ""],
-["arifle_Katiba_GL_F", "", "acc_flashlight", "optic_Arco", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], _slglammo, ""]
+["CUP_arifle_AK47_Early", "", "CUP_acc_XM8_light_module", "", ["CUP_30Rnd_762x39_AK47_M","CUP_20Rnd_Subsonic_762x39_AMD63_M"], [], ""],
+["CUP_arifle_AK74_Early", "", "CUP_acc_XM8_light_module", "", ["CUP_30Rnd_TE1_Green_Tracer_545x39_AK74M_M"], [], ""]
 ]];
 _militaryLoadoutData set ["rifles", [
-["arifle_Katiba_F", "", "acc_flashlight", "optic_ACO_grn", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], [], ""]
+["CUP_arifle_AK47_Early", "", "CUP_acc_XM8_light_module", "", ["CUP_30Rnd_762x39_AK47_M","CUP_20Rnd_Subsonic_762x39_AMD63_M"], [], ""],
+["CUP_arifle_AK74_Early", "", "CUP_acc_XM8_light_module", "", ["CUP_30Rnd_TE1_Green_Tracer_545x39_AK74M_M"], [], ""]
 ]];
 _militaryLoadoutData set ["carbines", [
-["arifle_Katiba_C_F", "", "acc_flashlight", "optic_ACO_grn", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], [], ""]
+["CUP_arifle_OTS14_GROZA_762_Grip", "", "", "", ["CUP_30Rnd_762x39_AK47_M"], [], ""]
 ]];
 _militaryLoadoutData set ["grenadeLaunchers", [
-["arifle_Katiba_GL_F", "", "acc_flashlight", "optic_ACO_grn", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], _glammo, ""]
+["CUP_arifle_AK47_GL_top_rail", "", "CUP_acc_Flashlight", "CUP_optic_MARS", ["CUP_30Rnd_762x39_AK47_M"], _glammo, ""]
 ]];
 
 _militaryLoadoutData set ["SMGs", [
-["SMG_01_F", "", "", "optic_Aco_smg", [], [], ""],
-["SMG_03_camo", "", "", "", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_03C_camo", "", "", "", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_03_TR_camo", "", "acc_flashlight", "optic_Aco_smg", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_03C_TR_camo", "", "acc_flashlight", "optic_Aco_smg", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_03C_TR_camo", "", "acc_flashlight", "optic_Aco_smg", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_02_F", "", "acc_flashlight", "optic_Aco_smg", [], [], ""]
+["CUP_arifle_Sa58s", "CUP_muzzle_mfsup_Zendl", "", "", [], [], ""],
+["CUP_smg_SA61_RIS", "CUP_muzzle_snds_SA61", "CUP_acc_CZ_M3X", "CUP_optic_MRad", ["CUP_50Rnd_B_765x17_Ball_M"], [], ""],
+["CUP_arifle_SR3M_Vikhr", "", "", "", ["CUP_20Rnd_9x39_SP5_VSS_M"], [], ""],
+["CUP_arifle_AKS74U", "", "", "CUP_optic_OKP_7", ["CUP_30Rnd_545x39_AK74_plum_M"], [], ""]
 ]];
 
 _militaryLoadoutData set ["marksmanRifles", [
-    ["srifle_DMR_01_F", "", "", "optic_DMS", [], [], "bipod_02_F_hex"],
-    ["srifle_DMR_01_F", "", "", "optic_NVS", [], [], "bipod_02_F_hex"],
-    ["srifle_DMR_01_F", "", "", "optic_Arco", [], [], "bipod_02_F_hex"],
-    ["srifle_DMR_01_F", "", "", "optic_SOS", [], [], "bipod_02_F_hex"]
+    ["CUP_srifle_SVD", "", "", "CUP_optic_PSO_1", [], [], ""],
+    ["CUP_arifle_FNFAL5061_wooden_railed", "", "", "optic_KHS_old", ["CUP_20Rnd_762x51_FNFAL_M"], [], ""],
+    ["CUP_srifle_VSSVintorez_flash", "", "", "CUP_optic_PSO_1_1", [], [], "bipod_02_F_hex"]
 ]];
 
 _militaryLoadoutData set ["machineGuns", [
-    ["LMG_Zafir_F", "", "acc_flashlight", "optic_Aco", ["150Rnd_762x54_Box", "150Rnd_762x54_Box_Tracer"], [], ""],
-    ["LMG_Zafir_F", "", "acc_flashlight", "optic_ACO_grn", ["150Rnd_762x54_Box", "150Rnd_762x54_Box_Tracer"], [], ""],
-    ["LMG_Zafir_F", "", "acc_flashlight", "optic_Arco", ["150Rnd_762x54_Box", "150Rnd_762x54_Box_Tracer"], [], ""],
-    ["LMG_Zafir_F", "", "acc_flashlight", "optic_NVS", ["150Rnd_762x54_Box", "150Rnd_762x54_Box_Tracer"], [], ""]
+    ["CUP_lmg_PKM", "", "", "", ["CUP_100Rnd_TE4_LRT4_762x54_PK_Tracer_Green_M"], [], ""],
+    ["CUP_arifle_RPK74_top_rail", "", "acc_flashlight", "", ["CUP_40Rnd_TE4_LRT4_Green_Tracer_762x39_RPK_M", "CUP_75Rnd_TE4_LRT4_Green_Tracer_762x39_RPK_M"], [], ""],
+    ["CUP_lmg_Pecheneg", "", "acc_flashlight", "CUP_optic_Kobra", ["CUP_100Rnd_TE4_LRT4_762x54_PK_Tracer_Yellow_M"], [], ""],
+    ["CUP_lmg_PKMN", "", "acc_flashlight", "CUP_optic_OKP_7", ["CUP_100Rnd_TE4_LRT4_762x54_PK_Tracer_Green_M"], [], ""]
 ]];
 
 _militaryLoadoutData set ["sniperRifles", [
-["srifle_GM6_F", "", "", "optic_LRPS", ["5Rnd_127x108_Mag", "5Rnd_127x108_APDS_Mag"], [], ""],
-["srifle_GM6_F", "", "", "optic_SOS", ["5Rnd_127x108_Mag", "5Rnd_127x108_APDS_Mag"], [], ""]
+["CUP_srifle_SVD", "", "", "CUP_optic_PSO_1", [], [], ""]
 ]];
 _militaryLoadoutData set ["sidearms", [
 ["hgun_Pistol_heavy_02_F", "", "acc_flashlight_pistol", "optic_Yorris", [], [], ""],
@@ -544,9 +497,9 @@ _militaryLoadoutData set ["sidearms", [
 ///////////////////////////////
 
 private _policeLoadoutData = _loadoutData call _fnc_copyLoadoutData; 
-_policeLoadoutData set ["uniforms", ["U_Marshal"]];
+_policeLoadoutData set ["uniforms", ["CUP_U_C_Tracksuit_02","CUP_U_C_Tracksuit_01","CUP_U_C_Tracksuit_04"]];
 _policeLoadoutData set ["vests", ["V_TacVest_blk_POLICE","V_Rangemaster_belt"]];
-private _helmets = ["H_Cap_police"];
+private _helmets = ["CUP_H_C_Ushanka_03","CUP_H_C_Ushanka_02","CUP_H_C_Ushanka_01"];
 
 _policeLoadoutData set ["helmets", _helmets];
 _policeLoadoutData set ["SMGs", [
@@ -565,46 +518,41 @@ _policeLoadoutData set ["sidearms", ["hgun_Rook40_F"]];
 ////////////////////////////////
 
 private _militiaLoadoutData = _loadoutData call _fnc_copyLoadoutData; 
-_militiaLoadoutData set ["uniforms", ["U_O_officer_noInsignia_hex_F"]];
-_militiaLoadoutData set ["vests", ["V_Chestrig_khk","V_HarnessO_brn"]];
-_militiaLoadoutData set ["glVests", ["V_HarnessOGL_brn","V_TacVest_khk","V_TacVestIR_blk"]];
-_militiaLoadoutData set ["Hvests", ["V_TacVest_brn","V_TacVest_khk","V_TacVestIR_blk"]];
-_militiaLoadoutData set ["backpacks", ["B_TacticalPack_ocamo", "B_Carryall_ocamo", "B_FieldPack_ocamo", "B_Carryall_cbr", "B_Kitbag_cbr"]];
-_militiaLoadoutData set ["helmets", ["H_Cap_brn_SPECOPS", "H_Bandanna_cbr", "H_ShemagOpen_tan"]];
+_militiaLoadoutData set ["uniforms", ["CUP_U_C_Tracksuit_02","CUP_U_C_Tracksuit_01","CUP_U_C_Tracksuit_04","CUP_U_C_Tracksuit_03","CUP_U_C_Profiteer_02", "CUP_U_C_Profiteer_03", "CUP_U_C_racketeer_04", "CUP_U_C_Woodlander_01"]];
+_militiaLoadoutData set ["vests", ["CUP_V_C_Police_Holster"]];
+_militiaLoadoutData set ["glVests", ["CUP_V_C_Police_Holster"]];
+_militiaLoadoutData set ["Hvests", ["CUP_V_C_Police_Holster"]];
+_militiaLoadoutData set ["backpacks", ["B_CivilianBackpack_01_Everyday_Black_F", "B_CivilianBackpack_01_Everyday_Vrana_F", "B_CivilianBackpack_01_Sport_Blue_F"]];
+_militiaLoadoutData set ["helmets", ["CUP_H_C_Ushanka_03", "CUP_H_C_Ushanka_02", "CUP_H_C_Ushanka_01", "CUP_H_C_Ushanka_04"]];
 
 _militiaLoadoutData set ["slRifles", [
-    ["arifle_Katiba_GL_F", "", "acc_flashlight", "", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], _glammo, ""]
+    ["CUP_arifle_Sa58V", "", "", "", ["CUP_30Rnd_Sa58_M_TracerY"], ""]
 ]];
 
 _militiaLoadoutData set ["rifles", [
-    ["arifle_Katiba_F", "", "acc_flashlight", "", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], [], ""]
+    ["CUP_smg_SA61", "", "", "", ["CUP_20Rnd_B_765x17_Ball_M"], ""]
 ]];
 _militiaLoadoutData set ["carbines", [
-    ["arifle_Katiba_C_F", "", "acc_flashlight", "", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], [], ""]
+    ["CUP_sgun_CZ584", "", "", "", ["CUP_1Rnd_12Gauge_Pellets_No00_Buck"], ""]
 ]];
 _militiaLoadoutData set ["grenadeLaunchers", [
-    ["arifle_Katiba_GL_F", "", "acc_flashlight", "", ["30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green", "30Rnd_65x39_caseless_green_mag_Tracer"], _glammo, ""]
+    ["CUP_arifle_AKS74U", "", "", "", ["CUP_30Rnd_545x39_AK74_plum_M"], ""]
 ]];
 _militiaLoadoutData set ["machineGuns", [
-    ["LMG_Zafir_F", "", "acc_flashlight", "", ["150Rnd_762x54_Box", "150Rnd_762x54_Box_Tracer"], [], ""]
+    ["CUP_srifle_CZ550", "", "", "", ["CUP_5x_22_LR_17_HMR_M"], ""]
 ]];
 _militiaLoadoutData set ["marksmanRifles", [
-    ["srifle_DMR_01_F", "", "", "optic_Arco", [], [], "bipod_02_F_hex"],
-    ["srifle_DMR_01_F", "", "", "optic_Arco_blk_F", [], [], "bipod_02_F_hex"]
+    ["CUP_SKS", "", "", "", ["CUP_10Rnd_762x39_SKS_M"], ""]
 ]];
 
 _militiaLoadoutData set ["SMGs", [
-["SMG_01_F", "", "acc_flashlight_smg_01", "optic_Aco_smg", [], [], ""],
-["SMG_03_camo", "", "", "", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_03C_camo", "", "", "", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_03_TR_camo", "", "acc_flashlight", "optic_Aco_smg", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_03C_TR_camo", "", "acc_flashlight", "optic_Aco_smg", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_03C_TR_camo", "", "acc_flashlight", "optic_Aco_smg", ["50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03","50Rnd_570x28_SMG_03"], [], ""],
-["SMG_02_F", "", "acc_flashlight", "optic_Aco_smg", [], [], ""]
+    ["CUP_smg_UZI", "", "", "", ["CUP_32Rnd_9x19_UZI_M"], ""]
 ]];
 _militiaLoadoutData set ["sniperRifles", [
-["srifle_DMR_01_F","","","optic_DMS",["10Rnd_762x54_Mag","10Rnd_762x54_Mag","10Rnd_762x54_Mag"],[],""]
+    ["CUP_srifle_Mosin_Nagant", "", "", "", ["CUP_5Rnd_762x54_Mosin_M"], ""]
 ]];
+
+_militiaLoadoutData set ["sidearms", ["CUP_hgun_Makarov", 10]];
 
 //////////////////////////
 //    Misc Loadouts     //
@@ -621,60 +569,6 @@ _pilotLoadoutData set ["uniforms", ["U_O_PilotCoveralls","U_O_PilotCoveralls"]];
 _pilotLoadoutData set ["vests", ["V_BandollierB_khk"]];
 _pilotLoadoutData set ["helmets", ["H_CrewHelmetHeli_O", "H_PilotHelmetHeli_O"]];
 
-if (_hasLawsOfWar) then {
-    #include "..\DLC_content\gear\Lawsofwar\Vanilla_CSAT.sqf"
-};
-
-if (_hasTanks) then {
-    #include "..\DLC_content\gear\Tanks\Vanilla_CSAT.sqf"
-    #include "..\DLC_content\weapons\Tanks\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasContact) then {
-    #include "..\DLC_content\gear\Contact\Vanilla_CSAT_Arid.sqf"
-    #include "..\DLC_content\weapons\Contact\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasWs) then {
-    #include "..\DLC_content\gear\WS\Vanilla_CSAT_Arid.sqf"
-    #include "..\DLC_content\weapons\WS\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasMarksman) then {
-	#include "..\DLC_content\gear\Marksman\Vanilla_CSAT_Arid.sqf"
-    #include "..\DLC_content\weapons\Marksman\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasApex) then {
-    #include "..\DLC_content\gear\Apex\Vanilla_CSAT_Arid.sqf"
-    #include "..\DLC_content\weapons\Apex\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasRF) then {
-    #include "..\DLC_content\gear\RF\Vanilla_CSAT_Arid.sqf"
-    #include "..\DLC_content\weapons\RF\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasCSLA) then {
-    #include "..\DLC_content\weapons\CSLA\Vanilla_CSAT.sqf"
-    #include "..\DLC_content\weapons\CSLA\Vanilla_CSAT.sqf"
-};
-
-if (_hasSOG) then {
-    #include "..\DLC_content\weapons\SOG\Vanilla_CSAT.sqf"
-};
-
-if (_hasGM) then {
-    #include "..\DLC_content\weapons\GM\Vanilla_CSAT_Arid.sqf"
-};
-
-if (_hasEF) then {
-    #include "..\DLC_content\gear\EF\Vanilla_CSAT_Arid.sqf"
-};
-
-if (isClass (configFile >> "cfgVehicles" >> "vnx_b_air_ac119_02_01")) then {
-	#include "..\MOD_content\Nickelsteel\weapons\Vanilla_CSAT.sqf"
-};
 
 /////////////////////////////////
 //    Unit Type Definitions    //
@@ -687,9 +581,12 @@ private _squadLeaderTemplate = {
     [["Hvests", "vests"] call _fnc_fallback] call _fnc_setVest;
     ["uniforms"] call _fnc_setUniform;
 
-    [["slRifles", "rifles"] call _fnc_fallback] call _fnc_setPrimary;
-    ["primary", 6] call _fnc_addMagazines;
-    ["primary", 4] call _fnc_addAdditionalMuzzleMagazines;
+    private _primaryWeapon = selectRandomWeighted [["slRifles", "rifles"] call _fnc_fallback, 0.9, "", 0.1];
+    if (_primaryWeapon != "") then {
+        [_primaryWeapon] call _fnc_setPrimary;
+        ["primary", 6] call _fnc_addMagazines;
+        ["primary", 4] call _fnc_addAdditionalMuzzleMagazines;
+    };
 
     ["sidearms"] call _fnc_setHandgun;
     ["handgun", 2] call _fnc_addMagazines;
@@ -716,9 +613,12 @@ private _riflemanTemplate = {
     ["vests"] call _fnc_setVest;
     ["uniforms"] call _fnc_setUniform;
 
-
-    [selectRandom ["rifles", "carbines"]] call _fnc_setPrimary;
-    ["primary", 6] call _fnc_addMagazines;
+    // 80% chance to have a primary weapon
+    private _primaryWeapon = selectRandomWeighted [selectRandom ["rifles", "carbines"], 0.8, "", 0.2];
+    if (_primaryWeapon != "") then {
+        [_primaryWeapon] call _fnc_setPrimary;
+        ["primary", 6] call _fnc_addMagazines;
+    };
 
     ["sidearms"] call _fnc_setHandgun;
     ["handgun", 2] call _fnc_addMagazines;
@@ -743,9 +643,11 @@ private _radiomanTemplate = {
     ["uniforms"] call _fnc_setUniform;
     ["longRangeRadios"] call _fnc_setBackpack;
 
-
-    [selectRandom ["rifles", "carbines"]] call _fnc_setPrimary;
-    ["primary", 6] call _fnc_addMagazines;
+    private _primaryWeapon = selectRandomWeighted [selectRandom ["rifles", "carbines"], 0.8, "", 0.2];
+    if (_primaryWeapon != "") then {
+        [_primaryWeapon] call _fnc_setPrimary;
+        ["primary", 6] call _fnc_addMagazines;
+    };
 
     ["sidearms"] call _fnc_setHandgun;
     ["handgun", 2] call _fnc_addMagazines;
@@ -770,8 +672,11 @@ private _medicTemplate = {
     ["uniforms"] call _fnc_setUniform;
     ["backpacks"] call _fnc_setBackpack;
 
-    [selectRandomWeighted ["carbines", 0.4, "SMGs", 0.6]] call _fnc_setPrimary;
-    ["primary", 6] call _fnc_addMagazines;
+    private _primaryWeapon = selectRandomWeighted [selectRandomWeighted ["carbines", 0.4, "SMGs", 0.6], 0.7, "", 0.3];
+    if (_primaryWeapon != "") then {
+        [_primaryWeapon] call _fnc_setPrimary;
+        ["primary", 6] call _fnc_addMagazines;
+    };
 
     ["sidearms"] call _fnc_setHandgun;
     ["handgun", 2] call _fnc_addMagazines;
@@ -828,8 +733,11 @@ private _explosivesExpertTemplate = {
     ["uniforms"] call _fnc_setUniform;
     ["backpacks"] call _fnc_setBackpack;
 
-    [selectRandom ["rifles", "carbines"]] call _fnc_setPrimary;
-    ["primary", 6] call _fnc_addMagazines;
+    private _primaryWeapon = selectRandomWeighted [selectRandom ["rifles", "carbines"], 0.8, "", 0.2];
+    if (_primaryWeapon != "") then {
+        [_primaryWeapon] call _fnc_setPrimary;
+        ["primary", 6] call _fnc_addMagazines;
+    };
 
     ["sidearms"] call _fnc_setHandgun;
     ["handgun", 2] call _fnc_addMagazines;
@@ -860,8 +768,11 @@ private _engineerTemplate = {
     ["uniforms"] call _fnc_setUniform;
     ["backpacks"] call _fnc_setBackpack;
 
-    [selectRandomWeighted ["carbines", 0.4, "SMGs", 0.6]] call _fnc_setPrimary;
-    ["primary", 6] call _fnc_addMagazines;
+    private _primaryWeapon = selectRandomWeighted [selectRandomWeighted ["carbines", 0.4, "SMGs", 0.6], 0.7, "", 0.3];
+    if (_primaryWeapon != "") then {
+        [_primaryWeapon] call _fnc_setPrimary;
+        ["primary", 6] call _fnc_addMagazines;
+    };
 
     ["sidearms"] call _fnc_setHandgun;
     ["handgun", 2] call _fnc_addMagazines;
@@ -996,9 +907,11 @@ private _marksmanTemplate = {
     ["vests"] call _fnc_setVest;
     ["uniforms"] call _fnc_setUniform;
 
-
-    ["marksmanRifles"] call _fnc_setPrimary;
-    ["primary", 6] call _fnc_addMagazines;
+    private _primaryWeapon = selectRandomWeighted ["marksmanRifles", 0.85, "", 0.15];
+    if (_primaryWeapon != "") then {
+        [_primaryWeapon] call _fnc_setPrimary;
+        ["primary", 6] call _fnc_addMagazines;
+    };
 
     ["sidearms"] call _fnc_setHandgun;
     ["handgun", 2] call _fnc_addMagazines;
@@ -1023,9 +936,11 @@ private _sniperTemplate = {
     [["sniVests","vests"] call _fnc_fallback] call _fnc_setVest;
     ["uniforms"] call _fnc_setUniform;
 
-
-    [["sniperRifles", "marksmanRifles"] call _fnc_fallback] call _fnc_setPrimary;
-    ["primary", 6] call _fnc_addMagazines;
+    private _primaryWeapon = selectRandomWeighted [["sniperRifles", "marksmanRifles"] call _fnc_fallback, 0.85, "", 0.15];
+    if (_primaryWeapon != "") then {
+        [_primaryWeapon] call _fnc_setPrimary;
+        ["primary", 6] call _fnc_addMagazines;
+    };
 
     ["sidearms"] call _fnc_setHandgun;
     ["handgun", 2] call _fnc_addMagazines;
@@ -1049,9 +964,11 @@ private _policeTemplate = {
     ["vests"] call _fnc_setVest;
     ["uniforms"] call _fnc_setUniform;
 
-
-    ["SMGs"] call _fnc_setPrimary;
-    ["primary", 3] call _fnc_addMagazines;
+    private _primaryWeapon = selectRandomWeighted ["SMGs", 0.7, "", 0.3];
+    if (_primaryWeapon != "") then {
+        [_primaryWeapon] call _fnc_setPrimary;
+        ["primary", 3] call _fnc_addMagazines;
+    };
 
     ["sidearms"] call _fnc_setHandgun;
     ["handgun", 2] call _fnc_addMagazines;

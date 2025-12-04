@@ -337,7 +337,7 @@ if (_prefix isEqualTo "riv") exitWith {
             unit(militia, "CellLeader"),
             selectRandomWeighted [unit(militia, "Partisan"), 2, unit(militia, "Mercenary"), 1],
             selectRandomWeighted [unit(militia, "Enforcer"), 2, unit(militia, "Saboteur"), 1.5],
-            selectRandomWeighted [unit(militia, "SpecialistAT"), 2, unit(militia, "Oppressor"), 1.25],
+            selectRandomWeighted [unit(militia, "Partisan"), 2, unit(militia, "Oppressor"), 1.25],
             selectRandomWeighted [unit(militia, "Medic"), 2, unit(militia, "ExplosivesExpert"), 1.25]
         ];
     };
@@ -349,10 +349,10 @@ if (_prefix isEqualTo "riv") exitWith {
             unit(militia, "CellLeader"),
             selectRandomWeighted [unit(militia, "Partisan"), 1.75, unit(militia, "Mercenary"), 1],
             selectRandomWeighted [unit(militia, "Saboteur"), 2, unit(militia, "Enforcer"), 1.5],
-            selectRandomWeighted [unit(militia, "SpecialistAT"), 2, unit(militia, "Oppressor"), 1.25],
+            selectRandomWeighted [unit(militia, "Enforcer"), 2, unit(militia, "Oppressor"), 1.25],
             selectRandomWeighted [unit(militia, "SpecialistAA"), 2, unit(militia, "Enforcer"), 1.25],
             selectRandomWeighted [unit(militia, "Oppressor"), 2, unit(militia, "Sharpshooter"), 1.25],
-            unit(militia, "SpecialistAT"),
+            unit(militia, "Partisan"),
             unit(militia, "Medic")
         ];
     };

@@ -34,54 +34,62 @@ _lineIndex = 0;
 
   if (_vehicleType != "") then
   {
-    //Array got a vehicle, spawn it in
-    private _spawnParameter = [];
-    if(_vehicleType isKindOf "Car") then
+    // Primal mode: Skip helicopter and jet spawns at garrisons
+    if (A3A_primalMode == 1 && {_vehicleType isKindOf "Helicopter" || _vehicleType isKindOf "Plane"}) then
     {
-      _spawnParameter = [_marker, "Vehicle"] call A3A_fnc_findSpawnPosition;
-    };
-    if(_vehicleType isKindOf "Helicopter") then
-    {
-      _spawnParameter = [_marker, "Heli"] call A3A_fnc_findSpawnPosition;
-    };
-    if(_vehicleType isKindOf "Plane") then
-    {
-      _spawnParameter = [_marker, "Plane"] call A3A_fnc_findSpawnPosition;
-    };
-    //_spawnParameter = [getMarkerPos _marker, 0];
-    if(_spawnParameter isEqualType []) then
-    {
-      _vehicle = createVehicle [_vehicleType, _spawnParameter select 0, [], 0 , "CAN_COLLIDE"];
-      _vehicle allowDamage false;
-      [_vehicle] spawn
-      {
-        sleep 3;
-        (_this select 0) allowDamage true;
-      };
-      _vehicle setDir (_spawnParameter select 1);
-      _allVehicles pushBack _vehicle;
-      _groupX addVehicle _vehicle;
-
-      //Should work as a local variable needs testing
-      _vehicle setVariable ["UnitIndex", (_lineIndex * 10 + 0)];
-      _vehicle setVariable ["UnitMarker", _marker];
-
-      //On vehicle death, remove it from garrison
-      _vehicle addEventHandler ["Killed",
-        {
-          _vehicle = _this select 0;
-          _id = _vehicle getVariable "UnitIndex";
-          _marker = _vehicle getVariable "UnitMarker";
-          [_marker, typeOf _vehicle, _id] call A3A_fnc_addRequested;
-        }
-      ];
-      sleep 0.25;
-      //That would work perfectly with the breach script i did a PR for, without it it would just frustrate player
-      //_vehicle lock 3;
+      _skip = true;
     }
     else
     {
-      _skip = true;
+      //Array got a vehicle, spawn it in
+      private _spawnParameter = [];
+      if(_vehicleType isKindOf "Car") then
+      {
+        _spawnParameter = [_marker, "Vehicle"] call A3A_fnc_findSpawnPosition;
+      };
+      if(_vehicleType isKindOf "Helicopter") then
+      {
+        _spawnParameter = [_marker, "Heli"] call A3A_fnc_findSpawnPosition;
+      };
+      if(_vehicleType isKindOf "Plane") then
+      {
+        _spawnParameter = [_marker, "Plane"] call A3A_fnc_findSpawnPosition;
+      };
+      //_spawnParameter = [getMarkerPos _marker, 0];
+      if(_spawnParameter isEqualType []) then
+      {
+        _vehicle = createVehicle [_vehicleType, _spawnParameter select 0, [], 0 , "CAN_COLLIDE"];
+        _vehicle allowDamage false;
+        [_vehicle] spawn
+        {
+          sleep 3;
+          (_this select 0) allowDamage true;
+        };
+        _vehicle setDir (_spawnParameter select 1);
+        _allVehicles pushBack _vehicle;
+        _groupX addVehicle _vehicle;
+
+        //Should work as a local variable needs testing
+        _vehicle setVariable ["UnitIndex", (_lineIndex * 10 + 0)];
+        _vehicle setVariable ["UnitMarker", _marker];
+
+        //On vehicle death, remove it from garrison
+        _vehicle addEventHandler ["Killed",
+          {
+            _vehicle = _this select 0;
+            _id = _vehicle getVariable "UnitIndex";
+            _marker = _vehicle getVariable "UnitMarker";
+            [_marker, typeOf _vehicle, _id] call A3A_fnc_addRequested;
+          }
+        ];
+        sleep 0.25;
+        //That would work perfectly with the breach script i did a PR for, without it it would just frustrate player
+        //_vehicle lock 3;
+      }
+      else
+      {
+        _skip = true;
+      };
     };
   };
 

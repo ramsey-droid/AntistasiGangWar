@@ -86,15 +86,27 @@ _unit addEventHandler ["Killed", {
             //Must be group, in case they're undercover.
             case (side group _killer == teamPlayer): {
                 ServerDebug("aggroEvent | Rebels killed a civilian");
-                [Occupants, 10 * _multiplier, 60] remoteExec ["A3A_fnc_addAggression",2];
+                // Gang Warfare: Gangs don't care about civilian deaths, only police do
                 [1,0,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+                // Gang Warfare: Increase police aggression for civilian casualties
+                [Rivals, 15 * _multiplier, 60] remoteExec ["A3A_fnc_addPoliceAggression", 2];
+                // Gang Warfare: Trigger police QRF for civilian casualties
+                ["PoliceCivCasualty", Rivals, "defence", 500, false, getPosATL _victim, 0.8, -1] remoteExec ["A3A_fnc_SUP_QRFLand", 2];
             };
             case (side group _killer == Occupants): {
-                [Occupants, -5 * _multiplier, 60] remoteExec ["A3A_fnc_addAggression",2];
+                // Gang Warfare: Gangs don't care about civilian deaths, only police do
                 [0,1,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+                // Gang Warfare: Increase police aggression for civilian casualties
+                [Rivals, 15 * _multiplier, 60] remoteExec ["A3A_fnc_addPoliceAggression", 2];
+                // Gang Warfare: Trigger police QRF for civilian casualties
+                ["PoliceCivCasualty", Rivals, "defence", 500, false, getPosATL _victim, 0.8, -1] remoteExec ["A3A_fnc_SUP_QRFLand", 2];
             };
             case (side group _killer == Invaders): {
                 [-1,1,getPosATL _victim] remoteExec ["A3A_fnc_citySupportChange",2];
+                // Gang Warfare: Increase police aggression for civilian casualties
+                [Rivals, 15 * _multiplier, 60] remoteExec ["A3A_fnc_addPoliceAggression", 2];
+                // Gang Warfare: Trigger police QRF for civilian casualties
+                ["PoliceCivCasualty", Rivals, "defence", 500, false, getPosATL _victim, 0.8, -1] remoteExec ["A3A_fnc_SUP_QRFLand", 2];
             };
         };
     };

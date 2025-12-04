@@ -3,10 +3,14 @@ FIX_LINE_NUMBERS()
 
 params ["_marker"];
 
-//Mission: Seize Hideout Cache
+//Mission: Raid Gang Stash House
 if (!isServer and hasInterface) exitWith {};
 
-Info_1("Seize Hideout task initialization started, marker: %1.", _marker);
+// Select rival gang faction (Occupants or Invaders)
+private _sideX = if (sidesX getVariable [_marker, sideUnknown] == Occupants) then {Invaders} else {Occupants};
+private _faction = Faction(_sideX);
+
+Info_1("Raid Gang Stash House task initialization started, marker: %1.", _marker);
 
 private _vehicles = [];
 private _groups = [];
@@ -69,14 +73,14 @@ if(!(_radGrad > -0.25 && _radGrad < 0.25) || {isOnRoad _hideoutPosition || {surf
 //////////////////////////////////////////////
 //  Task        	                        //
 //////////////////////////////////////////////
-private _taskId = "RIV_ATT" + str A3A_taskCount;
+private _taskId = "LOG" + str A3A_taskCount;
 
 [
     [teamPlayer,civilian],
     _taskId,
     [
-        format [localize "STR_RIV_ATT_hideout_text", A3A_faction_riv get "name", ([_marker] call A3A_fnc_localizar), _displayTime],
-        format [localize "STR_RIV_ATT_hideout_header", A3A_faction_riv get "name"],
+        format ["Raid the %1 gang's stash house and steal or destroy their weapons cache before %2. They've got it well guarded.", _faction get "name", _displayTime],
+        format ["Raid %1 Stash House", _faction get "name"],
         _marker
     ],
     _hideoutPosition,
@@ -86,7 +90,7 @@ private _taskId = "RIV_ATT" + str A3A_taskCount;
     "destroy",
     true
 ] call BIS_fnc_taskCreate;
-[_taskId, "RIV_ATT", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
+[_taskId, "LOG", "CREATED"] remoteExecCall ["A3A_fnc_taskUpdate", 2];
 
 waitUntil {
     sleep 1;
@@ -136,7 +140,7 @@ if (dateToNumber date < _dateLimitNum) then {
         _iterations = _iterations + 1;
     };
 
-    private _cacheType = A3A_faction_riv get "ammobox";
+    private _cacheType = _faction get "ammobox";
     private _emptyPos = _lootContainerPosition findEmptyPosition [0, 15, _cacheType];
     if (_emptyPos isNotEqualTo []) then {
         _lootContainerPosition = _emptyPos;
@@ -181,21 +185,21 @@ if (dateToNumber date < _dateLimitNum) then {
     _lootContainer addEventHandler ["Killed", { [_this#0] spawn { sleep 10; deleteVehicle (_this#0) } }];
     [_lootContainer] call A3A_Logistics_fnc_addLoadAction;
 
-    private _truckClass = selectRandom (A3A_faction_riv get "vehiclesRivalsTrucks");
+    private _truckClass = selectRandom (_faction get "vehiclesTrucks");
     private _vehiclePosAndDir = [_lootContainerPosition, _truckClass, 50, true] call SCRT_fnc_common_findSafePositionForVehicle; 
     private _truck = createVehicle [_truckClass, (_vehiclePosAndDir select 0), [], 0 , "CAN_COLLIDE"];
     _truck setDir (_vehiclePosAndDir select 1);
-    [_truck, Rivals] call A3A_fnc_AIVEHinit;
+    [_truck, _sideX] call A3A_fnc_AIVEHinit;
 
     _vehicles append [_truck, _lootContainer];
 
     if (_isDifficult) then {
         _truckPosition = position _truck;
-        private _prizeClass = selectRandom ((A3A_faction_riv get "vehiclesRivalsLightArmed") + (A3A_faction_riv get "vehiclesRivalsCars") + (A3A_faction_riv get "vehiclesRivalsAPCs") + (A3A_faction_riv get "vehiclesRivalsTanks") + (A3A_faction_riv get "vehiclesRivalsHelis"));
+        private _prizeClass = selectRandom ((_faction get "vehiclesLightArmed") + (_faction get "vehiclesTrucks") + (_faction get "vehiclesAPCs") + (_faction get "vehiclesTanks") + (_faction get "vehiclesHelisLight"));
         private _vehiclePosAndDir = [_truckPosition, _prizeClass, 50, true] call SCRT_fnc_common_findSafePositionForVehicle; 
         private _prizeVehicle = createVehicle [_prizeClass, (_vehiclePosAndDir select 0), [], 0 , "CAN_COLLIDE"];
         _prizeVehicle setDir (_vehiclePosAndDir select 1);
-        [_prizeVehicle, Rivals] call A3A_fnc_AIVEHinit;
+        [_prizeVehicle, _sideX] call A3A_fnc_AIVEHinit;
         _vehicles append [_prizeVehicle];
     };
 
@@ -213,10 +217,10 @@ if (dateToNumber date < _dateLimitNum) then {
     private _patrolPool = nil;
     if (_isDifficult) then {
         _patrolCount = 1;
-        _patrolPool = A3A_faction_riv get "groupsSquad";
+        _patrolPool = _faction get "groupsSquad";
     } else {
         _patrolCount = 2;
-        _patrolPool = A3A_faction_riv get "groupsFireteam";
+        _patrolPool = _faction get "groupsFireteam";
     };
 
     for "_i" from 0 to _patrolCount do {
@@ -231,7 +235,7 @@ if (dateToNumber date < _dateLimitNum) then {
             [], //blacklist positions
             [_hideoutPosition, _hideoutPosition] //default position
         ] call BIS_fnc_findSafePos;
-        private _patrolGroup = [_position, Rivals, (selectRandom _patrolPool)] call A3A_fnc_RivalsSpawnGroup;
+        private _patrolGroup = [_position, _sideX, (selectRandom _patrolPool)] call A3A_fnc_spawnGroup;
         {[_x] call A3A_fnc_NATOinit;} forEach (units _patrolGroup);
         
         [_patrolGroup, "Patrol_Area", 25, 100, 250, true, _positionX, false] call A3A_fnc_patrolLoop;
@@ -251,7 +255,7 @@ if (dateToNumber date < _dateLimitNum) then {
             [], //blacklist positions
             [_hideoutPosition, _hideoutPosition] //default position
         ] call BIS_fnc_findSafePos;
-        private _sentry = [_position, Rivals, (selectRandom (A3A_faction_riv get "groupsSentry"))] call A3A_fnc_RivalsSpawnGroup;
+        private _sentry = [_position, _sideX, (selectRandom (_faction get "groupsSentry"))] call A3A_fnc_spawnGroup;
         {[_x] call A3A_fnc_NATOinit} forEach (units _sentry);
         [_sentry, _hideoutPosition, 100] call bis_fnc_taskPatrol;
         _groups pushBack _sentry;
@@ -261,13 +265,13 @@ if (dateToNumber date < _dateLimitNum) then {
     //  Patrol vehicle 	                        //
     //////////////////////////////////////////////
     private _vehicleClass = if (_isDifficult) then {
-        selectRandom ((A3A_faction_riv get "vehiclesRivalsLightArmed") + (A3A_faction_riv get "vehiclesRivalsAPCs") + (A3A_faction_riv get "vehiclesRivalsTanks"));
+        selectRandom ((_faction get "vehiclesLightArmed") + (_faction get "vehiclesAPCs") + (_faction get "vehiclesTanks"));
     } else {
-        selectRandom (A3A_faction_riv get "vehiclesRivalsLightArmed");
+        selectRandom (_faction get "vehiclesLightArmed");
     };
 
     private _vehiclePosAndDir = [_hideoutPosition, _vehicleClass, 250, true] call SCRT_fnc_common_findSafePositionForVehicle; 
-    private _patrolVehicleData = [(_vehiclePosAndDir select 0), 0, _vehicleClass, Rivals] call A3A_fnc_RivalsSpawnVehicle;
+    private _patrolVehicleData = [(_vehiclePosAndDir select 0), 0, _vehicleClass, _sideX] call A3A_fnc_spawnVehicle;
     private _patrolVeh = _patrolVehicleData select 0;
     _patrolVeh setDir (_vehiclePosAndDir select 1);
     private _patrolVehCrew = _patrolVehicleData select 1;
@@ -275,34 +279,12 @@ if (dateToNumber date < _dateLimitNum) then {
 
     {[_x] call A3A_fnc_NATOinit} forEach _patrolVehCrew;
 
-    [_patrolVeh, Rivals] call A3A_fnc_AIVEHinit;
+    [_patrolVeh, _sideX] call A3A_fnc_AIVEHinit;
 
     _groups pushBack _patrolVehGroup;
     _vehicles pushBack _patrolVeh;
 
     [_patrolVehGroup, _hideoutPosition, 250] call bis_fnc_taskPatrol;
-
-    _nul = [_hideoutPosition, _lootContainer, _isDifficult] spawn {
-        params ["_hideoutPosition", "_lootContainer", "_isDifficult"];
-
-        sleep (random [120, 240, 360]);
-
-        private _chance = if (_isDifficult) then {30} else {15};
-        if ((random 100) > _chance && {!isNil "_lootContainer" && {alive _lootContainer && {!(_lootContainer inArea [getMarkerPos respawnTeamPlayer, 50, 50, 0, false])}}}) then {
-            private _event = selectRandom [200, 300];
-
-            switch _event do {
-                case 200: {
-                    [[_hideoutPosition], "SCRT_fnc_rivals_encounter_uavFlyby"] call A3A_fnc_scheduler;
-                };
-                case 300: {
-                    [[_hideoutPosition], "SCRT_fnc_rivals_encounter_rovingMortar"] call A3A_fnc_scheduler;
-                };
-            };
-        }; 
-
-        terminate _thisScript;
-    };
 
     sleep 5; 
     _lootContainer allowDamage true;
@@ -317,32 +299,32 @@ waitUntil {
 switch(true) do {
     case (dateToNumber date > _dateLimitNum): {
         Info("Time is out, cancelling task.");
-        [_taskId, "RIV_ATT", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
     };
     case (!isNil "_lootContainer" && {(!alive _lootContainer || {_lootContainer inArea [getMarkerPos respawnTeamPlayer, 50, 50, 0, false]})}): {
-        Info("Hideout cache destroyed or stolen, success.");
-        [_taskId, "RIV_ATT", "SUCCEEDED"] call A3A_fnc_taskSetState;
+        Info("Gang stash destroyed or stolen, success.");
+        [_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
         [0, 1500] remoteExec ["A3A_fnc_resourcesFIA",2];
+        [1800, _sideX] remoteExec ["A3A_fnc_timingCA",2];
+        // Stash house raid rewards
         { 
             [50,_x] call A3A_fnc_addScorePlayer;
-            [800,_x] call A3A_fnc_addMoneyPlayer;
+            [1000,_x] call A3A_fnc_addMoneyPlayer;
         } forEach (call SCRT_fnc_misc_getRebelPlayers);
         [25,theBoss] call A3A_fnc_addScorePlayer;
-        [400,theBoss, true] call A3A_fnc_addMoneyPlayer;
-
-        [_marker, "HIDEOUT"] remoteExecCall ["SCRT_fnc_rivals_destroyLocation",2];
+        [700,theBoss, true] call A3A_fnc_addMoneyPlayer;
     };
     default {
         Error("Unexpected behaviour, cancelling mission.");
-        [_taskId, "RIV_ATT", "CANCELED"] call A3A_fnc_taskSetState;
+        [_taskId, "LOG", "CANCELED"] call A3A_fnc_taskSetState;
     };
 };
 
-[_taskId, "RIV_ATT", 5] spawn A3A_fnc_taskDelete;
+[_taskId, "LOG", 5] spawn A3A_fnc_taskDelete;
 
 sleep 30;
 
 {[_x] spawn A3A_fnc_vehDespawner} forEach _vehicles;
 {[_x] spawn A3A_fnc_groupDespawner} forEach _groups;
 
-Info("Kill Cell Leader cleanup complete.");
+Info("Raid Stash House cleanup complete.");

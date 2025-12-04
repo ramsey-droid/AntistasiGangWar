@@ -69,6 +69,10 @@ DECLARE_SERVER_VAR(aggressionLevelOccupants, 1);
 DECLARE_SERVER_VAR(aggressionInvaders, 0);
 DECLARE_SERVER_VAR(aggressionStackInvaders, []);
 DECLARE_SERVER_VAR(aggressionLevelInvaders, 1);
+//Gang Warfare: Police Aggression (tracks criminal activity, civilian casualties)
+DECLARE_SERVER_VAR(aggressionPolice, 0);
+DECLARE_SERVER_VAR(aggressionStackPolice, []);
+DECLARE_SERVER_VAR(aggressionLevelPolice, 1);
 //Initial war tier.
 DECLARE_SERVER_VAR(tierWar, 1);
 DECLARE_SERVER_VAR(bombRuns, 0);

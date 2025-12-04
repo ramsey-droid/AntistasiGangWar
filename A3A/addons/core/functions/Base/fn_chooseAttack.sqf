@@ -73,7 +73,8 @@ private _arePunishmentsAllowed = ((enablePunishments isEqualTo 1) && (tierWar >=
 private _minWeight = selectMax _weights / 10;
 private _culledTargets = [];
 {
-    if (!_arePunishmentsAllowed && {(_x#0) in citiesX}) then {continue}; // Skip cities here rather than leaving it to the else statement later
+    // Gang Warfare: Allow cities to be attacked in gang mode, otherwise use punishment system
+    if (!_arePunishmentsAllowed && {(_x#0) in citiesX} && {sidesX getVariable [(_x#0), sideUnknown] == teamPlayer}) then {continue}; // Skip rebel cities unless punishments allowed
 
     private _weight = _weights select _forEachIndex;
     if (_weight > _minWeight) then { _culledTargets append [_x, _weight] };
@@ -97,12 +98,34 @@ if (sidesX getVariable _originMrk != _side) exitWith {
 
 
 if (_targetMrk in citiesX) exitWith {
-    if (_side == Invaders) then {
-        // Punishment, unsimulated
-        Info_2("Starting punishment mission from %1 to %2", _originMrk, _targetMrk);
-        [-400, _side, "attack"] call A3A_fnc_addEnemyResources;
-        bigAttackInProgress = true; publicVariable "bigAttackInProgress";
-        [_targetMrk, _originMrk] spawn A3A_fnc_invaderPunish;
+    private _targetSide = sidesX getVariable [_targetMrk, sideUnknown];
+    
+    // Gang Warfare: Gangs attack each other's cities with waved attacks
+    if (_targetSide in [Occupants, Invaders] && {_targetSide != _side}) then {
+        // Gang-on-gang city attack
+        Info_3("Starting gang attack on city %1 from %2 by %3", _targetMrk, _originMrk, _side);
+        
+        if((spawner getVariable _targetMrk) != 2 || (_targetSide == teamPlayer)) then {
+            // Send real attack with 1-3 waves
+            private _waves = 1 + floor(random 3);
+            Info_1("Launching %1-wave gang attack on city", _waves);
+            [-400, _side, "attack"] call A3A_fnc_addEnemyResources;
+            bigAttackInProgress = true; publicVariable "bigAttackInProgress";
+            [_targetMrk, _originMrk, _waves] spawn A3A_fnc_wavedAttack;
+        } else {
+            // Simulated gang takeover
+            Info_1("Simulated gang capture of %1", _targetMrk);
+            [-400, _side, "attack"] call A3A_fnc_addEnemyResources;
+            [_side, _targetMrk] spawn A3A_fnc_markerChange;
+        };
+    } else {
+        // Punishment mission against rebels (Invaders only)
+        if (_side == Invaders) then {
+            Info_2("Starting punishment mission from %1 to %2", _originMrk, _targetMrk);
+            [-400, _side, "attack"] call A3A_fnc_addEnemyResources;
+            bigAttackInProgress = true; publicVariable "bigAttackInProgress";
+            [_targetMrk, _originMrk] spawn A3A_fnc_invaderPunish;
+        };
     };
     true;
 };

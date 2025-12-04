@@ -64,55 +64,19 @@ if (_hasSOG) then {
 ["ammobox", "Box_FIA_Support_F"] call _fnc_saveToTemplate; 	//Don't touch or you die a sad and lonely death!
 ["surrenderCrate", "Box_Syndicate_Wps_F"] call _fnc_saveToTemplate;
 
-private _lightArmedVehicles = ["O_G_Offroad_01_AT_F", "O_G_Offroad_01_armed_F"];
-private _lightUnarmedVehicles = ["I_G_Offroad_01_F"];
-private _apc = [];
+private _lightArmedVehicles = ["B_GEN_Van_02_transport_F", "CUP_C_Tigr_4x4_CIV"];
+private _lightUnarmedVehicles = ["CUP_C_Lada_TK_CIV"];
+private _apc = ["CUP_C_Tigr_4x4_CIV"];
 private _tanks = [];
-private _helis = ["B_Heli_Light_01_F","I_Heli_light_03_unarmed_F"];
-private _uav = ["O_UAV_01_F"];
-private _trucks = ["O_G_Van_01_transport_F"];
-private _staticLowWeapons = ["O_G_HMG_02_F"];
-private _staticAT = ["O_static_AT_F"];
+private _helis = ["CUP_I_412_Military_Armed_PMC","CUP_I_412_Mil_Utility_PMC"];
+private _uav = ["CUP_B_Pchela1T_CDF"];
+private _trucks = ["B_GEN_Van_02_transport_F"];
+private _staticLowWeapons = ["CUP_I_SearchLight_static_RACS"];
+private _staticAT = ["B_HMG_01_high_F"];
 private _staticMortars = ["O_Mortar_01_F"];
 
-if (_hasApex) then {
-	#include "..\DLC_content\vehicles\Apex\Vanilla_Rivals.sqf" 
-};
-
-if (_hasWs) then {
-	#include "..\DLC_content\vehicles\WS\Vanilla_Rivals.sqf" 
-};
-
-if (_hasLawsOfWar) then {
-	#include "..\DLC_content\vehicles\Lawsofwar\Vanilla_Rivals.sqf" 
-};
-
-if (_hasTanks) then {
-	#include "..\DLC_content\vehicles\Tanks\Vanilla_Rivals.sqf" 
-};
-
-if (_hasGM) then {
-	#include "..\DLC_content\vehicles\GM\Vanilla_Rivals.sqf" 
-};
-
-if (_hasRF) then {
-	#include "..\DLC_content\vehicles\RF\Vanilla_Rivals.sqf" 
-};
-
-if (_hasCSLA) then {
-	#include "..\DLC_content\vehicles\CSLA\Vanilla_Rivals.sqf" 
-};
-
-if (_hasSOG) then {
-	#include "..\DLC_content\vehicles\SOG\Vanilla_Rivals.sqf" 
-};
-
-if (_hasSPE) then {
-	#include "..\DLC_content\vehicles\SPE\Vanilla_Rivals.sqf" 
-};
-
 ["mortarMagazineHE", "8Rnd_82mm_Mo_shells"] call _fnc_saveToTemplate;
-["handGrenadeAmmo", ["GrenadeHand"]] call _fnc_saveToTemplate;
+["handGrenadeAmmo", ["SmokeShell"]] call _fnc_saveToTemplate;
 ["mortarAmmo", ["Sh_82mm_AMOS"]] call _fnc_saveToTemplate;
 
 ["minefieldAT", ["ATMine"]] call _fnc_saveToTemplate;
@@ -121,6 +85,19 @@ if (_hasSPE) then {
 ["staticLowWeapons", _staticLowWeapons] call _fnc_saveToTemplate;
 ["staticAT", _staticAT] call _fnc_saveToTemplate;
 ["staticMortars", _staticMortars] call _fnc_saveToTemplate;
+
+// Standard vehicle arrays (used by QRF system)
+["vehiclesPolice", _lightUnarmedVehicles] call _fnc_saveToTemplate;
+["vehiclesMilitiaCars", _lightUnarmedVehicles] call _fnc_saveToTemplate;
+["vehiclesMilitiaTrucks", _trucks] call _fnc_saveToTemplate;
+["vehiclesLightUnarmed", _lightUnarmedVehicles] call _fnc_saveToTemplate;
+["vehiclesLightArmed", _lightArmedVehicles] call _fnc_saveToTemplate;
+["vehiclesTrucks", _trucks] call _fnc_saveToTemplate;
+["vehiclesAPCs", _apc] call _fnc_saveToTemplate;
+["vehiclesTanks", _tanks] call _fnc_saveToTemplate;
+["vehiclesHelis", _helis] call _fnc_saveToTemplate;
+
+// Rivals-specific arrays (for compatibility)
 ["vehiclesRivalsLightArmed", _lightArmedVehicles] call _fnc_saveToTemplate;
 ["vehiclesRivalsTrucks", _trucks] call _fnc_saveToTemplate;
 ["vehiclesRivalsCars", _lightUnarmedVehicles] call _fnc_saveToTemplate;
@@ -140,7 +117,8 @@ if (_hasSPE) then {
 ]] call _fnc_saveToTemplate;
 
 ["variants", [
-    #include "..\vehicleVariants\Vanilla_Rivals.sqf"
+    ["CUP_C_Tigr_4x4_CIV", ["Generic_Police",1]],
+    ["CUP_C_Lada_TK_CIV", ["SaraTaxi",1]]
 ]] call _fnc_saveToTemplate;
 
 //////////////////////////
@@ -159,32 +137,32 @@ if (_hasWs) then {
 };
 
 private _rifles = [
-	["arifle_TRG21_F", "", "", "", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""],
-	["arifle_Mk20_plain_F", "", "", "", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""]
+	["CUP_arifle_FNFAL", "", "CUP_acc_Flashlight", "", ["CUP_20Rnd_762x51_FNFAL_M"], [], ""],
+	["CUP_arifle_Gewehr1", "", "", "", ["CUP_20Rnd_762x51_FNFAL_M"], [], ""]
 ];
 private _tunedRifles = [
-	["arifle_TRG21_F", "", "acc_flashlight", "optic_MRCO", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""],
-	["arifle_Mk20_plain_F", "", "acc_flashlight", "optic_MRCO", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""],
-	["arifle_TRG21_F", "", "acc_flashlight", "optic_ACO_grn", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""],
-	["arifle_Mk20_plain_F", "", "acc_flashlight", "optic_ACO_grn", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""]
+	["CUP_smg_BallisticShield_MP7", "", "acc_flashlight", "", ["CUP_40Rnd_46x30_MP7"], [], ""],
+	["CUP_smg_BallisticShield_PP19", "", "acc_flashlight", "", ["CUP_30Rnd_9x19AP_Vityaz"], [], ""],
+	["CUP_hgun_BallisticShield_Armed_M9", "", "acc_flashlight", "", ["CUP_15Rnd_9x19_M9"], [], ""],
+	["CUP_arifle_AUG_A1", "", "acc_flashlight", "", ["CUP_30Rnd_556x45_AUG"], [], ""]
 ];
 private _enforcerRifles = [
-	["arifle_TRG21_F", "", "", "", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""],
-	["arifle_Mk20_plain_F", "", "", "", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""]
+	["CUP_sgun_CZ584", "", "", "", ["CUP_1Rnd_12Gauge_Pellets_No3_Buck"], [], ""],
+	["CUP_sgun_M1014_Entry_vfg", "", "", "", ["CUP_6Rnd_12Gauge_Pellets_No00_Buck"], [], ""]
 ];
 private _carbines = [
-	["arifle_TRG20_F", "", "", "", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""],
-	["arifle_Mk20C_plain_F", "", "", "", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], [], ""]
+	["CUP_smg_MP5SD6", "", "", "", ["CUP_30Rnd_9x19_MP5"], [], ""],
+	["CUP_smg_SA61", "", "", "", ["CUP_50Rnd_B_765x17_Ball_M"], [], ""]
 ];
 private _gls = [
-	["arifle_TRG21_GL_F", "", "", "", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], _glammo, ""],
-	["arifle_Mk20_GL_plain_F", "", "", "", ["30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag", "30Rnd_556x45_Stanag_Tracer_Green"], _glammo, ""]
+	["CUP_smg_UZI", "", "", "", ["CUP_32Rnd_9x19_UZI_M"], ""],
+	["CUP_srifle_LeeEnfield", "", "", "", ["CUP_10x_303_M"], ""]
 ];
 private _mgs = [
-	["LMG_Zafir_F", "", "", "", ["150Rnd_762x54_Box", "150Rnd_762x54_Box", "150Rnd_762x54_Box_Tracer"], [], ""]
+	["CUP_arifle_M16A2", "", "", "", ["CUP_30Rnd_556x45_Stanag"], [], ""]
 ];
 private _marksmanRifles = [
-	["srifle_EBR_F", "", "", "optic_MRCO", ["20Rnd_762x51_Mag"], [], ""]
+	["CUP_srifle_CZ550", "", "", "", ["CUP_5x_22_LR_17_HMR_M"], [], ""]
 ];
 
 private _rpgs = [
@@ -194,7 +172,7 @@ private _rpgs = [
 	["launch_O_Vorona_green_F", "", "", "", ["Vorona_HEAT", "Vorona_HE"], [], ""]
 ];
 
-private _pistols = ["hgun_Rook40_F"];
+private _pistols = ["CUP_hgun_SWM327MP"];
 
 _loadoutData set ["lightHELaunchers", [
 ["launch_RPG32_F", "", "", "", ["RPG32_HE_F", "RPG32_HE_F"], [], ""]
@@ -212,46 +190,6 @@ _loadoutData set ["antiInfantryGrenades", ["HandGrenade", "MiniGrenade"]];
 _loadoutData set ["smokeGrenades", ["SmokeShell"]];
 _loadoutData set ["signalsmokeGrenades", ["SmokeShellYellow", "SmokeShellRed", "SmokeShellPurple", "SmokeShellOrange", "SmokeShellGreen", "SmokeShellBlue"]];
 
-if (_hasGM) then {
-    #include "..\DLC_content\weapons\GM\Vanilla_Rivals.sqf" 
-};
-
-if (_hasRF) then {
-	#include "..\DLC_content\weapons\RF\Vanilla_Rivals.sqf" 
-};
-
-if (_hasContact) then {
-	#include "..\DLC_content\weapons\Contact\Vanilla_Rivals.sqf" 
-};
-
-if (_hasMarksman) then {
-	#include "..\DLC_content\weapons\Marksman\Vanilla_Rivals.sqf" 
-};
-
-if (_hasApex) then {
-	#include "..\DLC_content\weapons\Apex\Vanilla_Rivals.sqf" 
-};
-
-if (_hasWs) then {
-	#include "..\DLC_content\weapons\WS\Vanilla_Rivals.sqf" 
-};
-
-if (_hasCSLA) then {
-    #include "..\DLC_content\weapons\CSLA\Vanilla_Rivals.sqf" 
-};
-
-if (_hasSOG) then {
-    #include "..\DLC_content\weapons\SOG\Vanilla_Rivals.sqf" 
-};
-
-if (_hasSPE) then {
-    #include "..\DLC_content\weapons\SPE\Vanilla_Rivals.sqf" 
-};
-
-if (isClass (configFile >> "cfgVehicles" >> "vnx_b_air_ac119_02_01")) then {
-	#include "..\MOD_content\Nickelsteel\weapons\Vanilla_Rivals.sqf"
-};
-
 _loadoutData set ["rifles", _rifles];
 _loadoutData set ["tunedRifles", _tunedRifles];
 _loadoutData set ["enforcerRifles", _enforcerRifles];
@@ -265,23 +203,16 @@ _loadoutData set ["sidearms", _pistols];
 
 _loadoutData set ["facewear", [
 	"G_Aviator",
-	"G_Combat",
-	"G_Bandanna_aviator",
-	"G_Bandanna_beast",
-	"G_Bandanna_sport",
-	"G_Bandanna_shades",
-	"G_Bandanna_blk"
+	"CUP_G_Squares",
+	"CUP_G_TK_RoundGlasses",
+	"CUP_Beard_Black"
 ]];
 
-_loadoutData set ["fullmask", [	"G_Balaclava_combat", "G_Balaclava_lowprofile", "G_Balaclava_blk"]];
+_loadoutData set ["fullmask", [	"CUP_PMC_Facewrap_Black"]];
 
 _loadoutData set ["headgear", [
-    "H_Shemag_olive",
-    "H_Booniehat_oli",
-    "H_Beret_blk",
-    "H_Cap_oli",
-    "H_Cap_headphones",
-	"H_Watchcap_camo"
+    "CUP_H_C_Policecap_01",
+	"H_Cap_police"
 ]];
 
 _loadoutData set ["maps", ["ItemMap"]];
@@ -289,36 +220,45 @@ _loadoutData set ["watches", ["ItemWatch"]];
 _loadoutData set ["compasses", ["ItemCompass"]];
 _loadoutData set ["radios", ["ItemRadio"]];
 _loadoutData set ["gpses", ["ItemGPS"]];
-_loadoutData set ["NVGs", ["NVGoggles_INDEP"]];
+_loadoutData set ["NVGs", ["CUP_NVG_1PN138_Hide"]];
 _loadoutData set ["binoculars", ["Binocular"]];
 _loadoutData set ["Rangefinder", ["Rangefinder"]];
 
 /////Vests
-private _vests = ["V_Chestrig_oli", "V_TacChestrig_oli_F", "V_TacVest_oli", "V_HarnessOGL_brn", "V_HarnessO_brn"];
+private _vests = ["CUP_V_C_Police_Holster"];
 
-private _heavyVests = ["V_TacVestIR_blk", "V_Press_F", "V_PlateCarrierIAGL_oli", "V_I_G_resistanceLeader_F", "V_TacVest_blk_POLICE","V_PlateCarrier1_blk","V_PlateCarrier2_blk"];
+private _heavyVests = ["CUP_V_PMC_CIRAS_Black_TL"];
 
 /////Uniforms
 _loadoutData set ["uniforms", [
-	"U_I_C_Soldier_Para_4_F",
-	"U_I_C_Soldier_Para_2_F",
-	"U_I_C_Soldier_Para_3_F",
-	"U_I_C_Soldier_Para_1_F",
-	"U_I_C_Soldier_Camo_F",
-	"U_I_C_Soldier_Bandit_3_F",
-    "U_I_C_Soldier_Bandit_2_F"
+	"CUP_U_C_Policeman_01"
+]];
+
+// Gang Warfare: SWAT/Tactical uniforms for high-tier police response
+_loadoutData set ["swatUniforms", [
+	"CUP_U_CRYE_BLK_Full",
+	"CUP_U_CRYE_BLK_Roll",
+	"CUP_I_B_PMC_Unit_17"
 ]];
 
 _loadoutData set ["heavyUniforms", []]; ///don't know why it's here but could be useful in the future
 
 /////Helmets
-private _helmets = ["H_HelmetB"]; ///look for more helmets
+private _helmets = ["CUP_H_C_Policecap_01"]; ///look for more helmets
+
+// Gang Warfare: SWAT/Tactical helmets for high-tier police
+private _swatHelmets = [
+	"CUP_H_Ger_M92_Black",
+	"CUP_H_Ger_M92_Black_GG",
+	"CUP_H_Ger_M92_Black_GG_CB",
+	"CUP_H_Ger_M92_Black_GG_CF"
+];
 
 private _crewhelmets = ["H_Tank_black_F"];
 
 /////
-private _offuniforms = ["U_I_C_Soldier_Camo_F"];
-private _backpacks = ["B_AssaultPack_rgr","B_AssaultPack_cbr","B_AssaultPack_sgg","B_AssaultPack_khk","B_AssaultPack_blk","B_TacticalPack_oli","B_Carryall_oli","B_Kitbag_sgg","B_FieldPack_oli"];
+private _offuniforms = ["CUP_U_C_Policeman_01"];
+private _backpacks = ["B_LegStrapBag_black_F"];
 
 //////////////////////////
 //    Misc Loadouts     //
@@ -333,63 +273,12 @@ _pilotLoadoutData set ["uniforms", ["U_Marshal","U_C_WorkerCoveralls","U_Rangema
 _pilotLoadoutData set ["vests", _vests];
 _pilotLoadoutData set ["helmets", ["H_PilotHelmetHeli_O", "H_CrewHelmetHeli_O", "H_PilotHelmetHeli_B", "H_CrewHelmetHeli_B"]];
 
-if (_hasApex) then {
-	#include "..\DLC_content\gear\Apex\Vanilla_Rivals.sqf" 
-};
-
-if (_hasArtOfWar) then {
-	#include "..\DLC_content\gear\Artofwar\Vanilla_Rivals.sqf" 
-};
-
-if (_hasContact) then {
-	#include "..\DLC_content\gear\Contact\Vanilla_Rivals.sqf" 
-};
-
-if (_hasWs) then {
-	#include "..\DLC_content\gear\WS\Vanilla_Rivals.sqf" 
-};
-
-if (_hasRF) then {
-	#include "..\DLC_content\gear\RF\Vanilla_Rivals.sqf" 
-};
-
-if (_hasLawsOfWar) then {
-	#include "..\DLC_content\gear\Lawsofwar\Vanilla_Rivals.sqf" 
-};
-
-if (_hasGM) then {
-	#include "..\DLC_content\gear\GM\Vanilla_Rivals.sqf" 
-};
-
-if (_hasCSLA) then {
-	#include "..\DLC_content\gear\CSLA\Vanilla_Rivals.sqf" 
-};
-
-if (_hasSOG) then {
-	#include "..\DLC_content\gear\SOG\Vanilla_Rivals.sqf" 
-};
-
-if (_hasSPE) then {
-	#include "..\DLC_content\gear\SPE\Vanilla_Rivals.sqf" 
-};
-
-if (_hasJets) then {
-	#include "..\DLC_content\gear\Jets\Vanilla_Rivals.sqf" 
-};
-
-if (_hasEF) then {
-	#include "..\DLC_content\gear\EF\Vanilla_Rivals.sqf"
-};
-
-if (isClass (configFile >> "cfgVehicles" >> "vnx_b_air_ac119_02_01")) then {
-	#include "..\MOD_content\Nickelsteel\gear\Vanilla_Rivals.sqf"
-};
-
 _loadoutData set ["offuniforms", _offuniforms]; ///check offuniforms later.
 _loadoutData set ["vests", _vests];
 _loadoutData set ["heavyVests", _heavyVests];
 _loadoutData set ["backpacks", _backpacks]; ///check for backpacks later.
 _loadoutData set ["helmets", _helmets];
+_loadoutData set ["swatHelmets", _swatHelmets]; // Gang Warfare: SWAT helmets
 _loadoutData set ["crewHelmets", _crewhelmets];
 
 //Item *set* definitions. These are added in their entirety to unit loadouts. No randomisation is applied.
@@ -893,6 +782,35 @@ private _commanderTemplate = {
 	["radios"] call _fnc_addRadio;
 };
 
+// Gang Warfare: SWAT Operator - high-tier tactical police unit
+private _swatTemplate = {
+	["swatHelmets"] call _fnc_setHelmet;
+	[selectRandomWeighted ["fullmask", 2, "facewear", 1, [], 0.5]] call _fnc_setFacewear;
+	["heavyVests"] call _fnc_setVest;
+	[["swatUniforms", "uniforms"] call _fnc_fallback] call _fnc_setUniform;
+
+	[["tunedRifles", "rifles"] call _fnc_fallback] call _fnc_setPrimary;
+	["primary", 8] call _fnc_addMagazines;
+	["primary", 2] call _fnc_addMagazines; // Extra mags for SWAT
+
+	["sidearms"] call _fnc_setHandgun;
+	["handgun", 3] call _fnc_addMagazines;
+
+	["items_medical_standard"] call _fnc_addItemSet;
+	["items_squadLeader_extras"] call _fnc_addItemSet;
+	["items_miscEssentials"] call _fnc_addItemSet;
+	["antiInfantryGrenades", 3] call _fnc_addItem;
+	["smokeGrenades", 3] call _fnc_addItem;
+	["signalsmokeGrenades", 1] call _fnc_addItem;
+
+	["maps"] call _fnc_addMap;
+	["watches"] call _fnc_addWatch;
+	["compasses"] call _fnc_addCompass;
+	["radios"] call _fnc_addRadio;
+	["gpses"] call _fnc_addGPS;
+	["NVGs"] call _fnc_addNVGs;
+};
+
 ////////////////////////////////////////////////////////////////////////////////////////
 //  You shouldn't touch below this line unless you really really know what you're doing.
 //  Things below here can and will break the gamemode if improperly changed.
@@ -914,10 +832,41 @@ private _unitTypes = [
 	["SpecialistAT", _atTemplate, [], [_prefix, true]],
 	["SpecialistAA", _aaTemplate, [], [_prefix, true]],
 	["Oppressor", _oppressorTemplate, [], [_prefix, true]],
-	["Sharpshooter", _sharpshooterTemplate, [], [_prefix, true]]
+	["Sharpshooter", _sharpshooterTemplate, [], [_prefix, true]],
+	["SwatOperator", _swatTemplate, [], [_prefix, true]]  // Gang Warfare: SWAT unit
 ];
 
 [_prefix, _unitTypes, _loadoutData] call _fnc_generateAndSaveUnitsToTemplate;
+
+// Gang Warfare: Define SWAT groups for high-tier police response
+// Groups reference unit classnames directly after they're generated
+private _swatSentry = [_prefix, [
+    "SwatOperator",
+    "SwatOperator"
+]];
+
+private _swatFireteam = [_prefix, [
+    "CellLeader",
+    "SwatOperator",
+    "SwatOperator",
+    "SwatOperator",
+    "Medic"
+]];
+
+private _swatSquad = [_prefix, [
+    "CellLeader",
+    "SwatOperator",
+    "SwatOperator",
+    "SwatOperator",
+    "SwatOperator",
+    "SpecialistAT",
+    "SwatOperator",
+    "Medic"
+]];
+
+["groupsSWATSentry", [_swatSentry]] call _fnc_saveToTemplate;
+["groupsSWATFireteam", [_swatFireteam, _swatFireteam, _swatFireteam]] call _fnc_saveToTemplate;
+["groupsSWATSquad", [_swatSquad, _swatSquad]] call _fnc_saveToTemplate;
 
 //////////////////////
 //    Misc Units    //

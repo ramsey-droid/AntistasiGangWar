@@ -109,6 +109,7 @@ class CfgFunctions
             class addAggression {};
             class addEnemyResources {};
             class addHC {};
+            class addPoliceAggression {};
             class addRecentDamage {};
             class addTimeForIdle {};
             class aggressionUpdateLoop {};
@@ -117,6 +118,7 @@ class CfgFunctions
             class blackout {};
             class buildHQ {};
             class calculateAggression {};
+            class calculatePoliceAggression {};
             class canMoveHQ {};
             class chooseAttack {};
             class citiesToCivPatrol {};
@@ -143,6 +145,8 @@ class CfgFunctions
             class getVehiclesGroundSupport {};
             class getVehiclesGroundTransport {};
             class getVehicleSellPrice {};
+            class initGangColors {};
+            class initTownCache {};
             class vehicleBoxRestore {};
             class initPetros {};
             class isFrontline {};
@@ -163,6 +167,7 @@ class CfgFunctions
             class petrosDeathMonitor {};
             class placementSelection {};
             class playableUnits {};
+            class policeResponse {};
             class getSideRadioTowerInfluence {};
             class rebuildAssets {};
             class rebuildEconomicAssets {};
@@ -180,6 +185,7 @@ class CfgFunctions
             class setPlaneLoadout {};
             class sizeMarker {};
             class splitVehicleCrewIntoOwnGroups {};
+            class spawnTownCaches {};
             class startBreachVehicle {};
             class startTestingTimer {};
             class statistics {};
@@ -346,11 +352,13 @@ class CfgFunctions
             class getRequested {};
             class getVehicleCrew {};
             class initPreference {};
+            class initTownCache {};
             class replenishGarrison {};
             class selectGroupType {};
             class selectReinfUnits {};
             class selectVehicleType {};
             class shouldReinforce {};
+            class spawnTownCaches {};
             class updateGarrison {};
             class updatePreference {};
             class updateReinfState {};
@@ -392,6 +400,20 @@ class CfgFunctions
             class prepareMarkerArrays {};
             class resourcecheck {};
             class tags {};
+
+            // Gang warfare functions - gang customization now in setup dialog
+            // Removed: initGangSystem, openGangCreationDialog, gangOriginChanged, confirmGangCreation, applyGangSettings, applyGangTemplate
+            class checkGangMode {}; // Deprecated but kept for compatibility
+            
+            //Police system for gang mode
+            class initPoliceSystem {};
+            class policeResponseLoop {};
+            class policeRaidHQ {};
+            class raisePoliceHeat {};
+            class spawnPolicePatrol {};
+            class spawnPoliceResponse {};
+            class spawnPoliceSWAT {};
+            class spawnPoliceHelicopter {};
         };
 
         class Intel {
@@ -414,11 +436,14 @@ class CfgFunctions
         class Missions {
             file = QPATHTOFOLDER(functions\Missions);
             class AS_Ambush {};
+            class AS_CorruptCop {};
+            class AS_Judge {};
             class AS_Official {};
             class AS_Smasher {};
             class AS_specOP {};
             class AS_Traitor {};
             class AS_Zombies {};
+            class CON_Club {};
             class CON_Outpost_Zombies {};
             class CON_Outpost {};
             class CON_Outpost_Compet {};
@@ -426,10 +451,15 @@ class CfgFunctions
             class convoy {};
             class DES_Antenna {};
             class DES_Heli {};
+            class DES_JuryCar {};
+            class DES_Lab {};
             class DES_Artillery {};
             class DES_Vehicle {};
             class LOG_Ammo {};
             class LOG_Bank {};
+            class LOG_Chop {};
+            class LOG_Launder {};
+            class SUPP_Contraband {};
             class SUPP_Supplies {};
             class LOG_Salvage {};
             class findIfNearAndHostile {};
@@ -440,6 +470,7 @@ class CfgFunctions
             class missionRequest {};
             class REP_Antenna {};
             class RES_Deserters {};
+            class RES_Hostage {};
             class RES_Prisoners {};
             class RES_Refugees {};
             class RES_Informer {};

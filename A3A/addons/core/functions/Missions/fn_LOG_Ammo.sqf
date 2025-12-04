@@ -1,5 +1,6 @@
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
+// Gang Warfare: Drug shipment hijack - steal rival gang's drug truck
 
 params ["_markerX"];
 
@@ -17,7 +18,8 @@ private _limit = if (_difficultX) then {
 _limit params ["_dateLimitNum", "_displayTime"];
 
 private _nameDest = [_markerX] call A3A_fnc_localizar;
-private _typeVehX = selectRandom (_faction get "vehiclesAmmoTrucks");
+// Gang Warfare: Use rival gang's supply trucks for drug shipment
+private _typeVehX = selectRandom (_faction get "vehiclesMilitiaTrucks");
 private _size = [_markerX] call A3A_fnc_sizeMarker;
 
 private _road = [_positionX] call A3A_fnc_findNearestGoodRoad;
@@ -48,6 +50,7 @@ if ((spawner getVariable _markerX != 2) and !(sidesX getVariable [_markerX,sideU
 	_mrk setMarkerColorLocal "ColorRed";
 	_mrk setMarkerBrushLocal "DiagGrid";
 	if (!debug) then {_mrk setMarkerAlphaLocal 0};
+	// Gang Warfare: Rival gang guards protecting drug shipment
 	private _typeGroup = if (_difficultX) then {
 		selectRandom ([_faction, "groupsTierSquads"] call SCRT_fnc_unit_flattenTier)
 	} else {
@@ -86,14 +89,15 @@ if ((spawner getVariable _markerX != 2) and !(sidesX getVariable [_markerX,sideU
 	if (!alive _truckX or {(call _fnc_truckReturnedToBase)}) then {
 
 			[_taskId, "LOG", "SUCCEEDED"] call A3A_fnc_taskSetState;
+			// Gang Warfare: Drug shipment hijack rewards - big money haul
 			[0,300*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
 			[1200*_bonus, _sideX] remoteExec ["A3A_fnc_timingCA",2];
 			{
 				[15 * _bonus,_x] call A3A_fnc_addScorePlayer;
-    			[300 * _bonus,_x] call A3A_fnc_addMoneyPlayer;
+    			[500 * _bonus,_x] call A3A_fnc_addMoneyPlayer;  // More cash from drug profits
 			} forEach (call SCRT_fnc_misc_getRebelPlayers);
 			[5,theBoss] call A3A_fnc_addScorePlayer;
-			[200,theBoss, true] call A3A_fnc_addMoneyPlayer;
+			[300,theBoss, true] call A3A_fnc_addMoneyPlayer;  // Boss gets cut
 		};
 } else {
 	[_taskId, "LOG", "FAILED"] call A3A_fnc_taskSetState;

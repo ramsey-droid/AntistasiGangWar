@@ -28,4 +28,6 @@ class CfgPatches {
 #include "dialogues\controls.hpp"
 #include "dialogues\dialogs.hpp"
 #include "dialogues\statusBar.hpp"
+// Gang customization is now integrated into setupDialog.hpp - no separate dialog needed
+// #include "dialogues\gangCreationDialog.hpp"
 // #include "dialogues\rsc.hpp"

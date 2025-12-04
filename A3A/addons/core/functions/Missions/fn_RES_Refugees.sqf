@@ -2,7 +2,7 @@ params ["_markerX"];
 
 #include "..\..\script_component.hpp"
 FIX_LINE_NUMBERS()
-//Mission: Rescue the refugees
+// Gang Warfare: People smuggling - transport refugees/immigrants for profit
 if (!isServer and hasInterface) exitWith{};
 
 private _difficultX = random 10 < tierWar;
@@ -148,18 +148,19 @@ if (_sideX == Occupants) then {
 		sleep 5;
 		[_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
 		_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
-		_hr = _countX;
-		_resourcesFIA = 100 * _countX;
+		// Gang Warfare: Smuggling operation - get paid per person, minimal HR benefit
+		_hr = round (_countX / 2);  // Minimal recruits, they're just cargo
+		_resourcesFIA = 150 * _countX;  // Higher cash payment for smuggling
 		[_hr,_resourcesFIA*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
 		[Occupants, -10, 60] remoteExec ["A3A_fnc_addAggression",2];
 		{
 			[_countX*_bonus, _x] call A3A_fnc_addScorePlayer;
-			[_countX*_bonus*10,_x] call A3A_fnc_addMoneyPlayer;
+			[_countX*_bonus*20,_x] call A3A_fnc_addMoneyPlayer;  // Double cash for smuggling people
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 
 		private _bonusAmount = round (_countX*_bonus/2);
 		[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
-		[(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[(_bonusAmount*20),theBoss, true] call A3A_fnc_addMoneyPlayer;  // Boss gets bigger cut
 		{[_x] join _groupPOW; [_x] orderGetin false} forEach _POWs;
 	} else {
 		[_taskId, "RES", "FAILED"] call A3A_fnc_taskSetState;
@@ -173,17 +174,18 @@ if (_sideX == Occupants) then {
 	} else {
 		[_taskId, "RES", "SUCCEEDED"] call A3A_fnc_taskSetState;
 		_countX = {(alive _x) and (_x distance getMarkerPos respawnTeamPlayer < 150)} count _POWs;
-		_hr = _countX;
-		_resourcesFIA = 100 * _countX;
+		// Gang Warfare: Smuggling operation - get paid per person, minimal HR benefit
+		_hr = round (_countX / 2);  // Minimal recruits, they're just cargo
+		_resourcesFIA = 150 * _countX;  // Higher cash payment for smuggling
 		[_hr,_resourcesFIA*_bonus] remoteExec ["A3A_fnc_resourcesFIA",2];
 		{
 			[_countX*_bonus, _x] call A3A_fnc_addScorePlayer;
-			[_countX*_bonus*10,_x] call A3A_fnc_addMoneyPlayer;
+			[_countX*_bonus*20,_x] call A3A_fnc_addMoneyPlayer;  // Double cash for smuggling people
 		} forEach (call SCRT_fnc_misc_getRebelPlayers);
 
 		private _bonusAmount = round (_countX*_bonus/2);
 		[_bonusAmount,theBoss] call A3A_fnc_addScorePlayer;
-		[(_bonusAmount*10),theBoss, true] call A3A_fnc_addMoneyPlayer;
+		[(_bonusAmount*20),theBoss, true] call A3A_fnc_addMoneyPlayer;  // Boss gets bigger cut
 		{[_x] join _groupPOW; [_x] orderGetin false} forEach _POWs;
 	};
 };

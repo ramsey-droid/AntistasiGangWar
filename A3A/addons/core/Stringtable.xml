@@ -20,7 +20,7 @@
         </Container>
         <Container name="dialog_headquarters">
             <Key ID="STR_antistasi_dialogs_hq_frame_text">
-                <Original>HQ Options: Commander Only</Original>
+                <Original>HQ Options: Boss Only</Original>
                 <French>Options du QG: Commandant Uniquement</French>
                 <Russian>Опции Штаба: Только для Командира</Russian>
                 <German>HQ Optionen: Nur Kommandant</German>
@@ -44,7 +44,7 @@
                 <Polish>Zamknij</Polish>
             </Key>
             <Key ID="STR_antistasi_dialogs_hq_button_withdraw_text">
-                <Original>Grab 500 money from faction funds</Original>
+                <Original>Grab 500 money from gang funds</Original>
                 <French>Prendre 500 de la cagnotte</French>
                 <Russian>Взять 500 денег из фонда фракции</Russian>
                 <German>Entnehme 500 aus der Kasse</German>
@@ -56,7 +56,7 @@
                 <Polish>Weź 500 z Puli</Polish>
             </Key>
             <Key ID="STR_antistasi_dialogs_hq_button_withdraw_tooltip">
-                <Original>Take 500€ from faction pool and add it to your personal account. It will damage your position among the faction in the commander career</Original>
+                <Original>Take 500€ from gang funds and add it to your personal account. It will damage your position among the gang in the Boss role</Original>
                 <French>Prendre 500€ de la cagnotte de la faction pour l'ajouter sur votre compte. Cela va nuire à votre réputation au sein de la faction et ralentir votre progression des rangs.</French>
                 <Russian>Перевести 500 денег из казны сопротивления себе на счёт. Это вредит вашей репутации как командира.</Russian>
                 <German>Transferiere 500€ aus der Fraktionskasse zu deinem persönlichen Konto. Dies wird deiner Reputation bezüglich deiner Karriere innerhalb der Fraktion schaden.</German>
@@ -68,7 +68,7 @@
                 <Polish>Weź 500€ z puli frakcji i dodaj je do swojego konta osobistego. Zaszkodzi to twojej reputacji wśród twojej frakcji w karierze dowódcy</Polish>
             </Key>
             <Key ID="STR_antistasi_dialogs_hq_button_garrisons_text">
-                <Original>Manage Garrisons</Original>
+                <Original>Manage Crews</Original>
                 <French>Gérer les garnisons</French>
                 <Russian>Управление гарнизоном</Russian>
                 <German>Garnisonsverwaltung</German>
@@ -80,7 +80,7 @@
                 <Polish>Zarządzaj Garnizonami</Polish>
             </Key>
             <Key ID="STR_antistasi_dialogs_hq_button_garrisons_tooltip">
-                <Original>Add or remove units to garrisons</Original>
+                <Original>Add or remove members to crews</Original>
                 <French>Ajouter ou supprimer une garnison</French>
                 <Russian>Добавление или удаление юнитов в гарнизон</Russian>
                 <German>Einheiten der Garnison hinzufügen oder entfernen.</German>
@@ -92,7 +92,7 @@
                 <Polish>Dodaj lub usuń jednostki z garnizonów</Polish>
             </Key>
             <Key ID="STR_antistasi_dialogs_hq_button_move_headquarters_text">
-                <Original>Move HQ to another Zone</Original>
+                <Original>Move HQ to another Hood</Original>
                 <French>Déplacer le QG vers une autre zone</French>
                 <Russian>Переместить Штаб</Russian>
                 <German>HQ verlegen</German>
@@ -164,7 +164,7 @@
                 <Polish>Odbudowuje fabryki, zasoby, wieże radiowe i budynki wojskowe na wybranym markerze. Koszt 5000.</Polish>
             </Key>
             <Key ID="STR_antistasi_dialogs_hq_button_train_ai_text">
-                <Original>Train Rebel Troops</Original>
+                <Original>Train Goons</Original>
                 <Russian>Тренировать повстанцев</Russian>
                 <Chinesesimp>训练反抗军</Chinesesimp>
                 <Korean>반군 병사 훈련</Korean>
@@ -190,7 +190,7 @@
                 <Polish>Dostęp do Garażu</Polish>
             </Key>
             <Key ID="STR_antistasi_dialogs_hq_button_garage_tooltip">
-                <Original>Check Faction garage</Original>
+                <Original>Check Gang garage</Original>
                 <French>Examiner le garage de la faction</French>
                 <Russian>Проверить Гараж Сопротивления</Russian>
                 <German>Fuhrpark der Fraktion einsehen.</German>
@@ -252,7 +252,8 @@
                 <Polish>AI rozstawi lub usunie miny w wybranych miejscach, korzystając z dostępnych min w arsenale</Polish>
             </Key>
             <Key ID="STR_antistasi_dialogs_build_outpost_button_text">
-                <Original>Watchpost or Roadblock</Original>
+                <Original>Lookout or Checkpoint</Original>", "oldString": "            <Key ID=\"STR_antistasi_dialogs_build_outpost_button_text\">
+                <Original>Watchpost or Roadblock</Original>"}
                 <French>Poste de Garde ou Barrage Routier</French>
                 <Russian>Блокпост или Надзорный пункт</Russian>
                 <German>Wachposten oder Straßensperre</German>
@@ -374,7 +375,7 @@
                 <Polish>Rekrutuj Sanitariusza</Polish>
             </Key>
             <Key ID="STR_antistasi_dialogs_garrison_spawn_squad_lead_text">
-                <Original>Recruit Squad Leader</Original>
+                <Original>Recruit Crew Boss</Original>
                 <French>Recruter un Chef d'Escouade</French>
                 <Russian>Лидер отряда</Russian>
                 <German>Gruppenführer rekrutieren</German>
@@ -718,8 +719,8 @@
                 <Turkish>Ortam Seslerini Etkinleştir</Turkish>
             </Key>
             <Key ID="STR_A3AU_dialogs_squadleader_support">
-                <Original>Squadleader</Original>
-                <English>Squadleader</English>
+                <Original>Crew Boss</Original>
+                <English>Crew Boss</English>
                 <Russian>Лидер команды</Russian>
                 <Korean>분대장</Korean>
                 <Chinesesimp>小队长</Chinesesimp>
@@ -1234,7 +1235,7 @@
                 <Polish>Generał</Polish>
             </Key>
             <Key ID="STR_antistasi_journal_entry_text_commander_1">
-                <Original>Having a commander is necessary because he is the commander of the Faction attacking ground forces. Many options are available only to the commander depending on your settings. If you play MP, the most experienced player will usually occupy this position.</Original>
+                <Original>Having a boss is necessary because he is the leader of the gang. Many options are available only to the boss depending on your settings. If you play MP, the most experienced player will usually occupy this position.</Original>
                 <French>Avoir un commandant est nécessaire car il est le commandant de la faction qui attaque les forces terrestres. De nombreuses options ne sont disponibles que pour le commandant et, selon vos paramètres, si vous jouez en MP, le joueur le plus expérimenté occupera généralement cette position.</French>
                 <German>Einen Kommandanten zu haben ist unumgänglich, da er die Bodentruppen der Fraktion befehligt. Viele Optionen und Möglichkeiten stehen nur dem Kommandanten zur Verfügung. Je nach deinen gewählten Einstellungen, wenn du im Multiplayer spielst, wird der Spieler mit der meisten Erfahrung den Platz des Kommandanten einnehmen.</German>
                 <Czech>Mít velitele je nezbytné, protože je velitelem frakce útočící na pozemní síly. Mnoho možností je k dispozici pouze pro velitele a v závislosti na vašich nastaveních, pokud hrajete MP, obvykle tuto pozici zaujme nejzkušenější hráč.</Czech>
@@ -1246,7 +1247,8 @@
                 <Polish>Posiadanie dowódcy jest konieczne, ponieważ dowodzi on całą rebelią. Wiele opcji jest dostępnych tylko dla dowódcy, jeśli grasz w trybie wieloosobowym, i w zależności od ustawień, tę pozycję zazwyczaj zajmie najbardziej doświadczony gracz.</Polish>
             </Key>
             <Key ID="STR_antistasi_journal_entry_header_commander_2">
-                <Original>Garrisons</Original>
+                <Original>Crews</Original>", "oldString": "            <Key ID=\"STR_antistasi_journal_entry_header_commander_2\">
+                <Original>Garrisons</Original>"}
                 <French>Garnisons</French>
                 <German>Garnisonen</German>
                 <Czech>Umístit posádku</Czech>
@@ -1258,7 +1260,7 @@
                 <Polish>Garnizony</Polish>
             </Key>
             <Key ID="STR_antistasi_journal_entry_text_commander_2">
-                <Original>The Commander is responsible for assigning units as garrisons in conquered areas. Use the Garrison Management option at the HQ flag in order to add or remove garrison troops at each zone. Check Map Info screen for a quick overview of how many soldiers are assigned to each zone.</Original>
+                <Original>The Boss is responsible for assigning members as crews in controlled hoods. Use the Crew Management option at the HQ flag to add or remove crew members at each turf. Check Map Info screen for a quick overview of how many members are assigned to each turf.</Original>
                 <French>Le commandant est responsable de l'affectation d'unités comme garnisons dans les zones conquises. Utilisez l'option de gestion de garnison au drapeau du QG afin d'ajouter ou de supprimer des troupes de garnison dans chaque zone. Consultez l'écran Info carte pour un aperçu rapide du nombre de soldats affectés à chaque zone.</French>
                 <German>Der Kommandant ist verantwortlich den Garnisonen der eroberten Bereiche Einheiten zuzuweisen. Mit der Garnisonsverwaltung am Flaggenmast im HQ kannst du Einheiten einer Garnison hinzufügen oder entfernen. Über den Kartenbildschirm kannst du dir einen schnellen Überblick über die Größe der jeweiligen Garnisonen verschaffen.</German>
                 <Czech>Velitel je zodpovědný za přidělování jednotek jako posádky v dobývaných oblastech. Chcete-li přidat nebo odebrat posádkové jednotky v každé zóně, použijte možnost Správa posádky v vlajce HQ. Na obrazovce Informace o mapě získáte rychlý přehled o tom, kolik vojáků je přiřazeno každé zóně.</Czech>
@@ -1270,7 +1272,8 @@
                 <Polish>Dowódca jest odpowiedzialny za przydzielanie jednostek jako garnizonów na podbitych obszarach. Użyj opcji Zarządzanie Garnizonem na fladze w swojej siedzibie, aby dodać lub usunąć wojska garnizonowe w każdej strefie. Sprawdź Informacje na stojącej mapie w siedzibie, aby szybko sprawdzić, ilu żołnierzy jest przydzielonych do każdej strefy.</Polish>
             </Key>
             <Key ID="STR_antistasi_journal_entry_header_commander_3">
-                <Original>Faction Skill Upgrade</Original>
+                <Original>Gang Training</Original>", "oldString": "            <Key ID=\"STR_antistasi_journal_entry_header_commander_3\">
+                <Original>Faction Skill Upgrade</Original>"}
                 <French>Amélioration des compétences de la faction</French>
                 <German>Fähigkeiten der Fraktion erhöhen</German>
                 <Czech>Vylepšení frakční dovednosti</Czech>
@@ -1831,16 +1834,16 @@
                 <Polish>Polityka</Polish>
             </Key>
             <Key ID="STR_antistasi_journal_entry_text_Features_5">
-                <Original>This is a civil war. People are not conquered if you cannot conquer their hearts. In game mechanics, this means you cannot conquer cities. The citizens of each town support the enemy or Faction to some amount.&lt;br/&gt;The dominant faction is the one who controls the city and benefits from their support in terms of money and human resources (HR). Your actions may lower enemy Support or raise yours, or both. Killing enemies, accomplishing missions, conquering resources, and power-stations, affect the amount of citizen support.</Original>
-                <French>Ceci est une guerre civile. Les gens ne sont pas conquis si vous ne pouvez pas conquérir leur cœur. En mécanique de jeu, cela signifie que vous ne pouvez pas conquérir de villes. Les citoyens de chaque ville soutiennent l'ennemi ou la faction dans une certaine mesure.&lt;br/&gt;La faction dominante est celle qui possède la ville et bénéficie de leur soutien en termes d'argent et de ressources humaines (RH). Vos actions peuvent réduire le soutien ennemi ou augmenter le vôtre, ou les deux. Tuer des ennemis, accomplir des missions, conquérir des ressources et des centrales électriques affecte le niveau de soutien des citoyens.</French>
-                <German>Dies ist ein Bürgerkrieg. Menschen können nicht erobert werden, wenn du nicht ihre Herzen erobern kannst. Bezogen auf die Spielmechanik bedeutet dies, dass du keine Städte erobern kannst. Die Bevölkerung jeder Stadt unterstützt die Fraktionen zu gewissen Graden.&lt;br/&gt;Die beliebteste Fraktion ist dann diejenige, welche die Stadt besitzt und von ihrer Unterstützung (Geld und Mannstärke) profitieren kann. Deine Unternehmungen können dazu führen, dass die Unterstützung für den Feind sinkt oder er für dich steigt. Das Ausschalten von feindlichen Einheiten, die Erledigung von Sekundärmissionen und das Erobern von Ressourcen und Kraftwerken beeinflusst die Unterstützung der Zivilbevölkerung.</German>
-                <Czech>Toto je občanská válka. Lidé nejsou dobyti, pokud nemůžete dobýt jejich srdce. V herní mechanice to znamená, že nemůžete dobýt města. Občané každého města podporují nepřítele nebo frakce na určitou částku.&lt;br/&gt;Dominantní frakcí je ten, kdo vlastní město a těží z jejich podpory, pokud jde o peníze a lidské zdroje (HR). Vaše akce mohou snížit nepřátelské podporu nebo zvýšit vaše, nebo obojí. Zabíjení nepřátel, plnění misí, dobývání zdrojů a elektráren ovlivňuje množství podpory občanů.</Czech>
-                <Chinesesimp>这是一场内战。要想征服人民, 你必须征服他们的心。在游戏机制中, 这意味着你无法占领城镇。每个城镇都有一定数量的公民支持敌方或我方阵营。&lt;br/&gt;占领方, 也就是拥有这座城镇的阵营, 会获得民众的支持, 并在资金和人力资源两方面获益。你的行动可能会降低敌方支持率并提升我方支持率, 或者二者兼有。消灭敌军, 完成任务, 攻占资源点和电站, 都会影响民众的支持率。</Chinesesimp>
-                <Korean>여긴 전쟁 상황입니다. 시민들의 환심을 사지 않으면 사로잡을 수 없습니다. 즉, 도시를 정복할 수 없다는 것을 의미합니다. 각 마을마다 시민들은 적이나 아군을 어느 정도 지지합니다.&lt;br/&gt;자금과 인적자원(인력)을 지원하는 그들의 지지를 받는 세력이 그 도시를 점령한 세력입니다. 아군의 행동이 적의 자원을 낮추거나 아군의 지지를 높히거나 둘 다 할수 있습니다. 적을 죽이고, 임무를 수행하고, 자원을 모으고, 발전소를 세우는 것은 시민의 지원량에 영향을 미칩니다.</Korean>
-                <Russian>Это гражданская война. Вам не победить, если вы не завоюете доверия жителей. В терминах игровых механик это означает, что вы не можете захватывать города напрямую. Жители каждого города в определенной степени поддерживают каждую игровую фракцию. &lt;br/&gt;Та, поддержка которой выше, и владеет городом и получает от их поддержки деньги и человеческие ресурсы (ЧР). Поддержка меняется в зависимости от ваши действий. Убийство врагов, выполнение миссий, захват ресурсных точек и электростанций влияет на поддержку граждан.</Russian>
-                <Italian>Questa è una guerra civile. Le persone non sono conquistate se non puoi conquistare i loro cuori. Nelle meccaniche di gioco, questo significa che non puoi conquistare le città. I cittadini di ogni città supportano il nemico o la fazione in una certa misura.&lt;br/&gt;La fazione dominante è quella che possiede la città e beneficia del loro sostegno in termini di denaro e risorse umane (HR). Le tue azioni possono ridurre il supporto nemico o aumentare il tuo, o entrambi. Uccidere nemici, portare a termine missioni, conquistare risorse e centrali elettriche influiscono sulla quantità di supporto dei cittadini.</Italian>
-                <Spanish>Esto es una guerra civil. Las personas no serán conquistadas si no conquistas sus corazones. En la mecánica del juego, esto significa que no podrás conquistar ciudades. Los ciudadanos de cada pueblo apoyan al enemigo o a la Facción en cierto número.&lt;br/&gt; La facción dominante es el que se adueña de la ciudad y se beneficia de su apoyo en términos de dinero y recursos humanos (RH). Tus acciones pueden bajar al apoyo al enemigo y subir el tuyo y viceversa. Matar enemigos, cumplir misiones, conquistar recursos y centrales eléctricas afectan al apoyo de la ciudadania.</Spanish>
-                <Polish>To jest wojna domowa. Ludzie nie staną po twojej stronie, jeśli nie możesz podbić ich serc. W mechanice gry oznacza to, że nie możesz podbijać miast. Mieszkańcy każdego miasta wspierają daną frakcję, do pewnego stopnia.&lt;br/&gt;Dominującą frakcją jest ta, która jest właścicielem miasta i korzysta z ich wsparcia w postaci pieniędzy i zasobów ludzkich. Twoje działania mogą obniżyć wsparcie wroga i zwiększyć twoje albo odwrotnie. Zabijanie wrogów, wykonywanie misji, zdobywanie zasobów i elektrowni wpływa na wsparcie obywateli.</Polish>
+                <Original>This is gang warfare. Enemy gangs control cities with weapon caches hidden throughout the area. To capture a city, you must destroy all weapon caches (usually 5 per city) and then use the flagpole in the city center.&lt;br/&gt;When you enter an enemy city, caches will spawn at random locations. Destroy them all - each destroyed cache weakens the enemy gang and increases their aggression. Once all caches are destroyed, approach the flagpole and use the "Take the Flag" action to capture the city. Alternatively, achieving 3:1 numerical superiority will also capture the city automatically.&lt;br/&gt;The citizens of each town support different gangs to some amount. Your actions may lower enemy support or raise yours. Killing enemies, accomplishing missions, conquering resources, and power-stations all affect citizen support.</Original>
+                <French>Ceci est une guerre de gangs. Les gangs ennemis contrôlent les villes avec des caches d'armes cachées dans la zone. Pour capturer une ville, vous devez détruire toutes les caches d'armes (généralement 5 par ville) puis utiliser le drapeau au centre de la ville.&lt;br/&gt;Lorsque vous entrez dans une ville ennemie, les caches apparaîtront à des emplacements aléatoires. Détruisez-les toutes - chaque cache détruite affaiblit le gang ennemi et augmente son agressivité. Une fois toutes les caches détruites, approchez-vous du drapeau et utilisez l'action "Prendre le drapeau" pour capturer la ville. Alternativement, atteindre une supériorité numérique de 3:1 capturera également la ville automatiquement.&lt;br/&gt;Les citoyens de chaque ville soutiennent différents gangs dans une certaine mesure. Vos actions peuvent réduire le soutien ennemi ou augmenter le vôtre. Tuer des ennemis, accomplir des missions, conquérir des ressources et des centrales électriques affectent tous le soutien des citoyens.</French>
+                <German>Dies ist ein Bandenkrieg. Feindliche Banden kontrollieren Städte mit Waffenverstecken, die im gesamten Gebiet versteckt sind. Um eine Stadt zu erobern, musst du alle Waffenverstecke zerstören (normalerweise 5 pro Stadt) und dann den Fahnenmast im Stadtzentrum benutzen.&lt;br/&gt;Wenn du eine feindliche Stadt betrittst, erscheinen Verstecke an zufälligen Orten. Zerstöre sie alle - jedes zerstörte Versteck schwächt die feindliche Bande und erhöht ihre Aggression. Sobald alle Verstecke zerstört sind, nähere dich dem Fahnenmast und verwende die Aktion "Flagge nehmen", um die Stadt zu erobern. Alternativ wird die Stadt auch automatisch erobert, wenn du eine zahlenmäßige Überlegenheit von 3:1 erreichst.&lt;br/&gt;Die Bürger jeder Stadt unterstützen verschiedene Banden in gewissem Maße. Deine Aktionen können die feindliche Unterstützung senken oder deine erhöhen. Das Töten von Feinden, das Abschließen von Missionen, das Erobern von Ressourcen und Kraftwerken wirken sich alle auf die Unterstützung der Bürger aus.</German>
+                <Czech>Toto je válka gangů. Nepřátelské gangy ovládají města s úkryty zbraní skrytými po celé oblasti. K dobytí města musíte zničit všechny úkryty zbraní (obvykle 5 na město) a poté použít vlajkový stožár v centru města.&lt;br/&gt;Když vstoupíte do nepřátelského města, objeví se úkryty na náhodných místech. Zničte je všechny - každý zničený úkryt oslabí nepřátelský gang a zvýší jejich agresivitu. Jakmile jsou všechny úkryty zničeny, přibližte se k vlajkovému stožáru a použijte akci "Vezmi vlajku" k dobytí města. Případně dosažení početní převahy 3:1 také automaticky dobude město.&lt;br/&gt;Občané každého města podporují různé gangy do určité míry. Vaše akce mohou snížit nepřátelskou podporu nebo zvýšit vaši. Zabíjení nepřátel, plnění misí, dobývání zdrojů a elektráren ovlivňují podporu občanů.</Czech>
+                <Chinesesimp>这是帮派战争。敌对帮派用隐藏在各处的武器储藏点控制城市。要占领城市，你必须摧毁所有武器储藏点（通常每个城市5个），然后使用城市中心的旗杆。&lt;br/&gt;当你进入敌对城市时，储藏点会在随机位置生成。摧毁它们全部 - 每个被摧毁的储藏点都会削弱敌对帮派并增加他们的侵略性。一旦所有储藏点被摧毁，接近旗杆并使用"夺取旗帜"动作来占领城市。或者，达到3:1的数量优势也会自动占领城市。&lt;br/&gt;每个城镇的公民在一定程度上支持不同的帮派。你的行动可能会降低敌人的支持或提高你的支持。杀死敌人、完成任务、征服资源和发电站都会影响公民的支持。</Chinesesimp>
+                <Korean>이것은 갱 전쟁입니다. 적 갱단은 지역 전체에 숨겨진 무기 은닉처로 도시를 통제합니다. 도시를 점령하려면 모든 무기 은닉처(보통 도시당 5개)를 파괴한 다음 도시 중앙의 깃대를 사용해야 합니다.&lt;br/&gt;적 도시에 들어가면 은닉처가 무작위 위치에 생성됩니다. 모두 파괴하십시오 - 파괴된 각 은닉처는 적 갱단을 약화시키고 그들의 공격성을 증가시킵니다. 모든 은닉처가 파괴되면 깃대에 접근하여 "깃발 가져가기" 동작을 사용하여 도시를 점령하십시오. 또는 3:1의 수적 우위를 달성하면 도시가 자동으로 점령됩니다.&lt;br/&gt;각 마을의 시민들은 어느 정도 다른 갱단을 지지합니다. 당신의 행동은 적의 지지를 낮추거나 당신의 지지를 높일 수 있습니다. 적을 죽이고, 임무를 완수하고, 자원과 발전소를 정복하는 것은 모두 시민의 지지에 영향을 미칩니다.</Korean>
+                <Russian>Это война между бандами. Вражеские банды контролируют города с тайниками оружия, спрятанными по всей территории. Чтобы захватить город, вы должны уничтожить все тайники с оружием (обычно 5 на город), а затем использовать флагшток в центре города.&lt;br/&gt;Когда вы входите во вражеский город, тайники появляются в случайных местах. Уничтожьте их все - каждый уничтоженный тайник ослабляет вражескую банду и увеличивает их агрессию. Как только все тайники уничтожены, подойдите к флагштоку и используйте действие "Взять флаг", чтобы захватить город. Кроме того, достижение численного превосходства 3:1 также автоматически захватит город.&lt;br/&gt;Жители каждого города в какой-то степени поддерживают разные банды. Ваши действия могут снизить поддержку врага или повысить вашу. Убийство врагов, выполнение миссий, захват ресурсов и электростанций - все это влияет на поддержку граждан.</Russian>
+                <Italian>Questa è una guerra tra bande. Le bande nemiche controllano le città con nascondigli di armi nascosti in tutta l'area. Per catturare una città, devi distruggere tutti i nascondigli di armi (di solito 5 per città) e poi usare il pennone nel centro della città.&lt;br/&gt;Quando entri in una città nemica, i nascondigli appariranno in posizioni casuali. Distruggili tutti - ogni nascondiglio distrutto indebolisce la banda nemica e aumenta la loro aggressione. Una volta distrutti tutti i nascondigli, avvicinati al pennone e usa l'azione "Prendi la bandiera" per catturare la città. In alternativa, raggiungere una superiorità numerica di 3:1 catturerà anche la città automaticamente.&lt;br/&gt;I cittadini di ogni città sostengono diverse bande in una certa misura. Le tue azioni possono ridurre il sostegno nemico o aumentare il tuo. Uccidere nemici, portare a termine missioni, conquistare risorse e centrali elettriche influiscono tutti sul sostegno dei cittadini.</Italian>
+                <Spanish>Esto es una guerra de pandillas. Las pandillas enemigas controlan ciudades con alijos de armas escondidos por toda el área. Para capturar una ciudad, debes destruir todos los alijos de armas (generalmente 5 por ciudad) y luego usar el asta de bandera en el centro de la ciudad.&lt;br/&gt;Cuando entras en una ciudad enemiga, los alijos aparecerán en ubicaciones aleatorias. Destrúyelos todos - cada alijo destruido debilita a la pandilla enemiga y aumenta su agresión. Una vez que todos los alijos están destruidos, acércate al asta de bandera y usa la acción "Tomar la bandera" para capturar la ciudad. Alternativamente, lograr una superioridad numérica de 3:1 también capturará la ciudad automáticamente.&lt;br/&gt;Los ciudadanos de cada pueblo apoyan a diferentes pandillas en cierta medida. Tus acciones pueden reducir el apoyo enemigo o aumentar el tuyo. Matar enemigos, completar misiones, conquistar recursos y centrales eléctricas afectan el apoyo de los ciudadanos.</Spanish>
+                <Polish>To jest wojna gangów. Wrogie gangi kontrolują miasta z kryjówkami broni ukrytymi w całym obszarze. Aby zdobyć miasto, musisz zniszczyć wszystkie kryjówki z bronią (zwykle 5 na miasto), a następnie użyć masztu flagowego w centrum miasta.&lt;br/&gt;Kiedy wchodzisz do wrogiego miasta, kryjówki pojawią się w losowych miejscach. Zniszcz je wszystkie - każda zniszczona kryjówka osłabia wrogi gang i zwiększa ich agresję. Po zniszczeniu wszystkich kryjówek podejdź do masztu flagowego i użyj akcji "Weź flagę", aby zdobyć miasto. Alternatywnie, osiągnięcie przewagi liczebnej 3:1 również automatycznie zdobędzie miasto.&lt;br/&gt;Obywatele każdego miasta wspierają różne gangi w pewnym stopniu. Twoje działania mogą obniżyć wsparcie wroga lub zwiększyć twoje. Zabijanie wrogów, wykonywanie misji, zdobywanie zasobów i elektrowni wpływa na wsparcie obywateli.</Polish>
             </Key>
             <Key ID="STR_antistasi_journal_entry_header_Features_6">
                 <Original>Radio Towers</Original>
@@ -5999,11 +6002,11 @@
                 <Chinesesimp>失败条件</Chinesesimp>
                 <Korean>패배 조건</Korean>
             </Key>
-            <Key ID="STR_A3AU_loss_condition_pop_death">
-                <Original>Population death</Original>
-                <Russian>Смерть населения</Russian>
-                <Chinesesimp>人口伤亡</Chinesesimp>
-                <Korean>인구 사망</Korean>
+            <Key ID="STR_A3AU_loss_condition_boss_death">
+                <Original>Boss Killed</Original>
+                <Russian>Смерть босса</Russian>
+                <Chinesesimp>老板被杀</Chinesesimp>
+                <Korean>보스 사망</Korean>
             </Key>
             <Key ID="STR_A3AU_loss_condition_hr">
                 <Original>Human Resource loss</Original>
@@ -6112,6 +6115,26 @@
             <Korean>당신은&lt;br/&gt; %1.&lt;br/&gt;의 보급 데이터를 찾았습니다.이 무기 %2개를 획득했습니다.</Korean>
             <French>Vous avez trouvé les données d'approvisionnement pour le&lt;br/&gt; %1.&lt;br/&gt; Vous avez acquis %2 de cette arme.</French>
         </Key>
+        </Container>
+        <Container name="missions">
+            <Key ID="STR_A3A_Missions_SUPP_Supplies_task_header">
+                <Original>Collect Protection Money from %1</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Supplies_task_desc">
+                <Original>It's time to collect protection money from businesses in %1. I've prepared a case for the collections near HQ. Take it to the town center and collect from the local businesses. Let them know who runs this territory. Do this before %2.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Supplies_tip_header">
+                <Original>Protection Racket</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Supplies_tip">
+                <Original>Take this case to %1 town center and unload it to start collecting protection money from local businesses.</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Supplies_enemynear">
+                <Original>Keep collecting for %1 more seconds. Don't let rival gang members interrupt!</Original>
+            </Key>
+            <Key ID="STR_A3A_Missions_SUPP_Supplies_success">
+                <Original>Protection money collected successfully from %1. The locals know who's in charge now!</Original>
+            </Key>
         </Container>
     </Package>
 </Project>
